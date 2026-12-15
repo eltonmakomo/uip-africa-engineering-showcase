@@ -46,7 +46,7 @@ function SectionHead({
           {action ? (
             <Link
               to={action.href}
-              className="link-underline mt-6 inline-block font-mono font-bold text-xs uppercase tracking-[0.2em] text-accent"
+              className="link-underline mt-6 inline-block font-sans font-bold text-xs uppercase tracking-[0.2em] text-accent"
             >
               {action.label} →
             </Link>
@@ -102,7 +102,7 @@ export function Hero() {
 
       <div className="shell relative flex min-h-[100svh] flex-col justify-end pb-10 pt-32 md:pb-14">
         <div>
-          <p className="font-mono text-[0.6875rem] uppercase tracking-[0.28em] text-gold">
+          <p className="font-sans text-sm font-semibold uppercase tracking-[0.28em] text-gold">
             Engineering Consultancy ·
           </p>
           <h1 className="mt-6 max-w-[22ch] text-balance font-display text-[2.1rem] font-bold uppercase leading-[0.98] tracking-[-0.025em] sm:text-5xl lg:text-[4rem]">
@@ -112,7 +112,7 @@ export function Hero() {
 
         <div className="mt-10 grid gap-8 lg:grid-cols-12 lg:items-end">
           <div className="lg:col-span-6">
-            <p className="max-w-xl text-base leading-relaxed text-ink-foreground/85 md:text-lg">
+            <p className="max-w-xl text-base leading-relaxed text-ink-foreground md:text-lg">
               Engineering built for the needs of today and the realities of tomorrow.
             </p>
           </div>
@@ -137,7 +137,7 @@ export function Hero() {
               <div key={label} className="border-ink-foreground/25 py-5 pr-4 md:border-r md:last:border-r-0 md:[&:not(:first-child)]:pl-6">
                 <dt className="sr-only">{label}</dt>
                 <dd className="index-num text-3xl font-semibold md:text-4xl"><CountUp value={value ?? ""} /></dd>
-                <p className="mt-1 text-[0.6875rem] uppercase tracking-[0.14em] text-ink-foreground/70">{label}</p>
+                <p className="mt-1 text-sm font-semibold uppercase tracking-[0.14em] text-ink-foreground">{label}</p>
               </div>
             ))}
           </dl>
@@ -191,7 +191,7 @@ export function About() {
             className="absolute inset-0 h-full w-full object-cover"
             loading="lazy"
           />
-          <p className="absolute bottom-0 left-0 bg-accent px-5 py-3 font-mono text-[0.6875rem] uppercase tracking-[0.2em] text-accent-foreground">
+          <p className="absolute bottom-0 left-0 bg-accent px-5 py-3 font-sans text-sm font-semibold uppercase tracking-[0.2em] text-accent-foreground">
             Hillside, Harare · Zimbabwe
           </p>
         </Reveal>
@@ -207,8 +207,8 @@ export function About() {
             materials market that actually exists on the ground.
           </p>
           <div className="mt-9 flex flex-wrap gap-6">
-            <Link to="/about" className="link-underline font-mono text-xs uppercase tracking-[0.2em] text-accent">Our story →</Link>
-            <Link to="/people" className="link-underline font-mono text-xs uppercase tracking-[0.2em] text-accent">Meet the team →</Link>
+            <Link to="/about" className="link-underline font-sans text-xs uppercase tracking-[0.2em] text-accent">Our story →</Link>
+            <Link to="/people" className="link-underline font-sans text-xs uppercase tracking-[0.2em] text-accent">Meet the team →</Link>
           </div>
         </Reveal>
       </div>
@@ -242,7 +242,7 @@ export function Statement() {
       <div className="shell relative py-20 md:py-28">
         <Reveal>
           <div className="max-w-md bg-ink/85 p-8 shadow-2xl backdrop-blur-sm md:p-10">
-            <p className="font-mono text-[0.6875rem] uppercase tracking-[0.22em] text-ink-accent">Our purpose</p>
+            <p className="font-sans text-sm font-semibold uppercase tracking-[0.22em] text-ink-accent">Our purpose</p>
             <blockquote className="mt-5 font-display text-2xl font-semibold leading-[1.15] md:text-3xl">
               “Every development we embark on is done with sustainability and respect for the environment in mind.”
             </blockquote>
@@ -279,7 +279,7 @@ export function Why() {
           <div className="absolute inset-0 bg-hero-overlay" />
           <div className="relative flex h-full flex-col justify-end p-8 md:p-10">
             <p className="index-num text-5xl font-semibold md:text-6xl">7,000+</p>
-            <p className="mt-2 max-w-xs text-sm text-ink-foreground/85">Residential stands serviced at Northgate Estate — civil design and project management by UIP.</p>
+            <p className="mt-2 max-w-xs text-sm text-ink-foreground">Residential stands serviced at Northgate Estate — civil design and project management by UIP.</p>
           </div>
         </Reveal>
         {differentiators.map((d, i) => (
@@ -291,7 +291,7 @@ export function Why() {
           >
             <p className="index-num text-xs opacity-75">{String(i + 1).padStart(2, "0")}</p>
             <h3 className="mt-auto pt-10 text-xl">{d.title}</h3>
-            <p className="mt-3 text-sm leading-relaxed opacity-80">{d.copy}</p>
+            <p className="mt-3 text-sm leading-relaxed">{d.copy}</p>
           </Reveal>
         ))}
       </ul>
@@ -406,7 +406,7 @@ export function Markets() {
               <div className={`absolute inset-0 ${hovers[i % hovers.length]} opacity-0 transition-opacity duration-500 group-hover:opacity-100`} />
               <div className="relative flex h-full flex-col justify-end p-6 md:p-7">
                 <h3 className={i === 0 ? "text-2xl md:text-3xl" : "text-xl"}>{m.name}</h3>
-                <p className={`mt-3 text-sm leading-relaxed text-ink-foreground/85 ${i === 0 ? "max-w-md" : "max-h-0 overflow-hidden opacity-0 transition-all duration-500 group-hover:max-h-40 group-hover:opacity-100"}`}>{m.copy}</p>
+                <p className={`mt-3 text-sm leading-relaxed text-ink-foreground ${i === 0 ? "max-w-md" : "max-h-0 overflow-hidden opacity-0 transition-all duration-500 group-hover:max-h-40 group-hover:opacity-100"}`}>{m.copy}</p>
               </div>
             </Reveal>
           );
@@ -484,7 +484,7 @@ export function Services({ showHead = true }: { showHead?: boolean } = {}) {
               >
                   <span className="index-num text-xs text-gold">{String(i + 1).padStart(2, "0")}</span>
                   <h3 className="mt-5 text-2xl uppercase leading-[1.1] md:text-3xl">{s.name}</h3>
-                  <p className="mt-4 mb-7 text-sm leading-relaxed text-primary-foreground/85">{s.copy}</p>
+                  <p className="mt-4 mb-7 text-sm leading-relaxed text-primary-foreground">{s.copy}</p>
                   <span className="mt-auto flex items-center justify-between border-t border-primary-foreground/25 pt-4 text-xs font-bold uppercase tracking-[0.16em] text-gold">
                     Read more
                     <ArrowUpRight aria-hidden="true" className="h-5 w-5 shrink-0" />
@@ -539,7 +539,7 @@ export function Projects({ limit }: { limit?: number } = {}) {
       <div className="absolute inset-0 bg-gradient-to-t from-ink/90 via-ink/30 to-transparent" />
       <div className={`absolute inset-0 ${tint} opacity-0 transition-opacity duration-500 group-hover:opacity-85`} />
       <div className="relative flex h-full flex-col justify-end p-7 md:p-9">
-        <p className="font-mono text-[0.625rem] uppercase tracking-[0.2em] text-ink-accent">{p.sector}</p>
+        <p className="font-sans text-sm font-semibold uppercase tracking-[0.2em] text-ink-accent">{p.sector}</p>
         <h3 className={`mt-3 max-w-xl leading-tight ${tall ? "text-3xl md:text-4xl" : "text-xl md:text-2xl"}`}>{p.name}</h3>
         <span className="mt-5 inline-flex items-center gap-2 text-xs font-bold uppercase tracking-[0.16em]">
           View case study <ArrowUpRight aria-hidden="true" className="h-4 w-4 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
@@ -689,7 +689,7 @@ export function Appointments() {
               <p className="mt-4 text-sm leading-relaxed text-muted-foreground">{a.copy}</p>
               <Link
                 to="/contact"
-                className="link-underline mt-6 inline-block font-mono font-bold text-[0.6875rem] uppercase tracking-[0.2em] text-accent"
+                className="link-underline mt-6 inline-block font-sans font-bold text-sm uppercase tracking-[0.2em] text-accent"
               >
                 Learn more →
               </Link>
@@ -706,7 +706,7 @@ export function CallToAction() {
     <section className="border-y-4 border-gold bg-primary py-14 text-primary-foreground md:py-20">
       <div className="shell grid gap-8 lg:grid-cols-12 lg:items-end">
         <Reveal className="lg:col-span-8">
-          <p className="font-mono text-[0.6875rem] uppercase tracking-[0.22em] text-gold">Partner with us</p>
+          <p className="font-sans text-sm font-semibold uppercase tracking-[0.22em] text-gold">Partner with us</p>
           <h2 className="display-lg mt-4 text-balance">Have a project in mind? Let’s engineer it properly.</h2>
         </Reveal>
         <Reveal delay={100} className="flex flex-wrap gap-3 lg:col-span-4 lg:justify-end">
@@ -757,23 +757,23 @@ export function SiteFooter() {
         <div className="grid gap-12 lg:grid-cols-12">
           <div className="lg:col-span-3">
             <Link to="/" aria-label="UIP Africa Home" className="inline-block">
-              <img src="/uip-logo-white.png?v=2" alt="UIP Africa" className="h-20 w-auto object-contain md:h-24" />
+              <img src="/uip-logo-white.png?v=2" alt="UIP Africa" className="h-24 w-auto object-contain md:h-28" />
             </Link>
             <p className="mt-7 max-w-xs text-sm leading-relaxed text-ink-muted">Engineering Consultancy &amp; Advisory.</p>
           </div>
-          <nav aria-label="Footer navigation" className="grid grid-cols-2 gap-8 sm:grid-cols-4 lg:col-span-7">
+          <nav aria-label="Footer navigation" className="grid grid-cols-2 gap-8 sm:grid-cols-4 lg:col-span-6">
             <div className="col-span-2 grid grid-cols-2 gap-8 sm:col-span-2">
             <ul className="space-y-3">{primaryLinks.map(([label, to]) => <li key={to}><Link to={to} className="footer-link">{label}</Link></li>)}</ul>
             <ul className="space-y-3">{secondaryLinks.map(([label, to]) => <li key={to}><Link to={to} className="footer-link">{label}</Link></li>)}</ul>
             </div>
             <div className="col-span-2 sm:col-span-2">
-              <p className="font-mono text-[0.6875rem] uppercase tracking-[0.2em] text-ink-accent">Services</p>
+              <p className="font-sans text-sm font-semibold uppercase tracking-[0.2em] text-ink-accent">Services</p>
               <ul className="mt-4 space-y-2 text-sm">{services.map((sv) => <li key={sv.name}><Link to="/services/$slug" params={{ slug: toSlug(sv.name) }} className="footer-link">{sv.name}</Link></li>)}</ul>
             </div>
           </nav>
-          <div className="lg:col-span-2">
-            <p className="font-mono text-[0.6875rem] uppercase tracking-[0.2em] text-ink-accent">Harare, Zimbabwe</p>
-            <address className="mt-5 space-y-3 text-sm not-italic leading-relaxed text-ink-muted">
+          <div className="min-w-0 lg:col-span-3">
+            <p className="font-sans text-sm font-semibold uppercase tracking-[0.2em] text-ink-accent">Harare, Zimbabwe</p>
+            <address className="mt-5 space-y-3 text-sm not-italic leading-relaxed text-ink-muted break-words">
               <p>39 Hillside Road<br />Hillside, Harare<br />Zimbabwe</p>
               <a href="mailto:info@uipafrica.com" className="footer-link block">info@uipafrica.com</a>
               <a href="tel:+263242709222" className="footer-link block">+263 (0) 242 709 222</a>

@@ -13,3 +13,4 @@
 - Disciplines (technical fields) and services (lifecycle phases) are kept separate; disciplines cross-link to services by slug and to projects by sector match.
 - Use the shared ink tokens for complementary black surfaces and overlays; primary and gold tokens retain the dominant brand colours so the palette stays coordinated.
 - Keep the shared Services grid single-faced with equal-height cards and visible descriptions and links; homepage and services index must share this readable presentation.
+- Use Titillium Web for headings and Source Sans 3 for body and metadata, with shared readable size tokens and high-contrast text; no monospace font is loaded.

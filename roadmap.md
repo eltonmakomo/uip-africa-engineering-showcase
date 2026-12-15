@@ -17,3 +17,5 @@
 - [x] Review Zutari’s design principles without copying its visual identity
 - [x] Replace the mixed service tiles with equal-sized, always-readable burgundy and gold cards
 - [x] Check the service grid and links on desktop and touch screens
+- [x] Enlarge the logo, menu, labels, body and footer and replace monospace with two coordinated fonts
+- [x] Verify typography, contrast and layouts on desktop and phones

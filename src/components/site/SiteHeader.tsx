@@ -28,22 +28,22 @@ export function SiteHeader() {
         scrolled ? "border-b border-gold/50 shadow-sm" : "border-b border-gold/25"
       }`}
     >
-      <div className="shell flex h-20 items-center justify-between gap-6">
+      <div className="shell flex h-24 items-center justify-between gap-4">
         <Link to="/" className="flex items-center" aria-label="UIP Africa Home">
           <img
             src="/uip-logo-white.png?v=2"
             alt="UIP Africa - Urban Infrastructure Projects Africa"
-            className="h-10 sm:h-12 w-auto object-contain"
+            className="h-14 sm:h-16 w-auto object-contain"
           />
         </Link>
 
-        <nav className="hidden items-center gap-7 lg:flex">
+        <nav className="hidden items-center gap-5 xl:gap-7 lg:flex">
           {nav.map((n) => (
             <Link
               key={n.to}
               to={n.to}
               activeProps={{ className: "is-active" }}
-              className="nav-link relative py-7 text-sm font-bold text-primary-foreground/75 transition-colors hover:text-gold"
+              className="nav-link relative py-7 text-base font-bold text-primary-foreground transition-colors hover:text-gold"
             >
               {n.label}
             </Link>
