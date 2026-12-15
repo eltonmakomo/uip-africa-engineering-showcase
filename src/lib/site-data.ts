@@ -161,7 +161,7 @@ export const disciplines = [
   {
     id: "civil",
     name: "Civil Infrastructure",
-    image: projectNorthgate,
+    image: projectTotalKadoma,
     lead: "Integrated bulk and internal services that turn raw land into serviced, buildable developments.",
     copy: "Roads, water, sewer and stormwater resolved together for estates, townships, industrial sites and forecourts — engineered for phased construction and long-term serviceability.",
     points: ["Township and estate servicing", "Industrial and commercial site civils", "Fuel depots and service stations", "Phased bulk infrastructure"],

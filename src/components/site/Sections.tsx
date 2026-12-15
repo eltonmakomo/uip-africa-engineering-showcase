@@ -256,15 +256,7 @@ export function Statement() {
   );
 }
 
-const whyTiles = [
-  "bg-muted text-foreground",
-  "bg-ink text-ink-foreground",
-  "bg-gold text-gold-foreground",
-  "bg-card text-foreground border border-border",
-];
-
 export function Why() {
-  const img = projects.find((p) => p.slug === "northgate-estate-integrated-housing-development")?.image ?? heroInterchange;
   return (
     <section className="shell py-16 md:py-24">
       <SectionHead
@@ -274,11 +266,10 @@ export function Why() {
         action={{ label: "Talk to an engineer", href: "/contact" }}
       />
       <ul className="mt-10 grid gap-3 sm:grid-cols-2 lg:grid-cols-4 lg:grid-rows-2 md:mt-12">
-        <Reveal as="li" className="media-zoom relative min-h-80 overflow-hidden bg-ink text-ink-foreground sm:col-span-2 lg:row-span-2">
-          <img src={img} alt="Northgate Estate serviced stands, Harare" className="absolute inset-0 h-full w-full object-cover" loading="lazy" />
-          <div className="absolute inset-0 bg-hero-overlay" />
-          <div className="relative flex h-full flex-col justify-end p-8 md:p-10">
-            <p className="index-num text-5xl font-semibold md:text-6xl">7,000+</p>
+        <Reveal as="li" className="min-h-80 border-t-4 border-gold bg-ink text-ink-foreground sm:col-span-2 lg:row-span-2">
+          <div className="flex h-full flex-col justify-end p-8 md:p-10">
+            <p className="mb-auto pb-12 text-sm font-bold uppercase tracking-[0.16em] text-gold">Northgate Estate · Harare</p>
+            <p className="index-num text-5xl font-semibold text-gold md:text-6xl">7,000+</p>
             <p className="mt-2 max-w-xs text-sm text-ink-foreground">Residential stands serviced at Northgate Estate — civil design and project management by UIP.</p>
           </div>
         </Reveal>
@@ -287,9 +278,9 @@ export function Why() {
             as="li"
             key={d.title}
             delay={i * 70}
-            className={`group flex cursor-default flex-col p-7 transition-colors duration-300 hover:bg-accent hover:text-accent-foreground ${whyTiles[i] ?? whyTiles[0]}`}
+            className="flex flex-col border-t-4 border-gold bg-primary p-7 text-primary-foreground"
           >
-            <p className="index-num text-xs opacity-75">{String(i + 1).padStart(2, "0")}</p>
+            <p className="index-num text-xs font-bold text-gold">{String(i + 1).padStart(2, "0")}</p>
             <h3 className="mt-auto pt-10 text-xl">{d.title}</h3>
             <p className="mt-3 text-sm leading-relaxed">{d.copy}</p>
           </Reveal>
