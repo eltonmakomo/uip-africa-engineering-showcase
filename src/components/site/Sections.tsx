@@ -217,6 +217,20 @@ export function About() {
 }
 
 export function Statement() {
+  return (
+    <section aria-label="Our engineering commitment" className="bg-primary py-16 text-primary-foreground md:py-24">
+      <div className="shell">
+        <Reveal>
+          <h2 className="max-w-5xl text-balance font-display text-4xl font-bold uppercase leading-[1.02] md:text-6xl lg:text-7xl">
+            Built for the needs of today. Engineered for the realities of tomorrow.
+          </h2>
+        </Reveal>
+      </div>
+    </section>
+  );
+}
+
+export function Sustainability() {
   const secRef = useRef<HTMLElement>(null);
   const imgRef = useRef<HTMLImageElement>(null);
   useEffect(() => {
@@ -237,12 +251,12 @@ export function Statement() {
     return () => { window.removeEventListener("scroll", onScroll); window.removeEventListener("resize", onScroll); cancelAnimationFrame(raf); };
   }, []);
   return (
-    <section ref={secRef} className="relative overflow-hidden bg-ink text-ink-foreground">
+    <section id="sustainability" ref={secRef} className="relative overflow-hidden bg-ink text-ink-foreground">
       <img ref={imgRef} src={purposeImg} alt="Engineers planning a sustainable energy project over drawings" className="absolute inset-0 h-full w-full object-cover object-[70%_center] scale-[1.2] will-change-transform" loading="lazy" />
       <div className="shell relative py-20 md:py-28">
         <Reveal>
           <div className="max-w-md bg-ink/85 p-8 shadow-2xl backdrop-blur-sm md:p-10">
-            <p className="font-sans text-sm font-semibold uppercase tracking-[0.22em] text-ink-accent">Our purpose</p>
+            <p className="font-sans text-sm font-semibold uppercase tracking-[0.22em] text-ink-accent">Sustainability</p>
             <blockquote className="mt-5 font-display text-2xl font-semibold leading-[1.15] md:text-3xl">
               “Every development we embark on is done with sustainability and respect for the environment in mind.”
             </blockquote>
@@ -697,16 +711,12 @@ export function CallToAction() {
     <section className="border-y-4 border-gold bg-primary py-14 text-primary-foreground md:py-20">
       <div className="shell grid gap-8 lg:grid-cols-12 lg:items-end">
         <Reveal className="lg:col-span-8">
-          <p className="font-sans text-sm font-semibold uppercase tracking-[0.22em] text-gold">Partner with us</p>
-          <h2 className="display-lg mt-4 text-balance">Have a project in mind? Let’s engineer it properly.</h2>
+          <h2 className="display-lg text-balance">Partner with us to engineer without limits.</h2>
         </Reveal>
         <Reveal delay={100} className="flex flex-wrap gap-3 lg:col-span-4 lg:justify-end">
           <Link to="/contact" className="bg-gold px-7 py-4 text-xs font-bold uppercase tracking-[0.16em] text-gold-foreground transition-colors hover:bg-primary-foreground hover:text-primary">
-            Start a conversation
+            Contact us
           </Link>
-          <a href="tel:+263242709222" className="border border-gold px-7 py-4 text-xs font-bold uppercase tracking-[0.16em] transition-colors hover:bg-gold hover:text-gold-foreground">
-            Call us
-          </a>
         </Reveal>
       </div>
     </section>

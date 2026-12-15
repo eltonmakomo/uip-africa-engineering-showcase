@@ -21,3 +21,5 @@
 - [x] Verify typography, contrast and layouts on desktop and phones
 - [x] Keep the green-fields aerial photo only in the selected Northgate project and coordinate the four Why UIP tiles
 - [x] Verify homepage photo usage and the revised tiles on desktop and phones
+- [x] Reorder the homepage and add the requested statement, sustainability and insights sequence
+- [x] Update the closing call to action and verify the homepage on desktop and phones

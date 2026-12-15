@@ -3,17 +3,14 @@ import { SiteHeader } from "@/components/site/SiteHeader";
 import {
   About,
   CallToAction,
-  Clients,
-  ContactBlock,
-  Disciplines,
   Hero,
   Impact,
-  Markets,
+  Insights,
   Projects,
   Services,
   SiteFooter,
   Statement,
-  Why,
+  Sustainability,
 } from "@/components/site/Sections";
 
 const title = "Urban Infrastructure Projects Africa | Boundless Engineering";
@@ -40,17 +37,14 @@ function Index() {
       <SiteHeader />
       <main id="main">
         <Hero />
-        <Why />
-        <Disciplines />
+        <About />
         <Services />
         <Statement />
         <Projects />
-        <Markets />
+        <Sustainability />
+        <Insights />
         <Impact />
-        <About />
-        <Clients />
         <CallToAction />
-        <ContactBlock />
       </main>
       <SiteFooter />
     </div>
