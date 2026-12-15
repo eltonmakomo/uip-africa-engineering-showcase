@@ -100,6 +100,14 @@ export function Hero() {
           </div>
         </div>
 
+        <dl className="mt-12 grid grid-cols-2 border-t border-ink-border md:grid-cols-4">
+          {impactNumbers.map(([value, label]) => (
+            <div key={label} className="flex flex-col-reverse justify-end border-ink-border py-5 pr-4 md:border-r md:last:border-r-0 md:[&:not(:first-child)]:pl-6">
+              <dt className="mt-1 text-sm font-semibold leading-snug text-ink-muted">{label}</dt>
+              <dd className="font-display text-3xl font-bold leading-none text-gold md:text-4xl">{value}</dd>
+            </div>
+          ))}
+        </dl>
       </div>
     </section>
   );
