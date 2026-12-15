@@ -250,7 +250,6 @@ export function Why() {
             delay={i * 70}
             className="flex flex-col border-t-4 border-gold bg-primary p-7 text-primary-foreground"
           >
-            <p className="index-num text-xs font-bold text-gold">{String(i + 1).padStart(2, "0")}</p>
             <h3 className="mt-auto pt-10 text-xl">{d.title}</h3>
             <p className="mt-3 text-sm leading-relaxed">{d.copy}</p>
           </Reveal>
@@ -282,8 +281,7 @@ export function Disciplines({ showHead = true }: { showHead?: boolean } = {}) {
                     <img src={d.image} alt={`${d.name} engineering`} className="aspect-4/3 w-full object-cover" loading="lazy" />
                   </div>
                   <div className="flex flex-1 flex-col p-7">
-                    <p className="index-num text-xs text-gold transition-colors group-hover:text-accent">{String(i + 1).padStart(2, "0")}</p>
-                    <h3 className="mt-3 text-2xl">{d.name}</h3>
+                    <h3 className="text-2xl">{d.name}</h3>
                     <p className="mt-3 flex-1 text-sm leading-relaxed text-accent-foreground transition-colors group-hover:text-muted-foreground">{d.lead}</p>
                     <p className="mt-6 border-t border-accent-foreground/30 pt-4 text-xs uppercase tracking-[0.14em] text-accent-foreground transition-colors group-hover:border-border group-hover:text-muted-foreground">
                       {count} projects · {d.services.length} services
@@ -443,8 +441,7 @@ export function Services({ showHead = true }: { showHead?: boolean } = {}) {
                 aria-label={`${s.name} — read more`}
                 className="group flex h-full min-h-[20rem] flex-col border-t-4 border-gold bg-primary p-7 text-primary-foreground transition-colors duration-300 hover:bg-ink focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-gold md:p-8"
               >
-                  <span className="index-num text-xs text-gold">{String(i + 1).padStart(2, "0")}</span>
-                  <h3 className="mt-5 text-2xl uppercase leading-[1.1] md:text-3xl xl:text-2xl">{s.name}</h3>
+                  <h3 className="text-2xl uppercase leading-[1.1] md:text-3xl xl:text-2xl">{s.name}</h3>
                   <p className="mt-4 mb-7 text-sm leading-relaxed text-primary-foreground">{s.copy}</p>
                   <span className="mt-auto flex items-center justify-between border-t border-primary-foreground/25 pt-4 text-xs font-bold uppercase tracking-[0.16em] text-gold">
                     Read more
