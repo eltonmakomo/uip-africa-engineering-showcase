@@ -451,7 +451,6 @@ export function Clients() {
                   src={c.logo}
                   alt={`${c.name} logo`}
                   className="max-h-12 w-auto object-contain"
-                  loading="lazy"
                 />
               </a>
             </li>
