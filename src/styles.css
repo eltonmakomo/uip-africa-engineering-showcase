@@ -6,8 +6,8 @@
 
 /*
  * UIP Africa design system.
- * Display: Syne. Body: IBM Plex Sans. Eyebrows/meta: IBM Plex Mono.
- * Light, premium engineering-consultancy palette built on UIP maroon + ochre.
+ * Display/body: Titillium Web. Eyebrows/meta: IBM Plex Mono.
+ * Burgundy and gold lead, with warm ivory and complementary black surfaces.
  */
 
 @theme inline {
@@ -86,10 +86,10 @@
   --input: oklch(0.86 0.025 75);
   --ring: oklch(0.78 0.12 82);
 
-  --ink: oklch(0.235 0.045 18);
+  --ink: oklch(0.17 0.005 20);
   --ink-foreground: oklch(0.975 0.012 85);
   --ink-muted: oklch(0.79 0.025 65);
-  --ink-border: oklch(0.42 0.07 20);
+  --ink-border: oklch(0.34 0.008 20);
   --ink-accent: oklch(0.78 0.12 82);
 
   --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
