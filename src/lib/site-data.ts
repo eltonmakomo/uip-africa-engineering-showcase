@@ -32,9 +32,10 @@ import liveProjectProjectManagement from "@/assets/live-projects/project-managem
 import liveProjectPumaAviationBulawayoDepot from "@/assets/live-projects/puma-aviation-bulawayo-depot.jpg";
 import liveProjectUndpOfficesRefurbishment from "@/assets/live-projects/undp-offices-refurbishment.jpg";
 import liveProjectWarcosPrivateResidence from "@/assets/live-projects/warcos-private-residence.jpg";
-import insightWater from "@/assets/insight-water.jpg";
+import housingEstateAerialTall from "@/assets/housing-estate-aerial-tall.jpg.asset.json";
 import insightStructures from "@/assets/insight-structures.jpg";
 import housingEstateAerial from "@/assets/housing-estate-aerial-wide.jpg.asset.json";
+const insightWater = housingEstateAerialTall.url;
 const insightDelivery = housingEstateAerial.url;
 import authorLauretta from "@/assets/author-lauretta-makope.jpg";
 import authorLincoln from "@/assets/author-lincoln-chitura.jpg";
