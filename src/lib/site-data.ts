@@ -34,7 +34,8 @@ import liveProjectUndpOfficesRefurbishment from "@/assets/live-projects/undp-off
 import liveProjectWarcosPrivateResidence from "@/assets/live-projects/warcos-private-residence.jpg";
 import insightWater from "@/assets/insight-water.jpg";
 import insightStructures from "@/assets/insight-structures.jpg";
-import insightDelivery from "@/assets/insight-delivery.jpg";
+import housingEstateAerial from "@/assets/housing-estate-aerial-wide.jpg.asset.json";
+const insightDelivery = housingEstateAerial.url;
 import authorLauretta from "@/assets/author-lauretta-makope.jpg";
 import authorLincoln from "@/assets/author-lincoln-chitura.jpg";
 import authorBrighton from "@/assets/author-brighton-chidzvete.jpg";
