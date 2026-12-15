@@ -33,13 +33,13 @@ export function PageHero({
   );
 }
 
-export function PageShell({ children }: { children: ReactNode }) {
+export function PageShell({ children, showCta = true }: { children: ReactNode; showCta?: boolean }) {
   return (
     <div className="min-h-screen bg-background">
       <SiteHeader />
       <main id="main">
         {children}
-        <CallToAction />
+        {showCta ? <CallToAction /> : null}
       </main>
       <SiteFooter />
     </div>

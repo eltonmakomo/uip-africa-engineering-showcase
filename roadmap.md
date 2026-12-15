@@ -23,3 +23,9 @@
 - [x] Verify homepage photo usage and the revised tiles on desktop and phones
 - [x] Reorder the homepage and add the requested statement, sustainability and insights sequence
 - [x] Update the closing call to action and verify the homepage on desktop and phones
+- [x] Add Engineering Consultancy & Advisory as the last service and set the homepage Services heading and line
+- [x] Rebuild each service page: overview, expandable offers, how we deliver, who we serve, related projects, "Talk to an engineer about this service"
+- [ ] Replace provisional service wording with the client's detailed content once it arrives (waiting on client)
+- [x] Menu: About · Services · Projects · Insights · Team · Careers · Contact Us, with Services dropdown and + / − toggles on mobile
+- [x] Remove Disciplines from the menu and rename People to Team
+- [ ] Infrastructure Asset Management opens to its nine asset classes (waiting on the list of classes)

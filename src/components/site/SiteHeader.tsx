@@ -1,19 +1,28 @@
 import { useEffect, useState } from "react";
 import { Link } from "@tanstack/react-router";
+import { ChevronDown, Minus, Plus } from "lucide-react";
+import { services } from "@/lib/site-data";
+
+const toSlug = (value: string) => value.toLowerCase().replace(/&/g, "and").replace(/[^a-z0-9]+/g, "-").replace(/(^-|-$)/g, "");
 
 const nav = [
   { label: "About", to: "/about" },
-  
-  { label: "Disciplines", to: "/disciplines" },
   { label: "Services", to: "/services" },
   { label: "Projects", to: "/projects" },
-  { label: "People", to: "/people" },
   { label: "Insights", to: "/insights" },
+  { label: "Team", to: "/team" },
+  { label: "Careers", to: "/careers" },
 ] as const;
+
+const desktopLink =
+  "nav-link relative py-7 text-base font-bold text-primary-foreground transition-colors hover:text-gold";
+const mobileLink =
+  "mobile-nav-link py-4 font-display text-2xl font-bold transition-all hover:text-gold";
 
 export function SiteHeader() {
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
+  const [servicesOpen, setServicesOpen] = useState(false);
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 24);
@@ -21,6 +30,11 @@ export function SiteHeader() {
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
+
+  const closeMenu = () => {
+    setOpen(false);
+    setServicesOpen(false);
+  };
 
   return (
     <header
@@ -37,17 +51,37 @@ export function SiteHeader() {
           />
         </Link>
 
-        <nav className="hidden items-center gap-5 xl:gap-7 lg:flex">
-          {nav.map((n) => (
-            <Link
-              key={n.to}
-              to={n.to}
-              activeProps={{ className: "is-active" }}
-              className="nav-link relative py-7 text-base font-bold text-primary-foreground transition-colors hover:text-gold"
-            >
-              {n.label}
-            </Link>
-          ))}
+        <nav aria-label="Main" className="hidden items-center gap-5 xl:gap-7 lg:flex">
+          {nav.map((n) =>
+            n.to === "/services" ? (
+              <div key={n.to} className="group relative">
+                <Link to={n.to} activeProps={{ className: "is-active" }} className={`${desktopLink} inline-flex items-center gap-1`}>
+                  {n.label}
+                  <ChevronDown aria-hidden="true" className="h-4 w-4 transition-transform group-hover:rotate-180 group-focus-within:rotate-180" />
+                </Link>
+                <ul
+                  aria-label="Services"
+                  className="invisible absolute left-0 top-full w-96 border-t-4 border-gold bg-ink py-2 text-ink-foreground opacity-0 shadow-lg transition-opacity duration-200 group-hover:visible group-hover:opacity-100 group-focus-within:visible group-focus-within:opacity-100"
+                >
+                  {services.map((s) => (
+                    <li key={s.name}>
+                      <Link
+                        to="/services/$slug"
+                        params={{ slug: toSlug(s.name) }}
+                        className="block px-5 py-3 text-base font-semibold transition-colors hover:bg-primary hover:text-gold focus-visible:bg-primary focus-visible:text-gold"
+                      >
+                        {s.name}
+                      </Link>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            ) : (
+              <Link key={n.to} to={n.to} activeProps={{ className: "is-active" }} className={desktopLink}>
+                {n.label}
+              </Link>
+            ),
+          )}
         </nav>
 
         <div className="flex items-center gap-3">
@@ -61,7 +95,7 @@ export function SiteHeader() {
             type="button"
             aria-label="Toggle menu"
             aria-expanded={open}
-            onClick={() => setOpen((v) => !v)}
+            onClick={() => (open ? closeMenu() : setOpen(true))}
             className="inline-flex h-11 w-11 items-center justify-center border border-gold/50 bg-primary text-primary-foreground lg:hidden"
           >
             <span className="relative block h-3 w-5">
@@ -77,22 +111,58 @@ export function SiteHeader() {
       </div>
 
       {open ? (
-        <div className="border-t border-gold/30 glass-header shadow-lg lg:hidden">
-          <nav className="shell flex flex-col py-4">
-            {nav.map((n) => (
-              <Link
-                key={n.to}
-                to={n.to}
-                onClick={() => setOpen(false)}
-                activeProps={{ className: "is-active" }}
-                className="mobile-nav-link border-b border-primary-foreground/15 py-4 font-display text-2xl font-bold transition-all hover:text-gold"
-              >
-                {n.label}
-              </Link>
-            ))}
+        <div className="max-h-[calc(100dvh-6rem)] overflow-y-auto border-t border-gold/30 glass-header shadow-lg lg:hidden">
+          <nav aria-label="Mobile" className="shell flex flex-col py-4">
+            {nav.map((n) =>
+              n.to === "/services" ? (
+                <div key={n.to} className="border-b border-primary-foreground/15">
+                  <div className="grid grid-cols-[minmax(0,1fr)_auto] items-center gap-3">
+                    <Link to={n.to} onClick={closeMenu} activeProps={{ className: "is-active" }} className={mobileLink}>
+                      {n.label}
+                    </Link>
+                    <button
+                      type="button"
+                      aria-label={servicesOpen ? "Hide services" : "Show services"}
+                      aria-expanded={servicesOpen}
+                      aria-controls="mobile-services"
+                      onClick={() => setServicesOpen((v) => !v)}
+                      className="inline-flex h-11 w-11 shrink-0 items-center justify-center border border-gold/60 text-gold"
+                    >
+                      {servicesOpen ? <Minus aria-hidden="true" className="h-5 w-5" /> : <Plus aria-hidden="true" className="h-5 w-5" />}
+                    </button>
+                  </div>
+                  {servicesOpen ? (
+                    <ul id="mobile-services" className="pb-4">
+                      {services.map((s) => (
+                        <li key={s.name}>
+                          <Link
+                            to="/services/$slug"
+                            params={{ slug: toSlug(s.name) }}
+                            onClick={closeMenu}
+                            className="block py-3 pl-4 text-lg font-semibold transition-colors hover:text-gold"
+                          >
+                            {s.name}
+                          </Link>
+                        </li>
+                      ))}
+                    </ul>
+                  ) : null}
+                </div>
+              ) : (
+                <Link
+                  key={n.to}
+                  to={n.to}
+                  onClick={closeMenu}
+                  activeProps={{ className: "is-active" }}
+                  className={`${mobileLink} border-b border-primary-foreground/15`}
+                >
+                  {n.label}
+                </Link>
+              ),
+            )}
             <Link
               to="/contact"
-              onClick={() => setOpen(false)}
+              onClick={closeMenu}
               className="mt-5 bg-gold px-5 py-4 text-center text-xs font-bold uppercase tracking-[0.16em] text-gold-foreground transition-colors hover:bg-primary-foreground hover:text-primary"
             >
               Contact Us

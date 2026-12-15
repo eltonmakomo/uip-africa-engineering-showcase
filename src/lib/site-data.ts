@@ -217,61 +217,165 @@ export const clients = [
   { name: "ZINWA", logo: "/images/clients/zinwa.png", href: "https://www.zinwa.co.zw/" },
 ];
 
-export const services = [
+export type ServiceOffer = { title: string; text: string };
+
+export type Service = {
+  name: string;
+  image: string;
+  copy: string;
+  overview: string;
+  why: string;
+  offers: ServiceOffer[];
+  delivery: string[];
+  strengths: string[];
+  benefits: string[];
+  serves: string[];
+  projects: string[];
+};
+
+/** Client groups UIP Africa serves, as listed in the company profile (April 2026). */
+export const clientGroups = [
+  "Individuals",
+  "Local authorities and government departments",
+  "Private developers",
+  "Corporate developers such as pension funds and banks",
+  "Non-governmental organisations",
+];
+
+export const services: Service[] = [
   {
     name: "Transportation Engineering",
     image: marketTransport,
     copy: "Planning, design and optimisation of transport networks grounded in rigorous engineering principles and international best practice.",
     overview:
-      "UIP Africa delivers comprehensive planning, design and optimisation of transportation networks. Our approach is grounded in rigorous engineering principles and international best practices to enhance mobility, safety and infrastructure reliability.",
-    offers: ["Road design and rehabilitation", "Traffic engineering and analysis", "Transport infrastructure planning"],
-    differentiators: ["Rigorous engineering principles", "International best-practice design", "Integrated infrastructure planning"],
-    benefits: ["Optimised road safety and operational efficiency", "Predictable lifecycle costs", "Enhanced mobility for economic and community development"],
-    idealFor: ["Urban and intercity roads", "Industrial and mining access routes", "Transport rehabilitation programmes"],
+      "UIP Africa’s Transportation Engineering service delivers comprehensive planning, design and optimisation of transport networks. Our transportation division offers a one-stop shop for the planning, design, implementation, project management and maintenance of transport infrastructure, inclusive of roads and airports.",
+    why: "The provision of efficient, reliable and sustainable transportation systems is imperative to the economic growth of any nation. From preliminary feasibility to detailed design, our expertise supports strategic transport development and enhances infrastructure reliability.",
+    offers: [
+      { title: "Road design and rehabilitation", text: "Development of geometric road layouts, pavement designs and rehabilitation strategies aligned with international standards, ensuring operational efficiency and durability. This includes pavement condition assessment, drainage repair and upgrade, and safety and capacity analysis." },
+      { title: "Traffic engineering and analysis", text: "Detailed traffic surveys, data collection, transportation modelling and traffic impact assessments to optimise flow, improve safety and enhance system performance." },
+      { title: "Transport infrastructure planning", text: "Strategic road network planning, route location and feasibility assessments for transport corridors, urban and rural roads, intersections and interchanges, and industrial access routes." },
+      { title: "Documentation and contract administration", text: "Materials investigation, cost benefit analysis, specification and contract documents, tender documentation and adjudication, and contract administration through to completion." },
+    ],
+    delivery: [
+      "We approach each project with a universal view, understanding that each project presents a set of unique challenges that need to be dealt with in a cost-effective, sustainable and environmentally friendly manner, achieving the client’s goals.",
+      "Our team of engineers and technologists take advantage of emerging technologies to develop interactive 3D simulations that streamline design processes, give a comprehensive understanding of the design and present data in ways that enhance project management.",
+      "We have considerable expertise and capacity to take on transportation projects varying in complexity and magnitude, from inception through to completion.",
+    ],
+    strengths: ["Context-specific engineering solutions that meet regulatory standards", "Advanced traffic modelling and simulation tools", "Lifecycle-focused approach for sustainable, cost-effective infrastructure"],
+    benefits: ["Optimised road safety and operational efficiency", "Predictable lifecycle costs with minimised maintenance", "Enhanced mobility supporting economic and community development"],
+    serves: ["Urban and intercity road networks", "Industrial access and logistics routes", "Public sector transport initiatives"],
+    projects: ["zvirenje-road-construction-35km-sandawana-mine", "sherwood-road", "hyperfeed-plant"],
   },
   {
     name: "Structural Engineering",
     image: marketCommercial,
     copy: "Design and advisory solutions for reinforced concrete, steel and composite structures that optimise safety, durability and material efficiency.",
     overview:
-      "UIP Africa supports clients from conceptual design through construction supervision, ensuring compliance with international and local standards.",
-    offers: ["Structural analysis and design", "Structural assessment and rehabilitation", "Construction support and supervision"],
-    differentiators: ["Strict adherence to international and local engineering codes", "Optimisation of structural efficiency and cost-effectiveness", "Collaboration with design teams and contractors"],
-    benefits: ["Assurance of structural integrity", "Reduced material and construction costs", "Smooth delivery with minimal variation"],
-    idealFor: ["Commercial and industrial developments", "Warehousing and logistics infrastructure", "Institutional and mixed-use buildings"],
+      "Our Structural Engineering service provides comprehensive design and advisory solutions for all types of structures. UIP Africa ensures compliance with international and local standards and supports clients from conceptual design through construction supervision.",
+    why: "Safety, stability, performance, aesthetics, cost and durability are key considerations in the design of structures. We balance these considerations to meet the needs of owners and end users without compromising the safety and sustainability of the structure.",
+    offers: [
+      { title: "Structural analysis and design", text: "Design of reinforced concrete, steel and composite structures, for buildings varying in size and complexity, using advanced software and validated engineering methods." },
+      { title: "Structural assessment and rehabilitation", text: "Evaluation of existing structures, load assessments and retrofitting solutions to extend lifespan and enhance safety, including restoration techniques such as underpinning and crack repair." },
+      { title: "Construction support and supervision", text: "Technical oversight, inspections and quality control during construction, ensuring adherence to design specifications and quality standards." },
+      { title: "Specialist structures", text: "Water retaining structures, sports facilities, bridges, steelwork in manufacturing plants, and telecom towers and radio masts, including risk-based inspection of towers and masts." },
+    ],
+    delivery: [
+      "Our engineers and technologists make use of available technologies and materials in the design and implementation of structural engineering projects. Our teams use BIM software to streamline processes such as clash detection, quantity take-offs, cost estimates and construction programming.",
+      "UIP Africa is committed to preserving the environment and reducing carbon footprint, and promotes the implementation of green building design principles on all its projects.",
+      "We have a proven track record in the delivery of structural engineering designs for residential, commercial, public and industrial developments.",
+    ],
+    strengths: ["Strict adherence to international and local engineering codes", "Optimisation of structural efficiency and cost-effectiveness", "Collaborative engagement with design teams and contractors"],
+    benefits: ["Assurance of structural integrity and regulatory compliance", "Reduced material and construction costs", "Smooth construction delivery with minimal variation"],
+    serves: ["Commercial and industrial developments", "Warehousing and logistics infrastructure", "Institutional and mixed-use buildings"],
+    projects: ["dema-power-station", "chisipite-wedding-venue", "2000mt-lpg-depot-ruwa"],
   },
   {
     name: "Water & Sanitation Engineering",
     image: marketWater,
     copy: "Reliable water supply, wastewater collection and treatment solutions designed for compliance, stewardship and public health.",
     overview:
-      "UIP Africa provides end-to-end Water and Sanitation Engineering services, ensuring sustainable and reliable water supply, wastewater collection and treatment solutions. Our designs prioritise regulatory compliance, environmental stewardship and public health outcomes.",
-    offers: ["Water supply system design", "Sewerage and wastewater systems", "Hydraulic analysis and feasibility studies"],
-    differentiators: ["Long-term operational efficiency and resilience", "Environmental best-practice integration", "Planning, design and regulatory expertise"],
+      "UIP Africa provides end-to-end Water and Sanitation Engineering services, ensuring sustainable and reliable water supply, wastewater collection and treatment solutions. We provide our expertise in the planning, design and management of water and sanitation engineering services for both private and public sectors.",
+    why: "Access to safe drinking water and basic sanitation is vital for health. It is impossible to break the cycle of poverty in Africa without sustainable solutions to water and sanitation issues, so our designs prioritise regulatory compliance, environmental stewardship and public health outcomes.",
+    offers: [
+      { title: "Water supply system design", text: "Design and construction management of bulk water supply, water pipelines, water reticulation, reservoirs, water pump stations and raw water intake structures." },
+      { title: "Sewerage and wastewater systems", text: "Sewer reticulation, sewer pump stations, wastewater treatment plants and dry sanitation, designed for reliable collection and treatment." },
+      { title: "Water treatment and quality", text: "Design of water treatment works, supported by water quality assessments." },
+      { title: "Hydraulic analysis and feasibility studies", text: "Detailed studies that ascertain water and sanitation requirements, taking into account accessibility, conveyance, processing, operational and discharge challenges." },
+    ],
+    delivery: [
+      "We carry out detailed feasibility studies to ascertain water and sanitation requirements, taking into account accessibility, conveyance, processing, operational and discharge challenges.",
+      "We interrogate the possible options and recommend cost-effective, practical and sustainable solutions which meet present and future needs.",
+    ],
+    strengths: ["Long-term operational efficiency and resilience", "Environmental best-practice integration", "Planning, design and regulatory expertise"],
     benefits: ["Reliable water and wastewater management", "Reduced operational and lifecycle costs", "Compliance with environmental and public health standards"],
-    idealFor: ["Residential, commercial and industrial developments", "Municipal water and wastewater projects", "Large-scale township planning"],
+    serves: ["Residential, commercial and industrial developments", "Municipal water and wastewater projects", "Large-scale township planning"],
+    projects: ["ziminya-dam-water-security-irrigation-project", "plumtree-water-wastewater-infrastructure-technical-assessment-and-designs", "baobab-and-empumalanga-phase-iv-housing-stands-for-hwange-expansion-project"],
   },
   {
     name: "Project Management",
     image: marketPublic,
     copy: "Structured planning, coordination and control to safeguard quality, cost and timelines across infrastructure delivery.",
     overview:
-      "UIP Africa applies project management methodologies aligned with global standards to coordinate stakeholders, manage risks and monitor contractor performance.",
-    offers: ["Project planning and scheduling", "Cost control and risk management", "Construction oversight and compliance"],
-    differentiators: ["Structured project management frameworks", "Effective stakeholder coordination", "Proactive risk identification and mitigation"],
-    benefits: ["Predictable project costs and schedules", "Reduced operational and contractual risks", "High-quality project delivery"],
-    idealFor: ["Multi-disciplinary engineering projects", "Infrastructure and industrial developments", "Public and private sector capital projects"],
+      "UIP Africa’s Project Management service ensures the successful delivery of engineering and infrastructure projects through comprehensive planning, coordination and control.",
+    why: "We safeguard quality, cost and timelines by applying structured project management methodologies aligned with global standards, so clients get predictable costs and schedules and reduced operational and contractual risk.",
+    offers: [
+      { title: "Project planning and scheduling", text: "Development of detailed project programmes, milestones and resource allocation plans." },
+      { title: "Cost control and risk management", text: "Budget management, cost reporting and proactive risk mitigation strategies to ensure project success." },
+      { title: "Construction oversight and compliance", text: "Monitoring contractor performance, quality assurance and adherence to regulatory and contractual requirements." },
+    ],
+    delivery: [
+      "We add value throughout the project cycle: project initiation, definition, planning, detailed planning, execution, monitoring and control, closing and review.",
+      "UIP Africa is firmly founded on a project implementation background with top local and international contracting firms. This footing allows us to add value to any project, regardless of size, at all project life cycle stages, and to anticipate and mitigate challenges.",
+    ],
+    strengths: ["Structured project management frameworks", "Effective stakeholder coordination and communication", "Proactive risk identification and mitigation"],
+    benefits: ["Predictable project costs and schedules", "Reduced operational and contractual risks", "High-quality project delivery with minimal variation"],
+    serves: ["Multi-disciplinary engineering projects", "Infrastructure and industrial developments", "Public and private sector capital projects"],
+    projects: ["project-management", "undp-offices-refurbishment", "belvedere-service-station"],
   },
   {
     name: "Stormwater Management & Design",
     image: projectZiminya,
     copy: "Engineered drainage solutions that mitigate flooding, erosion and stormwater impacts on infrastructure and communities.",
     overview:
-      "UIP Africa’s Stormwater Management service delivers engineered solutions to mitigate flooding, erosion and stormwater impacts on infrastructure and communities. Our designs prioritise regulatory compliance, environmental protection and resilience against extreme weather events.",
-    offers: ["Stormwater drainage design", "Flood risk assessment", "Sustainable drainage systems"],
-    differentiators: ["Data-driven hydrological modelling", "Climate-resilient, environmentally sustainable design", "Integration with transportation and urban planning"],
-    benefits: ["Mitigated flood and erosion risks", "Environmental and municipal compliance", "Long-term operational resilience"],
-    idealFor: ["Large-scale urban developments", "Industrial and logistics parks", "Road and public infrastructure projects"],
+      "UIP Africa’s Stormwater Management service delivers engineered solutions to mitigate flooding, erosion and stormwater impacts on infrastructure and communities.",
+    why: "Effective planning, design and management of stormwater runoff is imperative for any development. Our designs prioritise regulatory compliance, environmental protection and resilience against extreme weather events.",
+    offers: [
+      { title: "Stormwater drainage design", text: "Drainage planning, and the design and optimisation of culverts, channels and networks to manage stormwater efficiently." },
+      { title: "Flood risk assessment", text: "Hydrological and hydraulic modelling to identify, quantify and mitigate potential flood hazards." },
+      { title: "Sustainable drainage systems (SuDS)", text: "Integration of environmentally sensitive solutions including attenuation ponds and green infrastructure." },
+      { title: "Flood and erosion protection works", text: "Protection works that guard developments, roads and communities against flooding and erosion." },
+    ],
+    delivery: [
+      "Our team of experienced and knowledgeable engineers uses data-driven hydrological and hydraulic modelling, with GIS integration, to plan and design drainage.",
+      "Stormwater design is integrated with transportation and urban planning so that drainage, roads and development layouts are resolved together.",
+    ],
+    strengths: ["Data-driven hydrological modelling", "Climate-resilient and environmentally sustainable designs", "Integration with transportation and urban planning"],
+    benefits: ["Mitigated flood and erosion risks", "Compliance with environmental and municipal standards", "Long-term operational resilience"],
+    serves: ["Large-scale urban developments", "Industrial and logistics parks", "Road and public infrastructure projects"],
+    projects: ["northgate-estate-integrated-housing-development", "dacomb-drive-cluster-housing-development", "westprop-pomona-city-flats"],
+  },
+  {
+    name: "Survey & Geomatics",
+    image: marketResidential,
+    copy: "High-accuracy spatial data for infrastructure design, construction and land development.",
+    overview:
+      "Our Survey & Geomatics service provides precise spatial data to support infrastructure design, construction and land development. Our professionally qualified land surveyors offer a broad range of survey services, from topographical surveys to precision engineering surveying and 3D modelling of environments.",
+    why: "Accurate and reliable site data minimises errors in design and construction and streamlines project coordination and execution.",
+    offers: [
+      { title: "Topographical surveys", text: "Detailed site surveys and area mapping capturing contours, elevations and features for design and planning purposes." },
+      { title: "Engineering surveys", text: "Construction layout, setting out of road works and earthworks, control surveys on existing construction projects, and as-built verification to ensure compliance with design specifications." },
+      { title: "Geospatial data processing and GIS", text: "Digital terrain model (DTM) surveys, GIS contour mapping, high-definition overlay and 3D imaging, with data integration to support informed decision-making." },
+      { title: "Surveys of existing infrastructure", text: "Detailed surveys of existing infrastructure to support assessment, rehabilitation and design." },
+      { title: "Mine surveys", text: "Scanning of stockpiles and quarries for quantity calculations, rehabilitation designs and ramp gradient designs." },
+    ],
+    delivery: [
+      "UIP Africa has a team of professionally qualified land surveyors, using advanced technology and best-practice methods to deliver high-accuracy measurements and actionable insight.",
+      "We hold a wealth of up-to-date precision survey equipment, such as total stations, survey drones and GPS systems.",
+    ],
+    strengths: ["High-precision surveying instruments", "Experienced survey teams delivering accurate, timely data", "GIS and spatial analytics integrated for planning efficiency"],
+    benefits: ["Accurate and reliable site data", "Minimised errors in design and construction", "Streamlined project coordination and execution"],
+    serves: ["Large infrastructure projects", "Urban planning and development", "Industrial and commercial construction"],
+    projects: ["totalenergies-kadoma-service-station-quick-service-restaurant-project", "hyperfeed-plant"],
   },
   {
     name: "Infrastructure Asset Management",
@@ -279,21 +383,43 @@ export const services = [
     copy: "Structured asset management that helps clients maximise the value, reliability and lifespan of infrastructure assets.",
     overview:
       "UIP Africa provides structured Asset Management services that enable clients to maximise the value, reliability and lifespan of infrastructure assets. Our approach uses industry-standard frameworks and data-driven insight to inform strategic decisions.",
-    offers: ["Asset condition assessment", "Maintenance and renewal planning", "Asset data and performance management"],
-    differentiators: ["Lifecycle planning aligned with ISO 55000 principles", "Data-driven asset allocation", "Municipal, industrial and commercial experience"],
-    benefits: ["Extended asset longevity", "Reduced unplanned maintenance costs", "Evidence-based decision making"],
-    idealFor: ["Municipal and utility infrastructure", "Industrial and commercial facilities", "Multi-asset portfolios"],
+    why: "Structured asset management extends asset longevity and reliability, reduces unplanned maintenance and operational costs, and gives clients the evidence they need for capital planning.",
+    offers: [
+      { title: "Asset condition assessment", text: "Comprehensive evaluations of asset health and operational risks to inform maintenance and renewal strategies." },
+      { title: "Maintenance and renewal planning", text: "Lifecycle planning, budgeting and prioritisation to extend asset performance and reduce unexpected costs." },
+      { title: "Asset data and performance management", text: "Development of digital asset registers, reporting frameworks and performance monitoring systems." },
+    ],
+    delivery: [
+      "Our planning is lifecycle-based and aligned with ISO 55000 principles, with data-driven decision support for optimal asset allocation.",
+      "We bring proven experience in municipal, industrial and commercial infrastructure.",
+    ],
+    strengths: ["Lifecycle planning aligned with ISO 55000 principles", "Data-driven decision support for optimal asset allocation", "Municipal, industrial and commercial experience"],
+    benefits: ["Extended asset longevity and reliability", "Reduced unplanned maintenance and operational costs", "Evidence-based decision-making for capital planning"],
+    serves: ["Municipal and utility infrastructure", "Industrial and commercial facilities", "Multi-asset portfolios requiring lifecycle management"],
+    projects: ["totalenergies-kadoma-service-station-quick-service-restaurant-project", "greenhill-estate-bloemfontein"],
   },
   {
-    name: "Survey & Geomatics",
-    image: marketResidential,
-    copy: "High-accuracy spatial data for infrastructure design, construction and land development.",
+    name: "Engineering Consultancy & Advisory",
+    image: marketMining,
+    copy: "Engineering advice and client-side support at every stage of a project’s life cycle, from inception to completion.",
     overview:
-      "Our Survey & Geomatics service provides precise spatial data to support infrastructure design, construction and land development. Using advanced technology and best-practice methods, UIP Africa delivers high-accuracy measurements and actionable insight.",
-    offers: ["Topographical surveys", "Engineering surveys", "Geospatial data processing and GIS"],
-    differentiators: ["High-precision surveying instruments", "Experienced survey teams", "GIS and spatial analytics integration"],
-    benefits: ["Accurate and reliable site data", "Minimised design and construction errors", "Faster project coordination"],
-    idealFor: ["Large infrastructure projects", "Urban planning and development", "Industrial and commercial construction"],
+      "UIP Africa provides unique and sustainable solutions for clients at all stages of a project’s life cycle. We aim to understand the goals of our clients and to journey with them right from project inception through to completion.",
+    why: "Firmly founded on a project implementation background with top local and international contracting firms, we are intimate with the infrastructure development landscape. This allows us to add value to any project, regardless of size, at all project life cycle stages, and to anticipate and mitigate challenges.",
+    offers: [
+      { title: "Feasibility studies", text: "Detailed studies that interrogate the possible options and recommend cost-effective, practical and sustainable solutions which meet present and future needs." },
+      { title: "Cost benefit analysis", text: "Cost benefit analysis and materials investigation carried out alongside planning and feasibility work." },
+      { title: "Condition and technical assessments", text: "Pavement and structural condition assessments, and technical assessments of existing infrastructure, to inform rehabilitation and restoration." },
+      { title: "Tender documentation and adjudication", text: "Specification and contract documents, tender documentation and adjudication." },
+      { title: "Contract administration and supervision", text: "Contract administration, construction supervision and quality control, including supervising design teams and contractors on behalf of the developer." },
+    ],
+    delivery: [
+      "We believe in ethical, transparent and professional conduct, consistently. To create long-term relationships with our clients, we aim to be responsive and relevant by delivering value.",
+      "Our teams work with current software such as Bentley and Autodesk products, Prokon and ArcGIS/QGIS, and use secure cloud systems for information storage, management and sharing.",
+    ],
+    strengths: ["Project implementation background with leading contractors", "Client-side thinking from inception to completion", "Open to ideas that challenge conventional views and drive innovation"],
+    benefits: ["Value added at every project life cycle stage", "Challenges anticipated and mitigated early", "Sustainable solutions that respect the environment"],
+    serves: ["Projects at initiation and definition stage", "Developments needing client-side engineering oversight", "Existing infrastructure requiring assessment"],
+    projects: ["plumtree-water-wastewater-infrastructure-technical-assessment-and-designs", "project-management", "lafarge-low-cost-housing"],
   },
 ];
 

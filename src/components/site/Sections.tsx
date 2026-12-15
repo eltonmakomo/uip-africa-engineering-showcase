@@ -208,7 +208,7 @@ export function About() {
           </p>
           <div className="mt-9 flex flex-wrap gap-6">
             <Link to="/about" className="link-underline font-sans text-xs uppercase tracking-[0.2em] text-accent">Our story →</Link>
-            <Link to="/people" className="link-underline font-sans text-xs uppercase tracking-[0.2em] text-accent">Meet the team →</Link>
+            <Link to="/team" className="link-underline font-sans text-xs uppercase tracking-[0.2em] text-accent">Meet the team →</Link>
           </div>
         </Reveal>
       </div>
@@ -470,14 +470,14 @@ export function Services({ showHead = true }: { showHead?: boolean } = {}) {
       {showHead && (
         <div className="shell">
           <SectionHead
-            eyebrow="Services"
-            title="Engineering that stays connected"
-            copy="From the appointed engineer to the team on site, our services carry one line of technical responsibility through the project."
+            eyebrow="What we do"
+            title="Services"
+            copy="Delivering engineering consultancy, design and advisory services across Zimbabwe and Africa, from inception to completion."
             action={{ label: "Explore all services", href: "/services" }}
           />
         </div>
       )}
-      <ul aria-label="Engineering services" className={`shell grid auto-rows-fr gap-4 sm:grid-cols-2 lg:grid-cols-3 ${showHead ? "mt-10 md:mt-12" : ""}`}>
+      <ul aria-label="Engineering services" className={`shell grid auto-rows-fr gap-4 sm:grid-cols-2 xl:grid-cols-4 ${showHead ? "mt-10 md:mt-12" : ""}`}>
         {services.map((s, i) => {
           return (
             <li key={s.name}>
@@ -488,7 +488,7 @@ export function Services({ showHead = true }: { showHead?: boolean } = {}) {
                 className="group flex h-full min-h-[20rem] flex-col border-t-4 border-gold bg-primary p-7 text-primary-foreground transition-colors duration-300 hover:bg-ink focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-gold md:p-8"
               >
                   <span className="index-num text-xs text-gold">{String(i + 1).padStart(2, "0")}</span>
-                  <h3 className="mt-5 text-2xl uppercase leading-[1.1] md:text-3xl">{s.name}</h3>
+                  <h3 className="mt-5 text-2xl uppercase leading-[1.1] md:text-3xl xl:text-2xl">{s.name}</h3>
                   <p className="mt-4 mb-7 text-sm leading-relaxed text-primary-foreground">{s.copy}</p>
                   <span className="mt-auto flex items-center justify-between border-t border-primary-foreground/25 pt-4 text-xs font-bold uppercase tracking-[0.16em] text-gold">
                     Read more
@@ -746,10 +746,10 @@ export function ContactBlock() {
 
 export function SiteFooter() {
   const primaryLinks = [
-    ["About", "/about"], ["Projects", "/projects"], ["People", "/people"],
+    ["About", "/about"], ["Projects", "/projects"], ["Team", "/team"],
   ] as const;
   const secondaryLinks = [
-    ["Disciplines", "/disciplines"], ["Services", "/services"], ["Insights", "/insights"], ["Contact", "/contact"],
+    ["Services", "/services"], ["Insights", "/insights"], ["Careers", "/careers"], ["Contact", "/contact"],
   ] as const;
 
   return (
