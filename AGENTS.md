@@ -12,3 +12,4 @@
 - Project case-study sections (challenge, contribution, solution, outcomes) are derived at render time from each project's published `details` via `src/lib/project-story.ts` — keeps content sourced from the live site without hand-splitting 26 records.
 - Disciplines (technical fields) and services (lifecycle phases) are kept separate; disciplines cross-link to services by slug and to projects by sector match.
 - Use the shared ink tokens for complementary black surfaces and overlays; primary and gold tokens retain the dominant brand colours so the palette stays coordinated.
+- Keep the shared Services grid single-faced with equal-height cards and visible descriptions and links; homepage and services index must share this readable presentation.

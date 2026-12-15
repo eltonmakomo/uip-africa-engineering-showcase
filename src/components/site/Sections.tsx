@@ -459,26 +459,6 @@ export function Clients() {
 }
 
 
-const bentoSpans = [
-  "sm:col-span-2 lg:row-span-2",
-  "",
-  "",
-  "",
-  "",
-  "lg:col-span-2",
-  "lg:col-span-2",
-];
-
-const serviceTiles = [
-  "bg-muted text-foreground",
-  "bg-gold text-gold-foreground",
-  "bg-ink text-ink-foreground",
-  "bg-card text-foreground",
-  "bg-accent text-accent-foreground",
-  "bg-secondary text-secondary-foreground",
-  "bg-blush text-foreground",
-];
-
 export function Services({ showHead = true }: { showHead?: boolean } = {}) {
   return (
     <section id="services" className="py-16 md:py-24">
@@ -492,32 +472,23 @@ export function Services({ showHead = true }: { showHead?: boolean } = {}) {
           />
         </div>
       )}
-      <ul className={`grid auto-rows-[22rem] gap-3 px-3 sm:grid-cols-2 lg:grid-cols-4 lg:auto-rows-[20rem] ${showHead ? "mt-10 md:mt-12" : ""}`}>
+      <ul aria-label="Engineering services" className={`shell grid auto-rows-fr gap-4 sm:grid-cols-2 lg:grid-cols-3 ${showHead ? "mt-10 md:mt-12" : ""}`}>
         {services.map((s, i) => {
-          const tone = serviceTiles[i % serviceTiles.length];
           return (
-            <li key={s.name} className={`flip-card ${bentoSpans[i] ?? ""}`}>
+            <li key={s.name}>
               <Link
                 to="/services/$slug"
                 params={{ slug: toSlug(s.name) }}
                 aria-label={`${s.name} — read more`}
-                className="flip-card-inner group block h-full"
+                className="group flex h-full min-h-[20rem] flex-col border-t-4 border-gold bg-primary p-7 text-primary-foreground transition-colors duration-300 hover:bg-ink focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-gold md:p-8"
               >
-                <div className={`flip-face flex flex-col p-8 md:p-10 ${tone}`}>
-                  <h3 className={`max-w-[14ch] uppercase leading-[1.05] ${i === 0 ? "text-4xl md:text-6xl" : "text-2xl md:text-3xl"}`}>{s.name}</h3>
-                  <p className="mt-auto font-mono text-[0.625rem] uppercase tracking-[0.2em] opacity-60">Hover to explore</p>
-                </div>
-                <div className={`flip-face flip-back flex flex-col p-8 md:p-10 ${tone}`}>
-                  <h3 className="max-w-[16ch] text-2xl uppercase leading-[1.05]">{s.name}</h3>
-                  <p className="mt-4 text-sm leading-relaxed opacity-85 md:text-base">{s.copy}</p>
-                  <ul className={`mt-6 space-y-2 text-sm opacity-85 ${i === 0 ? "" : "hidden"}`}>
-                    {s.offers.map((o) => <li key={o} className="flex gap-3"><span className="mt-2 h-1 w-1 shrink-0 bg-current" />{o}</li>)}
-                  </ul>
-                  <span className="mt-auto flex items-center justify-between border-t border-current/35 pt-4 text-xs font-bold uppercase tracking-[0.16em]">
+                  <span className="index-num text-xs text-gold">{String(i + 1).padStart(2, "0")}</span>
+                  <h3 className="mt-5 text-2xl uppercase leading-[1.1] md:text-3xl">{s.name}</h3>
+                  <p className="mt-4 mb-7 text-sm leading-relaxed text-primary-foreground/85">{s.copy}</p>
+                  <span className="mt-auto flex items-center justify-between border-t border-primary-foreground/25 pt-4 text-xs font-bold uppercase tracking-[0.16em] text-gold">
                     Read more
-                    <ArrowUpRight aria-hidden="true" className="h-5 w-5" />
+                    <ArrowUpRight aria-hidden="true" className="h-5 w-5 shrink-0" />
                   </span>
-                </div>
               </Link>
             </li>
           );

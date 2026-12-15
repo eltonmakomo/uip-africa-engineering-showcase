@@ -14,3 +14,6 @@
 - [x] Remove the two superseded footer slogans
 - [x] Unify the site around a burgundy, gold and warm ivory palette
 - [x] Verify the updated homepage and About page on desktop and mobile
+- [x] Review Zutari’s design principles without copying its visual identity
+- [x] Replace the mixed service tiles with equal-sized, always-readable burgundy and gold cards
+- [x] Check the service grid and links on desktop and touch screens
