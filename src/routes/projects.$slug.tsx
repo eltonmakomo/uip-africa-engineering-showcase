@@ -80,7 +80,7 @@ function ProjectDetail() {
               <dl className="mt-4 border-t border-border">
                 {facts.filter(([, v]) => v && v !== "-").map(([label, value]) => (
                   <div key={label} className="grid grid-cols-[7rem_minmax(0,1fr)] gap-4 border-b border-border py-4">
-                    <dt className="font-mono text-[0.625rem] uppercase tracking-[0.18em] text-muted-foreground">{label}</dt>
+                    <dt className="text-sm font-bold uppercase tracking-[0.12em] text-muted-foreground">{label}</dt>
                     <dd className="text-sm leading-snug">{value}</dd>
                   </div>
                 ))}

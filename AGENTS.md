@@ -15,5 +15,7 @@
 - Keep the shared Services grid single-faced with equal-height cards and visible descriptions and links; homepage and services index must share this readable presentation.
 - Use Titillium Web for headings and Source Sans 3 for body and metadata, with shared readable size tokens and high-contrast text; no monospace font is loaded.
 - Keep the homepage's Northgate aerial image in the project showcase only; use a text-led Why statistic and a different civil infrastructure image to prevent repetition.
-- Service pages render from the `services` array in `src/lib/site-data.ts` (offers with explanations, delivery, strengths, serves, related project slugs); header dropdown, footer and grids all read that array so order is set in one place.
+- Service pages render from the `services` array in `src/lib/site-data.ts` (offers with text, item lists or at-a-glance summaries, delivery, strengths, audience, related project slugs); header dropdown, footer and grids all read that array so order is set in one place. A `flagship` service lists its offers in the menu as hash links that open the matching accordion item.
 - `/disciplines` permanently redirects to `/services`; `PageShell` takes `showCta={false}` when a page ends with its own call to action.
+- Project service tags, sectors and provinces are derived in `src/lib/project-tags.ts` (sector label + each service's related-project list + a slug→place map) — keeps the 26 live-site records untouched; the Projects page filters live in URL search params.
+- Headline figures come only from `impactNumbers` in `Sections.tsx`; do not add other counters (client instruction).

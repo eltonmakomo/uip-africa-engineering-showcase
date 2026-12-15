@@ -3,18 +3,20 @@ import { z } from "zod";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
+import { services } from "@/lib/site-data";
 
 const schema = z.object({
   name: z.string().trim().min(2, "Please enter your name").max(100),
   email: z.string().trim().email("Please enter a valid email address").max(255),
   phone: z.string().trim().max(30).optional(),
+  service: z.string().trim().max(80).optional(),
   subject: z.string().trim().min(3, "Please add a subject").max(150),
   message: z.string().trim().min(10, "Tell us a little about your project (10+ characters)").max(2000),
 });
 
 type Field = keyof z.infer<typeof schema>;
 
-export function ContactForm({ compact = false }: { compact?: boolean }) {
+export function ContactForm(_props: { compact?: boolean } = {}) {
   const [errors, setErrors] = useState<Partial<Record<Field, string>>>({});
   const [sent, setSent] = useState(false);
 
@@ -30,7 +32,7 @@ export function ContactForm({ compact = false }: { compact?: boolean }) {
     }
     setErrors({});
     const v = result.data;
-    const body = `Name: ${v.name}\nEmail: ${v.email}\nPhone: ${v.phone || "-"}\n\n${v.message}`;
+    const body = `Name: ${v.name}\nEmail: ${v.email}\nPhone / WhatsApp: ${v.phone || "-"}\nService needed: ${v.service || "-"}\n\n${v.message}`;
     window.location.href = `mailto:info@uipafrica.com?subject=${encodeURIComponent(v.subject)}&body=${encodeURIComponent(body)}`;
     setSent(true);
   };
@@ -64,8 +66,16 @@ export function ContactForm({ compact = false }: { compact?: boolean }) {
     <form noValidate onSubmit={onSubmit} className="grid gap-5 sm:grid-cols-2">
       {field("name", "Your name *", <Input {...common("name")} autoComplete="name" />)}
       {field("email", "Your email *", <Input {...common("email")} type="email" autoComplete="email" />)}
-      {!compact && field("phone", "Phone", <Input {...common("phone")} type="tel" autoComplete="tel" />)}
-      {field("subject", "Subject *", <Input {...common("subject")} />, compact)}
+      {field("phone", "Phone / WhatsApp", <Input {...common("phone")} type="tel" autoComplete="tel" />)}
+      {field(
+        "service",
+        "Service needed",
+        <select {...common("service")} defaultValue="" className="h-12 w-full min-w-0 border border-input bg-card px-3 text-base">
+          <option value="">Select a service</option>
+          {services.map((s) => <option key={s.name} value={s.name}>{s.name}</option>)}
+        </select>,
+      )}
+      {field("subject", "Subject *", <Input {...common("subject")} />, true)}
       {field("message", "Your project *", <Textarea {...common("message")} className="min-h-36 rounded-none bg-card" />, true)}
       <Button type="submit" className="h-12 rounded-none px-8 text-xs font-bold uppercase tracking-[0.16em] sm:col-start-2 sm:justify-self-end">
         Send enquiry

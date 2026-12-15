@@ -1,10 +1,11 @@
 import heroVideo from "@/assets/uip-quality.mp4.asset.json";
 import purposeImg from "@/assets/purpose-planning.jpg";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef } from "react";
 import { Link } from "@tanstack/react-router";
 import { ArrowUpRight } from "lucide-react";
 import { Reveal } from "./Reveal";
 import { ContactForm } from "./ContactForm";
+import { filterProjects, projectFilters, taggedProjects, type ProjectFilter, type TaggedProject } from "@/lib/project-tags";
 import {
   appointments,
   clients,
@@ -57,33 +58,6 @@ function SectionHead({
   );
 }
 
-function CountUp({ value }: { value: string }) {
-  const target = parseInt(value, 10) || 0;
-  const suffix = value.replace(/^\d+/, "");
-  const ref = useRef<HTMLSpanElement>(null);
-  const [n, setN] = useState(target);
-  useEffect(() => {
-    const el = ref.current;
-    if (!el || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    setN(0);
-    let raf = 0;
-    const io = new IntersectionObserver(([e]) => {
-      if (!e?.isIntersecting) return;
-      io.disconnect();
-      const start = performance.now();
-      const tick = (t: number) => {
-        const k = Math.min(1, (t - start) / 1800);
-        setN(Math.round(target * (1 - Math.pow(1 - k, 3))));
-        if (k < 1) raf = requestAnimationFrame(tick);
-      };
-      raf = requestAnimationFrame(tick);
-    });
-    io.observe(el);
-    return () => { io.disconnect(); cancelAnimationFrame(raf); };
-  }, [target]);
-  return <span ref={ref}>{n}{suffix}</span>;
-}
-
 export function Hero() {
   return (
     <section id="top" className="relative overflow-hidden bg-ink text-ink-foreground">
@@ -126,55 +100,34 @@ export function Hero() {
           </div>
         </div>
 
-        <div>
-          <dl className="mt-12 grid grid-cols-2 border-t border-ink-foreground/25 md:grid-cols-4">
-            {[
-              ["10+", "Years in practice"],
-              ["120+", "Projects delivered"],
-              [String(projects.length), "Featured case studies"],
-              [String(services.length), "Engineering services"],
-            ].map(([value, label]) => (
-              <div key={label} className="border-ink-foreground/25 py-5 pr-4 md:border-r md:last:border-r-0 md:[&:not(:first-child)]:pl-6">
-                <dt className="sr-only">{label}</dt>
-                <dd className="index-num text-3xl font-semibold md:text-4xl"><CountUp value={value ?? ""} /></dd>
-                <p className="mt-1 text-sm font-semibold uppercase tracking-[0.14em] text-ink-foreground">{label}</p>
-              </div>
-            ))}
-          </dl>
-        </div>
       </div>
     </section>
   );
 }
 
+export const impactNumbers = [
+  ["26", "Featured projects, in Zimbabwe and South Africa"],
+  ["USD 28M+", "Featured project value"],
+  ["60+", "Years combined experience"],
+  ["8", "Specialist services"],
+] as const;
+
 export function Impact() {
   return (
-    <section className="border-y border-border bg-card py-16 md:py-24">
+    <section aria-labelledby="impact-heading" className="border-y border-border bg-card py-16 md:py-24">
       <div className="shell">
-        <SectionHead
-          eyebrow="Impact"
-          title="Measured in assets that work."
-          copy="Verified figures from projects UIP Africa has engineered across Zimbabwe."
-        />
-        <ul className="mt-10 grid gap-px border border-border bg-border sm:grid-cols-2 lg:grid-cols-4 md:mt-12">
-          {[
-            ["±98M m³", "Water storage engineered", "Ziminya Dam, Matabeleland North", "ziminya-dam-water-security-irrigation-project"],
-            ["7,000+", "Residential stands serviced", "Northgate Estate, Harare", "northgate-estate-integrated-housing-development"],
-            ["352", "Apartments structurally designed", "WestProp Pomona City Flats", "westprop-pomona-city-flats"],
-            ["±3 months", "Emergency market rebuild", "Mbare Musika, Harare", "mbare-musika-temporary-traders-market-redevelopment"],
-          ].map(([value, label, where, slug], i) => (
-            <Reveal as="li" key={label} delay={i * 70} className="bg-card">
-              <Link to="/projects/$slug" params={{ slug: slug ?? "" }} className="group flex h-full flex-col p-7 md:p-8">
-                <p className="index-num text-4xl font-semibold text-accent md:text-5xl">{value}</p>
-                <p className="mt-4 text-base font-semibold">{label}</p>
-                <p className="mt-auto flex items-center justify-between pt-6 text-xs text-muted-foreground">
-                  {where}
-                  <ArrowUpRight aria-hidden="true" className="h-4 w-4 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
-                </p>
-              </Link>
+        <Reveal>
+          <p className="eyebrow">Impact</p>
+          <h2 id="impact-heading" className="display-lg mt-5">Impact numbers</h2>
+        </Reveal>
+        <dl className="mt-10 grid auto-rows-fr gap-4 sm:grid-cols-2 lg:grid-cols-4 md:mt-12">
+          {impactNumbers.map(([value, label], i) => (
+            <Reveal key={label} delay={i * 70} className="flex flex-col-reverse justify-end border-t-4 border-gold bg-primary p-7 text-primary-foreground md:p-8">
+              <dt className="mt-4 text-lg font-semibold leading-snug">{label}</dt>
+              <dd className="font-display text-4xl font-bold leading-none text-gold md:text-5xl">{value}</dd>
             </Reveal>
           ))}
-        </ul>
+        </dl>
       </div>
     </section>
   );
@@ -255,13 +208,16 @@ export function Sustainability() {
       <img ref={imgRef} src={purposeImg} alt="Engineers planning a sustainable energy project over drawings" className="absolute inset-0 h-full w-full object-cover object-[70%_center] scale-[1.2] will-change-transform" loading="lazy" />
       <div className="shell relative py-20 md:py-28">
         <Reveal>
-          <div className="max-w-md bg-ink/85 p-8 shadow-2xl backdrop-blur-sm md:p-10">
+          <div className="max-w-xl border-t-4 border-gold bg-ink/90 p-8 shadow-2xl backdrop-blur-sm md:p-10">
             <p className="font-sans text-sm font-semibold uppercase tracking-[0.22em] text-ink-accent">Sustainability</p>
-            <blockquote className="mt-5 font-display text-2xl font-semibold leading-[1.15] md:text-3xl">
-              “Every development we embark on is done with sustainability and respect for the environment in mind.”
-            </blockquote>
-            <Link to="/about" className="mt-8 inline-flex items-center gap-3 border-b border-ink-foreground/60 pb-2 text-sm font-bold">
-              Our vision &amp; mission <ArrowUpRight aria-hidden="true" className="h-4 w-4" />
+            <h2 className="mt-5 font-display text-3xl font-bold uppercase leading-[1.05] md:text-5xl">
+              Engineering progress. Preserving nature.
+            </h2>
+            <p className="mt-6 text-lg leading-relaxed">
+              At UIP Africa, sustainability is embedded in our engineering practices. We believe infrastructure development should improve the quality of human life while preserving the natural environment upon which communities depend.
+            </p>
+            <Link to="/sustainability" className="mt-8 inline-flex items-center gap-3 border-b border-gold pb-2 text-sm font-bold uppercase tracking-[0.14em] text-gold">
+              Our sustainability approach <ArrowUpRight aria-hidden="true" className="h-4 w-4" />
             </Link>
           </div>
         </Reveal>
@@ -512,21 +468,28 @@ const SELECTED = [
   "totalenergies-kadoma-service-station-quick-service-restaurant-project",
 ];
 
-function ProjectCard({ p, delay = 0 }: { p: (typeof projects)[number]; delay?: number }) {
-  const where = "location" in p && p.location ? p.location : p.meta;
+function ProjectCard({ p, delay = 0 }: { p: TaggedProject; delay?: number }) {
+  const where = [p.place, p.province && p.province !== p.place ? p.province : undefined].filter(Boolean).join(", ");
   return (
-    <Reveal as="li" delay={delay} className="bg-card hover-burgundy">
+    <Reveal as="li" delay={delay} className="bg-card">
       <Link to="/projects/$slug" params={{ slug: p.slug }} className="group flex h-full flex-col">
         <div className="media-zoom">
           <img src={p.image} alt={p.name} className="aspect-4/3 w-full object-cover" loading="lazy" />
         </div>
-        <div className="flex flex-1 flex-col p-7">
-          <p className="eyebrow">{p.sector}</p>
-          <h3 className="mt-3 text-xl leading-snug group-hover:text-accent">{p.name}</h3>
-          <p className="mt-3 line-clamp-1 pb-6 text-xs text-muted-foreground">{where}</p>
-          <span className="mt-auto flex items-center justify-between border-t border-border pt-4 text-xs font-bold uppercase tracking-[0.16em] text-accent">
-            View case study
-            <ArrowUpRight aria-hidden="true" className="h-4 w-4" />
+        <div className="flex flex-1 flex-col border-t-4 border-gold bg-primary p-6 text-primary-foreground md:p-7">
+          <p className="text-sm font-bold uppercase tracking-[0.14em] text-gold">{p.sector}</p>
+          <h3 className="mt-3 text-xl leading-snug md:text-2xl">{p.name}</h3>
+          {where ? <p className="mt-3 text-base font-semibold">{where}</p> : null}
+          {p.serviceTags.length ? (
+            <ul aria-label="Services" className="mt-4 flex flex-wrap gap-2 pb-6">
+              {p.serviceTags.map((tag) => (
+                <li key={tag} className="border border-gold/60 px-2.5 py-1 text-sm font-semibold leading-tight">{tag}</li>
+              ))}
+            </ul>
+          ) : <span className="pb-6" />}
+          <span className="mt-auto flex items-center justify-between border-t border-primary-foreground/30 pt-4 text-sm font-bold uppercase tracking-[0.14em] text-gold">
+            View project
+            <ArrowUpRight aria-hidden="true" className="h-5 w-5 shrink-0 transition-transform group-hover:translate-x-1" />
           </span>
         </div>
       </Link>
@@ -535,74 +498,80 @@ function ProjectCard({ p, delay = 0 }: { p: (typeof projects)[number]; delay?: n
 }
 
 export function Projects({ limit }: { limit?: number } = {}) {
-  const selected = SELECTED.map((slug) => projects.find((p) => p.slug === slug)).filter(Boolean) as typeof projects;
+  const selected = SELECTED.map((slug) => taggedProjects.find((p) => p.slug === slug)).filter((p): p is TaggedProject => Boolean(p));
   const list = limit ? selected.slice(0, limit) : selected;
-  const [lead, second, third, ...rest] = list;
-  const Feature = ({ p, tall = false, tint = "bg-accent" }: { p: (typeof projects)[number]; tall?: boolean; tint?: string }) => (
-    <Link to="/projects/$slug" params={{ slug: p.slug }} className={`media-zoom group relative block h-full overflow-hidden bg-ink text-ink-foreground ${tall ? "min-h-[28rem] lg:min-h-[40rem]" : "min-h-[19rem]"}`}>
-      <img src={p.image} alt={p.name} className={tall ? "absolute inset-x-0 top-0 h-auto w-full object-contain" : "absolute inset-0 h-full w-full object-cover"} loading="lazy" />
-      <div className="absolute inset-0 bg-gradient-to-t from-ink/90 via-ink/30 to-transparent" />
-      <div className={`absolute inset-0 ${tint} opacity-0 transition-opacity duration-500 group-hover:opacity-85`} />
-      <div className="relative flex h-full flex-col justify-end p-7 md:p-9">
-        <p className="font-sans text-sm font-semibold uppercase tracking-[0.2em] text-ink-accent">{p.sector}</p>
-        <h3 className={`mt-3 max-w-xl leading-tight ${tall ? "text-3xl md:text-4xl" : "text-xl md:text-2xl"}`}>{p.name}</h3>
-        <span className="mt-5 inline-flex items-center gap-2 text-xs font-bold uppercase tracking-[0.16em]">
-          View case study <ArrowUpRight aria-hidden="true" className="h-4 w-4 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
-        </span>
-      </div>
-    </Link>
-  );
   return (
     <section id="projects" className="py-16 md:py-24">
       <div className="shell">
         <SectionHead
-          eyebrow="Selected projects"
-          title="Work that inspires and endures."
-          copy="Housing, water security, public markets and energy — a cross-section of the portfolio."
-          action={{ label: `All ${projects.length} projects`, href: "/projects" }}
+          eyebrow="Our work"
+          title="Projects"
+          copy="Engineering assets that serve communities today and endure for generations."
         />
-        <div className="mt-10 grid gap-3 md:mt-12 lg:grid-cols-12">
-          {lead ? <Reveal className="lg:col-span-7"><Feature p={lead} tall /></Reveal> : null}
-          <div className="grid gap-3 lg:col-span-5">
-            {second ? <Reveal delay={80}><Feature p={second} tint="bg-primary" /></Reveal> : null}
-            {third ? <Reveal delay={140}><Feature p={third} tint="bg-ink" /></Reveal> : null}
-          </div>
-        </div>
-        {rest.length ? (
-          <ul className="mt-3 grid gap-px border border-border bg-border sm:grid-cols-2 lg:grid-cols-3">
-            {rest.map((p, i) => <ProjectCard key={p.slug} p={p} delay={i * 80} />)}
-          </ul>
-        ) : null}
+        <ul className="mt-10 grid auto-rows-fr gap-4 sm:grid-cols-2 md:mt-12 lg:grid-cols-3">
+          {list.map((p, i) => <ProjectCard key={p.slug} p={p} delay={(i % 3) * 80} />)}
+        </ul>
+        <Reveal className="mt-12 flex flex-wrap items-center justify-between gap-6 border-t-4 border-gold bg-ink p-7 text-ink-foreground md:mt-16 md:p-10">
+          <h3 className="font-display text-3xl font-bold uppercase leading-none md:text-5xl">Want to see more?</h3>
+          <Link to="/projects" className="inline-flex items-center gap-3 bg-gold px-7 py-4 text-sm font-bold uppercase tracking-[0.14em] text-gold-foreground transition-colors hover:bg-primary-foreground hover:text-primary">
+            View all projects
+            <ArrowUpRight aria-hidden="true" className="h-4 w-4 shrink-0" />
+          </Link>
+        </Reveal>
       </div>
     </section>
   );
 }
 
-export function ProjectIndex() {
-  const sectors = ["All", ...disciplines.map((d) => d.name)];
-  const [filter, setFilter] = useState("All");
-  const d = disciplines.find((x) => x.name === filter);
-  const list = d ? projects.filter((p) => d.match.some((m) => p.sector.includes(m))) : projects;
+const filterLabels: [key: keyof ProjectFilter, label: string, all: string][] = [
+  ["service", "Service", "All services"],
+  ["sector", "Sector", "All sectors"],
+  ["province", "Province", "All provinces"],
+];
+
+export function ProjectIndex({ filter, onChange }: { filter: ProjectFilter; onChange: (next: ProjectFilter) => void }) {
+  const list = filterProjects(taggedProjects, filter);
+  const active = Boolean(filter.service || filter.sector || filter.province);
+  const set = (key: keyof ProjectFilter, value: string) => {
+    const next: ProjectFilter = { ...filter };
+    if (value) next[key] = value;
+    else delete next[key];
+    onChange(next);
+  };
   return (
     <section className="py-10 md:py-14">
       <div className="shell">
-        <div role="group" aria-label="Filter projects by discipline" className="flex flex-wrap gap-2">
-          {sectors.map((s) => (
-            <button
-              key={s}
-              type="button"
-              aria-pressed={filter === s}
-              onClick={() => setFilter(s)}
-              className={`border px-4 py-2 text-xs font-bold uppercase tracking-[0.14em] transition-colors ${filter === s ? "border-accent bg-accent text-accent-foreground" : "border-border bg-card hover:border-foreground"}`}
-            >
-              {s}
-            </button>
+        <div role="group" aria-label="Filter projects" className="grid gap-4 border-t-4 border-gold bg-secondary p-5 sm:grid-cols-3 md:p-7">
+          {filterLabels.map(([key, label, all]) => (
+            <div key={key} className="grid min-w-0 gap-2">
+              <label htmlFor={`filter-${key}`} className="text-sm font-bold uppercase tracking-[0.14em]">{label}</label>
+              <select
+                id={`filter-${key}`}
+                value={filter[key] ?? ""}
+                onChange={(e) => set(key, e.target.value)}
+                className="h-12 w-full min-w-0 border border-foreground/40 bg-card px-3 text-base font-semibold"
+              >
+                <option value="">{all}</option>
+                {projectFilters[key].map((name) => <option key={name} value={toSlug(name)}>{name}</option>)}
+              </select>
+            </div>
           ))}
-          <p className="ml-auto self-center text-xs text-muted-foreground">{list.length} projects</p>
         </div>
-        <ul className="mt-8 grid gap-px border border-border bg-border sm:grid-cols-2 lg:grid-cols-3">
-          {list.map((p, i) => <ProjectCard key={p.slug} p={p} delay={(i % 3) * 60} />)}
-        </ul>
+        <div className="mt-5 flex flex-wrap items-center justify-between gap-4">
+          <p role="status" className="text-base font-semibold">{list.length} {list.length === 1 ? "project" : "projects"}</p>
+          {active ? (
+            <button type="button" onClick={() => onChange({})} className="link-underline text-sm font-bold uppercase tracking-[0.14em] text-accent">
+              Clear filters
+            </button>
+          ) : null}
+        </div>
+        {list.length ? (
+          <ul className="mt-6 grid auto-rows-fr gap-4 sm:grid-cols-2 lg:grid-cols-3">
+            {list.map((p, i) => <ProjectCard key={p.slug} p={p} delay={(i % 3) * 60} />)}
+          </ul>
+        ) : (
+          <p className="mt-6 border border-border bg-card p-8 text-lg">No projects match these filters. Clear a filter to see more.</p>
+        )}
       </div>
     </section>
   );
@@ -744,13 +713,14 @@ export function ContactBlock() {
   );
 }
 
+const workedIn = ["Harare", "Ruwa", "Hwange", "Plumtree", "Chegutu", "Kadoma", "Kwekwe", "Chivi", "Bulawayo", "Sandawana", "Bloemfontein (South Africa)"];
+
 export function SiteFooter() {
-  const primaryLinks = [
-    ["About", "/about"], ["Projects", "/projects"], ["Team", "/team"],
+  const pageLinks = [
+    ["About", "/about"], ["Services", "/services"], ["Projects", "/projects"], ["Insights", "/insights"],
+    ["Team", "/team"], ["Careers", "/careers"], ["Contact", "/contact"],
   ] as const;
-  const secondaryLinks = [
-    ["Services", "/services"], ["Insights", "/insights"], ["Careers", "/careers"], ["Contact", "/contact"],
-  ] as const;
+  const heading = "font-sans text-sm font-bold uppercase tracking-[0.2em] text-ink-accent";
 
   return (
     <footer className="bg-ink text-ink-foreground">
@@ -760,31 +730,36 @@ export function SiteFooter() {
             <Link to="/" aria-label="UIP Africa Home" className="inline-block">
               <img src="/uip-logo-white.png?v=2" alt="UIP Africa" className="h-24 w-auto object-contain md:h-28" />
             </Link>
-            <p className="mt-7 max-w-xs text-sm leading-relaxed text-ink-muted">Engineering Consultancy &amp; Advisory.</p>
+            <p className="mt-7 max-w-xs text-base leading-relaxed text-ink-muted">Engineering Consultancy &amp; Advisory.</p>
           </div>
-          <nav aria-label="Footer navigation" className="grid grid-cols-2 gap-8 sm:grid-cols-4 lg:col-span-6">
-            <div className="col-span-2 grid grid-cols-2 gap-8 sm:col-span-2">
-            <ul className="space-y-3">{primaryLinks.map(([label, to]) => <li key={to}><Link to={to} className="footer-link">{label}</Link></li>)}</ul>
-            <ul className="space-y-3">{secondaryLinks.map(([label, to]) => <li key={to}><Link to={to} className="footer-link">{label}</Link></li>)}</ul>
+          <nav aria-label="Footer navigation" className="grid gap-10 sm:grid-cols-2 lg:col-span-5">
+            <div>
+              <p className={heading}>Pages</p>
+              <ul className="mt-4 space-y-2">{pageLinks.map(([label, to]) => <li key={to}><Link to={to} className="footer-link">{label}</Link></li>)}</ul>
             </div>
-            <div className="col-span-2 sm:col-span-2">
-              <p className="font-sans text-sm font-semibold uppercase tracking-[0.2em] text-ink-accent">Services</p>
-              <ul className="mt-4 space-y-2 text-sm">{services.map((sv) => <li key={sv.name}><Link to="/services/$slug" params={{ slug: toSlug(sv.name) }} className="footer-link">{sv.name}</Link></li>)}</ul>
+            <div>
+              <p className={heading}>Services</p>
+              <ul className="mt-4 space-y-2">{services.map((sv) => <li key={sv.name}><Link to="/services/$slug" params={{ slug: toSlug(sv.name) }} className="footer-link">{sv.name}</Link></li>)}</ul>
             </div>
           </nav>
-          <div className="min-w-0 lg:col-span-3">
-            <p className="font-sans text-sm font-semibold uppercase tracking-[0.2em] text-ink-accent">Harare, Zimbabwe</p>
-            <address className="mt-5 space-y-3 text-sm not-italic leading-relaxed text-ink-muted break-words">
-              <p>39 Hillside Road<br />Hillside, Harare<br />Zimbabwe</p>
+          <div className="min-w-0 lg:col-span-4">
+            <p className={heading}>Head office</p>
+            <address className="mt-4 space-y-2 break-words text-base not-italic leading-relaxed text-ink-muted">
+              <p>39 Hillside Road, Hillside, Harare</p>
+              <a href="tel:+263242709222" className="footer-link block">+263 242 709 222</a>
+              <a href="tel:+2638677009615" className="footer-link block">+263 867 700 9615</a>
               <a href="mailto:info@uipafrica.com" className="footer-link block">info@uipafrica.com</a>
-              <a href="tel:+263242709222" className="footer-link block">+263 (0) 242 709 222</a>
-              <a href="tel:+2638677009615" className="footer-link block">+263 (0) 867 700 9615</a>
             </address>
+            <p className={`${heading} mt-9`}>Where we have worked</p>
+            <p className="mt-4 text-base leading-relaxed text-ink-muted">{workedIn.join(", ")}.</p>
           </div>
         </div>
 
-        <div className="mt-12 border-t border-ink-border pt-8 text-xs text-ink-muted md:mt-16">
-          <p>© {new Date().getFullYear()} Urban Infrastructure Projects Africa</p>
+        <div className="mt-12 flex flex-wrap items-center gap-x-6 gap-y-3 border-t border-ink-border pt-8 text-base text-ink-muted md:mt-16">
+          <Link to="/privacy-policy" className="footer-link">Privacy Policy</Link>
+          <Link to="/terms-of-use" className="footer-link">Terms of Use</Link>
+          <p>© 2026 Urban Infrastructure Projects Africa</p>
+          <p className="font-display text-lg font-bold uppercase tracking-[0.06em] text-gold md:ml-auto">Boundless Engineering.</p>
         </div>
       </div>
     </footer>

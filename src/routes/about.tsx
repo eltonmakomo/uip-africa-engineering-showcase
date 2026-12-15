@@ -54,7 +54,7 @@ function AboutPage() {
       <section aria-labelledby="boundless-heading" className="bg-primary py-16 text-primary-foreground md:py-24">
         <div className="shell grid gap-12 lg:grid-cols-12">
           <div className="lg:col-span-5">
-            <p className="font-mono text-[0.6875rem] uppercase tracking-[0.22em] text-gold">Our motto</p>
+            <p className="text-sm font-bold uppercase tracking-[0.2em] text-gold">Our motto</p>
             <h2 id="boundless-heading" className="display-lg mt-5 text-balance">Boundless Engineering.</h2>
             <p className="mt-7 max-w-xl border-l-2 border-gold pl-5 text-lg leading-relaxed text-primary-foreground/90">
               At UIP Africa our motto is Boundless Engineering. It is our conviction that the power of robust engineering should and can be used to benefit current and future generations.

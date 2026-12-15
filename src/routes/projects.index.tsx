@@ -1,12 +1,21 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { PageHero, PageShell } from "@/components/site/PageShell";
 import { ProjectIndex } from "@/components/site/Sections";
+import type { ProjectFilter } from "@/lib/project-tags";
 
-const title = "Projects | Delivered infrastructure across Zimbabwe";
+const title = "Engineering projects in Zimbabwe and South Africa | UIP Africa";
 const description =
-  "The full UIP Africa portfolio: housing estates, dams, roads, service stations and public infrastructure across Zimbabwe, filterable by discipline.";
+  "UIP Africa's project portfolio: roads, structures, water, housing and public infrastructure across Zimbabwe and South Africa. Filter by service, sector and province.";
 
 export const Route = createFileRoute("/projects/")({
+  validateSearch: (search: Record<string, unknown>): ProjectFilter => {
+    const filter: ProjectFilter = {};
+    for (const key of ["service", "sector", "province"] as const) {
+      const value = search[key];
+      if (typeof value === "string" && value) filter[key] = value;
+    }
+    return filter;
+  },
   head: () => ({
     meta: [
       { title },
@@ -21,14 +30,16 @@ export const Route = createFileRoute("/projects/")({
 });
 
 function ProjectsPage() {
+  const filter = Route.useSearch();
+  const navigate = Route.useNavigate();
   return (
     <PageShell>
       <PageHero
         eyebrow="Our work"
-        title={"Built,\ncommissioned,\nin use."}
-        copy="The full portfolio — housing, water, transport, energy and public infrastructure we have carried from first sketch to final certificate. Filter by discipline."
+        title="Projects"
+        copy="Engineering assets that serve communities today and endure for generations. Filter by service, sector or province."
       />
-      <ProjectIndex />
+      <ProjectIndex filter={filter} onChange={(next) => navigate({ to: ".", search: next, replace: true, resetScroll: false })} />
     </PageShell>
   );
 }

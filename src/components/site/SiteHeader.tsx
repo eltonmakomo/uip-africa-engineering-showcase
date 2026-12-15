@@ -23,6 +23,7 @@ export function SiteHeader() {
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
   const [servicesOpen, setServicesOpen] = useState(false);
+  const [classesOpen, setClassesOpen] = useState(false);
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 24);
@@ -34,6 +35,7 @@ export function SiteHeader() {
   const closeMenu = () => {
     setOpen(false);
     setServicesOpen(false);
+    setClassesOpen(false);
   };
 
   return (
@@ -61,17 +63,36 @@ export function SiteHeader() {
                 </Link>
                 <ul
                   aria-label="Services"
-                  className="invisible absolute left-0 top-full w-96 border-t-4 border-gold bg-ink py-2 text-ink-foreground opacity-0 shadow-lg transition-opacity duration-200 group-hover:visible group-hover:opacity-100 group-focus-within:visible group-focus-within:opacity-100"
+                  className="invisible absolute left-0 top-full max-h-[calc(100dvh-7rem)] w-96 overflow-y-auto border-t-4 border-gold bg-ink py-2 text-ink-foreground opacity-0 shadow-lg transition-opacity duration-200 group-hover:visible group-hover:opacity-100 group-focus-within:visible group-focus-within:opacity-100"
                 >
                   {services.map((s) => (
                     <li key={s.name}>
-                      <Link
-                        to="/services/$slug"
-                        params={{ slug: toSlug(s.name) }}
-                        className="block px-5 py-3 text-base font-semibold transition-colors hover:bg-primary hover:text-gold focus-visible:bg-primary focus-visible:text-gold"
-                      >
-                        {s.name}
-                      </Link>
+                      <div className="grid grid-cols-[minmax(0,1fr)_auto] items-center">
+                        <Link
+                          to="/services/$slug"
+                          params={{ slug: toSlug(s.name) }}
+                          className="block px-5 py-3 text-base font-semibold transition-colors hover:bg-primary hover:text-gold focus-visible:bg-primary focus-visible:text-gold"
+                        >
+                          {s.name}
+                        </Link>
+                        {s.flagship ? <ClassesToggle open={classesOpen} onToggle={() => setClassesOpen((v) => !v)} controls="desktop-asset-classes" className="mr-3" /> : null}
+                      </div>
+                      {s.flagship && classesOpen ? (
+                        <ul id="desktop-asset-classes" aria-label="Asset classes" className="border-y border-gold/40 bg-primary py-2">
+                          {s.offers.map((offer) => (
+                            <li key={offer.title}>
+                              <Link
+                                to="/services/$slug"
+                                params={{ slug: toSlug(s.name) }}
+                                hash={toSlug(offer.title)}
+                                className="block py-2 pl-9 pr-5 text-base font-semibold text-primary-foreground transition-colors hover:text-gold focus-visible:text-gold"
+                              >
+                                {offer.title}
+                              </Link>
+                            </li>
+                          ))}
+                        </ul>
+                      ) : null}
                     </li>
                   ))}
                 </ul>
@@ -135,14 +156,34 @@ export function SiteHeader() {
                     <ul id="mobile-services" className="pb-4">
                       {services.map((s) => (
                         <li key={s.name}>
-                          <Link
-                            to="/services/$slug"
-                            params={{ slug: toSlug(s.name) }}
-                            onClick={closeMenu}
-                            className="block py-3 pl-4 text-lg font-semibold transition-colors hover:text-gold"
-                          >
-                            {s.name}
-                          </Link>
+                          <div className="grid grid-cols-[minmax(0,1fr)_auto] items-center gap-3">
+                            <Link
+                              to="/services/$slug"
+                              params={{ slug: toSlug(s.name) }}
+                              onClick={closeMenu}
+                              className="block py-3 pl-4 text-lg font-semibold transition-colors hover:text-gold"
+                            >
+                              {s.name}
+                            </Link>
+                            {s.flagship ? <ClassesToggle open={classesOpen} onToggle={() => setClassesOpen((v) => !v)} controls="mobile-asset-classes" /> : null}
+                          </div>
+                          {s.flagship && classesOpen ? (
+                            <ul id="mobile-asset-classes" aria-label="Asset classes" className="mb-2 ml-4 border-l-2 border-gold/60">
+                              {s.offers.map((offer) => (
+                                <li key={offer.title}>
+                                  <Link
+                                    to="/services/$slug"
+                                    params={{ slug: toSlug(s.name) }}
+                                    hash={toSlug(offer.title)}
+                                    onClick={closeMenu}
+                                    className="block py-2.5 pl-4 text-base font-semibold transition-colors hover:text-gold"
+                                  >
+                                    {offer.title}
+                                  </Link>
+                                </li>
+                              ))}
+                            </ul>
+                          ) : null}
                         </li>
                       ))}
                     </ul>
@@ -171,5 +212,20 @@ export function SiteHeader() {
         </div>
       ) : null}
     </header>
+  );
+}
+
+function ClassesToggle({ open, onToggle, controls, className = "" }: { open: boolean; onToggle: () => void; controls: string; className?: string }) {
+  return (
+    <button
+      type="button"
+      aria-label={open ? "Hide asset classes" : "Show asset classes"}
+      aria-expanded={open}
+      aria-controls={controls}
+      onClick={onToggle}
+      className={`inline-flex h-9 w-9 shrink-0 items-center justify-center border border-gold/60 text-gold ${className}`}
+    >
+      {open ? <Minus aria-hidden="true" className="h-4 w-4" /> : <Plus aria-hidden="true" className="h-4 w-4" />}
+    </button>
   );
 }

@@ -11,6 +11,27 @@ import { useEffect, type ReactNode } from "react";
 
 import appCss from "../styles.css?url";
 import { reportLovableError } from "../lib/lovable-error-reporting";
+import { services } from "../lib/site-data";
+
+// Tells search engines who UIP Africa is, where it is and what it offers.
+const organisationSchema = {
+  "@context": "https://schema.org",
+  "@type": "ProfessionalService",
+  name: "Urban Infrastructure Projects Africa",
+  alternateName: "UIP Africa",
+  slogan: "Boundless Engineering",
+  description: "Engineering Consultancy & Advisory",
+  email: "info@uipafrica.com",
+  telephone: ["+263242709222", "+2638677009615"],
+  address: {
+    "@type": "PostalAddress",
+    streetAddress: "39 Hillside Road, Hillside",
+    addressLocality: "Harare",
+    addressCountry: "ZW",
+  },
+  areaServed: ["Zimbabwe", "Africa"],
+  knowsAbout: services.map((s) => s.name),
+};
 
 function NotFoundComponent() {
   return (
@@ -77,18 +98,18 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { title: "UIP Africa | Boundless Engineering" },
+      { title: "UIP Africa | Engineering Consultancy in Zimbabwe & Africa" },
       {
         name: "description",
         content:
-          "Civil and structural engineering consultancy, construction advisory and CAD drafting across Zimbabwe and the region.",
+          "Urban Infrastructure Projects Africa: engineering consultancy and advisory in Zimbabwe and across Africa. Civil, structural and road engineers, and construction and building advisors.",
       },
       { name: "author", content: "UIP Africa" },
-      { property: "og:title", content: "UIP Africa | Boundless Engineering" },
+      { property: "og:title", content: "UIP Africa | Engineering Consultancy in Zimbabwe & Africa" },
       {
         property: "og:description",
         content:
-          "Civil and structural engineering consultancy, construction advisory and CAD drafting across Zimbabwe and the region.",
+          "Urban Infrastructure Projects Africa: engineering consultancy and advisory in Zimbabwe and across Africa. Civil, structural and road engineers, and construction and building advisors.",
       },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
@@ -108,6 +129,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { rel: "shortcut icon", href: "/favicon.ico" },
       { rel: "apple-touch-icon", href: "/uip-logo.png" },
     ],
+    scripts: [{ type: "application/ld+json", children: JSON.stringify(organisationSchema) }],
   }),
   shellComponent: RootShell,
   component: RootComponent,

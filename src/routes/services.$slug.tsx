@@ -1,9 +1,10 @@
-import { createFileRoute, Link, notFound } from "@tanstack/react-router";
+import { useEffect, useState } from "react";
+import { createFileRoute, Link, notFound, useLocation } from "@tanstack/react-router";
 import { ArrowUpRight, Check } from "lucide-react";
 import { PageHero, PageShell } from "@/components/site/PageShell";
 import { Reveal } from "@/components/site/Reveal";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
-import { clientGroups, projects, services } from "@/lib/site-data";
+import { clientGroups, projects, services, type Service } from "@/lib/site-data";
 
 const toSlug = (value: string) => value.toLowerCase().replace(/&/g, "and").replace(/[^a-z0-9]+/g, "-").replace(/(^-|-$)/g, "");
 
@@ -40,11 +41,10 @@ function ServiceDetail() {
   const relatedProjects = service.projects
     .map((slug) => projects.find((p) => p.slug === slug))
     .filter((p): p is (typeof projects)[number] => Boolean(p));
-  const firstOffer = service.offers[0]?.title;
 
   return (
     <PageShell showCta={false}>
-      <PageHero eyebrow={`Service ${serviceNumber}/${serviceTotal}`} title={service.name} copy={service.copy} />
+      <PageHero eyebrow={`${service.flagship ? "Flagship service" : "Service"} ${serviceNumber}/${serviceTotal}`} title={service.name} copy={service.copy} />
 
       <div className="shell">
         <figure className="overflow-hidden bg-muted">
@@ -65,7 +65,9 @@ function ServiceDetail() {
           </Reveal>
           <Reveal delay={80} className="lg:col-span-8">
             <p className="max-w-3xl text-xl leading-relaxed md:text-2xl">{service.overview}</p>
-            <p className="mt-6 max-w-3xl border-l-4 border-gold pl-5 text-lg leading-relaxed text-foreground">{service.why}</p>
+            {service.why ? (
+              <p className="mt-6 max-w-3xl border-l-4 border-gold pl-5 font-display text-xl font-bold leading-snug text-primary md:text-2xl">{service.why}</p>
+            ) : null}
             <Link
               to="/contact"
               className="mt-8 inline-flex items-center gap-3 bg-primary px-6 py-4 text-xs font-bold uppercase tracking-[0.16em] text-primary-foreground transition-colors hover:bg-ink"
@@ -81,25 +83,11 @@ function ServiceDetail() {
         <div className="shell grid gap-8 lg:grid-cols-12">
           <Reveal className="lg:col-span-4">
             <p className="eyebrow">What we offer</p>
-            <h2 id="offer-heading" className="mt-4 text-3xl uppercase leading-tight md:text-4xl">Our {service.name.toLowerCase()} services</h2>
+            <h2 id="offer-heading" className="mt-4 text-3xl uppercase leading-tight md:text-4xl">{service.offersHeading ?? `Our ${service.name.toLowerCase()} services`}</h2>
             <p className="mt-4 max-w-sm text-base leading-relaxed text-muted-foreground">Select an item to read what it covers.</p>
           </Reveal>
           <div className="lg:col-span-8">
-            <Accordion type="multiple" {...(firstOffer ? { defaultValue: [firstOffer] } : {})} className="border-t-2 border-primary">
-              {service.offers.map((offer, i) => (
-                <AccordionItem key={offer.title} value={offer.title} className="border-border">
-                  <AccordionTrigger className="gap-4 py-6 hover:no-underline [&>svg]:h-6 [&>svg]:w-6 [&>svg]:text-accent">
-                    <span className="flex items-baseline gap-4">
-                      <span className="index-num text-sm text-accent">{String(i + 1).padStart(2, "0")}</span>
-                      <span className="font-display text-xl font-bold uppercase leading-tight md:text-2xl">{offer.title}</span>
-                    </span>
-                  </AccordionTrigger>
-                  <AccordionContent className="pb-6 pl-9 pr-8 text-base leading-relaxed text-foreground md:text-lg">
-                    {offer.text}
-                  </AccordionContent>
-                </AccordionItem>
-              ))}
-            </Accordion>
+            <OfferList key={service.name} offers={service.offers} />
           </div>
         </div>
       </section>
@@ -135,9 +123,13 @@ function ServiceDetail() {
           <h2 id="serve-heading" className="mt-4 max-w-3xl text-3xl uppercase leading-tight md:text-4xl">Clients and projects this service is for</h2>
         </Reveal>
         <div className="mt-10 grid gap-10 md:grid-cols-3">
-          <DetailList title="Our clients" items={clientGroups} />
-          <DetailList title="Project types" items={service.serves} />
-          <DetailList title="What clients gain" items={service.benefits} />
+          <DetailList title="Our clients" items={service.audience ?? clientGroups} />
+          {service.receives ? (
+            <DetailList title="What clients receive" items={service.receives} />
+          ) : (
+            <DetailList title="Project types" items={service.serves} />
+          )}
+          <DetailList title={service.receives ? "The benefits" : "What clients gain"} items={service.benefits} />
         </div>
       </section>
 
@@ -149,7 +141,7 @@ function ServiceDetail() {
                 <p className="eyebrow">Related projects</p>
                 <h2 id="projects-heading" className="mt-4 text-3xl uppercase leading-tight md:text-4xl">From our portfolio</h2>
               </div>
-              <Link to="/projects" className="link-underline text-sm font-bold uppercase tracking-[0.16em] text-accent">All projects →</Link>
+              <Link to="/projects" search={{ service: toSlug(service.name) }} className="link-underline text-sm font-bold uppercase tracking-[0.16em] text-accent">All projects for this service →</Link>
             </div>
             <ul className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
               {relatedProjects.map((project) => (
@@ -192,6 +184,55 @@ function ServiceDetail() {
         </div>
       </section>
     </PageShell>
+  );
+}
+
+function OfferList({ offers }: { offers: Service["offers"] }) {
+  const hash = useLocation({ select: (location) => location.hash });
+  const [open, setOpen] = useState<string[]>(() => {
+    const first = offers[0];
+    return first ? [toSlug(first.title)] : [];
+  });
+
+  // A menu link such as /services/infrastructure-asset-management#bridges opens that section.
+  useEffect(() => {
+    if (!hash || !offers.some((offer) => toSlug(offer.title) === hash)) return;
+    setOpen((current) => (current.includes(hash) ? current : [...current, hash]));
+    document.getElementById(hash)?.scrollIntoView({ block: "start" });
+  }, [hash, offers]);
+
+  return (
+    <Accordion type="multiple" value={open} onValueChange={setOpen} className="border-t-2 border-primary">
+      {offers.map((offer, i) => (
+        <AccordionItem key={offer.title} id={toSlug(offer.title)} value={toSlug(offer.title)} className="scroll-mt-28 border-border">
+          <AccordionTrigger className="gap-4 py-6 text-left hover:no-underline [&>svg]:h-6 [&>svg]:w-6 [&>svg]:text-accent">
+            <span className="flex items-baseline gap-4">
+              <span className="index-num text-sm text-accent">{String(i + 1).padStart(2, "0")}</span>
+              <span className="font-display text-xl font-bold uppercase leading-tight md:text-2xl">{offer.title}</span>
+            </span>
+          </AccordionTrigger>
+          <AccordionContent className="pb-6 pl-9 pr-8 text-base leading-relaxed text-foreground md:text-lg">
+            {offer.text ? <p>{offer.text}</p> : null}
+            {offer.items ? (
+              <ul className={`grid gap-x-8 gap-y-2 sm:grid-cols-2 ${offer.text ? "mt-5" : ""}`}>
+                {offer.items.map((item) => (
+                  <li key={item} className="grid grid-cols-[auto_minmax(0,1fr)] gap-3">
+                    <Check aria-hidden="true" className="mt-1.5 h-4 w-4 shrink-0 text-accent" />
+                    <span>{item}</span>
+                  </li>
+                ))}
+              </ul>
+            ) : null}
+            {offer.summary ? (
+              <p className="mt-5 border-l-4 border-gold pl-4 text-base font-semibold">
+                <span className="block text-sm font-bold uppercase tracking-[0.14em] text-accent">At a glance</span>
+                {offer.summary}
+              </p>
+            ) : null}
+          </AccordionContent>
+        </AccordionItem>
+      ))}
+    </Accordion>
   );
 }
 

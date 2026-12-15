@@ -25,7 +25,14 @@
 - [x] Update the closing call to action and verify the homepage on desktop and phones
 - [x] Add Engineering Consultancy & Advisory as the last service and set the homepage Services heading and line
 - [x] Rebuild each service page: overview, expandable offers, how we deliver, who we serve, related projects, "Talk to an engineer about this service"
-- [ ] Replace provisional service wording with the client's detailed content once it arrives (waiting on client)
+- [x] Replace provisional service wording with the client's detailed content once it arrives
 - [x] Menu: About · Services · Projects · Insights · Team · Careers · Contact Us, with Services dropdown and + / − toggles on mobile
 - [x] Remove Disciplines from the menu and rename People to Team
-- [ ] Infrastructure Asset Management opens to its nine asset classes (waiting on the list of classes)
+- [x] Infrastructure Asset Management opens to its nine asset classes
+- [x] Projects section: PROJECTS heading, solid-panel cards, "Want to see more?" and View all projects
+- [x] Impact numbers: only the client's four figures
+- [x] Footer: head office, where we have worked, bottom bar with Privacy Policy and Terms of Use
+- [x] Contact form: Service needed dropdown and Phone / WhatsApp field
+- [x] Sustainability: homepage section and full Sustainability page
+- [x] Projects page: service tags and filters by service, sector and province
+- [x] Search visibility: page titles, structured data and sitemap

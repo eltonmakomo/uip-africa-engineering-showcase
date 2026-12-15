@@ -217,29 +217,32 @@ export const clients = [
   { name: "ZINWA", logo: "/images/clients/zinwa.png", href: "https://www.zinwa.co.zw/" },
 ];
 
-export type ServiceOffer = { title: string; text: string };
+export type ServiceOffer = { title: string; text?: string; summary?: string; items?: string[] };
 
 export type Service = {
   name: string;
   image: string;
   copy: string;
+  flagship?: boolean;
   overview: string;
-  why: string;
+  why?: string;
+  offersHeading?: string;
   offers: ServiceOffer[];
   delivery: string[];
   strengths: string[];
   benefits: string[];
   serves: string[];
+  audience?: string[];
+  receives?: string[];
   projects: string[];
 };
 
-/** Client groups UIP Africa serves, as listed in the company profile (April 2026). */
 export const clientGroups = [
-  "Individuals",
-  "Local authorities and government departments",
-  "Private developers",
-  "Corporate developers such as pension funds and banks",
+  "Property developers",
+  "Local authorities",
   "Non-governmental organisations",
+  "Government entities",
+  "Contractors",
 ];
 
 export const services: Service[] = [
@@ -248,17 +251,24 @@ export const services: Service[] = [
     image: marketTransport,
     copy: "Planning, design and optimisation of transport networks grounded in rigorous engineering principles and international best practice.",
     overview:
-      "UIP Africa’s Transportation Engineering service delivers comprehensive planning, design and optimisation of transport networks. Our transportation division offers a one-stop shop for the planning, design, implementation, project management and maintenance of transport infrastructure, inclusive of roads and airports.",
-    why: "The provision of efficient, reliable and sustainable transportation systems is imperative to the economic growth of any nation. From preliminary feasibility to detailed design, our expertise supports strategic transport development and enhances infrastructure reliability.",
+      "The provision of efficient, reliable and sustainable transportation systems is vital to the economic growth of any nation. Our transportation team offers a one-stop shop for the planning, design, implementation, project management and maintenance of transport infrastructure, including roads and airports, from inception through to completion.",
     offers: [
-      { title: "Road design and rehabilitation", text: "Development of geometric road layouts, pavement designs and rehabilitation strategies aligned with international standards, ensuring operational efficiency and durability. This includes pavement condition assessment, drainage repair and upgrade, and safety and capacity analysis." },
-      { title: "Traffic engineering and analysis", text: "Detailed traffic surveys, data collection, transportation modelling and traffic impact assessments to optimise flow, improve safety and enhance system performance." },
-      { title: "Transport infrastructure planning", text: "Strategic road network planning, route location and feasibility assessments for transport corridors, urban and rural roads, intersections and interchanges, and industrial access routes." },
-      { title: "Documentation and contract administration", text: "Materials investigation, cost benefit analysis, specification and contract documents, tender documentation and adjudication, and contract administration through to completion." },
+      {
+        title: "Road rehabilitation",
+        items: ["Pavement condition assessment", "Road rehabilitation design", "Drainage repair and upgrade", "Safety and capacity analysis", "Specifications and contract documents", "Project management"],
+      },
+      {
+        title: "Road infrastructure planning",
+        items: ["Strategic road network planning", "Transportation and traffic studies", "Intersection and interchange design", "Road design (urban and rural roads)", "Route location", "Feasibility studies", "Tender documentation and adjudication", "Contract administration", "Materials investigation", "Cost-benefit analysis"],
+      },
+      {
+        title: "Traffic and transport",
+        items: ["Transport planning", "Feasibility studies", "Traffic impact assessments", "Traffic surveys and data collection", "Transportation modelling"],
+      },
     ],
     delivery: [
+      "Our engineers and technologists use interactive 3D simulations to streamline design, help clients understand the design, and present data in ways that improve project management.",
       "We approach each project with a universal view, understanding that each project presents a set of unique challenges that need to be dealt with in a cost-effective, sustainable and environmentally friendly manner, achieving the client’s goals.",
-      "Our team of engineers and technologists take advantage of emerging technologies to develop interactive 3D simulations that streamline design processes, give a comprehensive understanding of the design and present data in ways that enhance project management.",
       "We have considerable expertise and capacity to take on transportation projects varying in complexity and magnitude, from inception through to completion.",
     ],
     strengths: ["Context-specific engineering solutions that meet regulatory standards", "Advanced traffic modelling and simulation tools", "Lifecycle-focused approach for sustainable, cost-effective infrastructure"],
@@ -271,17 +281,30 @@ export const services: Service[] = [
     image: marketCommercial,
     copy: "Design and advisory solutions for reinforced concrete, steel and composite structures that optimise safety, durability and material efficiency.",
     overview:
-      "Our Structural Engineering service provides comprehensive design and advisory solutions for all types of structures. UIP Africa ensures compliance with international and local standards and supports clients from conceptual design through construction supervision.",
-    why: "Safety, stability, performance, aesthetics, cost and durability are key considerations in the design of structures. We balance these considerations to meet the needs of owners and end users without compromising the safety and sustainability of the structure.",
+      "Safety, stability, performance, aesthetics, cost and durability are key considerations in the design of structures. We balance these to meet the needs of owners and end users without compromising safety or sustainability, with a proven track record across residential, commercial, public and industrial developments.",
     offers: [
-      { title: "Structural analysis and design", text: "Design of reinforced concrete, steel and composite structures, for buildings varying in size and complexity, using advanced software and validated engineering methods." },
-      { title: "Structural assessment and rehabilitation", text: "Evaluation of existing structures, load assessments and retrofitting solutions to extend lifespan and enhance safety, including restoration techniques such as underpinning and crack repair." },
-      { title: "Construction support and supervision", text: "Technical oversight, inspections and quality control during construction, ensuring adherence to design specifications and quality standards." },
-      { title: "Specialist structures", text: "Water retaining structures, sports facilities, bridges, steelwork in manufacturing plants, and telecom towers and radio masts, including risk-based inspection of towers and masts." },
+      {
+        title: "Building structures",
+        text: "Design of reinforced concrete, steel and composite structures, using advanced software and validated engineering methods.",
+        items: ["Design of building structures of all sizes and complexity", "Steelwork design for manufacturing plants"],
+      },
+      {
+        title: "Structural assessment and restoration",
+        text: "Evaluation of existing structures and restoration solutions that extend lifespan and enhance safety.",
+        items: ["Structural condition assessments and restoration (underpinning and crack repair)", "Risk-based inspection of towers and masts"],
+      },
+      {
+        title: "Specialist structures",
+        items: ["Design of water-retaining structures", "Design of sports facilities", "Design of bridges", "Design of telecom towers and radio masts"],
+      },
+      {
+        title: "Construction supervision",
+        text: "Technical oversight during construction, ensuring adherence to design specifications and quality standards.",
+        items: ["Construction supervision and quality control", "Inspections and construction management"],
+      },
     ],
     delivery: [
-      "Our engineers and technologists make use of available technologies and materials in the design and implementation of structural engineering projects. Our teams use BIM software to streamline processes such as clash detection, quantity take-offs, cost estimates and construction programming.",
-      "UIP Africa is committed to preserving the environment and reducing carbon footprint, and promotes the implementation of green building design principles on all its projects.",
+      "Our teams use BIM software for clash detection, quantity take-offs, cost estimates and construction programming, and we promote green building design principles to reduce our carbon footprint.",
       "We have a proven track record in the delivery of structural engineering designs for residential, commercial, public and industrial developments.",
     ],
     strengths: ["Strict adherence to international and local engineering codes", "Optimisation of structural efficiency and cost-effectiveness", "Collaborative engagement with design teams and contractors"],
@@ -294,17 +317,25 @@ export const services: Service[] = [
     image: marketWater,
     copy: "Reliable water supply, wastewater collection and treatment solutions designed for compliance, stewardship and public health.",
     overview:
-      "UIP Africa provides end-to-end Water and Sanitation Engineering services, ensuring sustainable and reliable water supply, wastewater collection and treatment solutions. We provide our expertise in the planning, design and management of water and sanitation engineering services for both private and public sectors.",
-    why: "Access to safe drinking water and basic sanitation is vital for health. It is impossible to break the cycle of poverty in Africa without sustainable solutions to water and sanitation issues, so our designs prioritise regulatory compliance, environmental stewardship and public health outcomes.",
+      "Access to safe drinking water and basic sanitation is vital for health. We provide planning, design and management of water and sanitation infrastructure for both the public and private sectors.",
     offers: [
-      { title: "Water supply system design", text: "Design and construction management of bulk water supply, water pipelines, water reticulation, reservoirs, water pump stations and raw water intake structures." },
-      { title: "Sewerage and wastewater systems", text: "Sewer reticulation, sewer pump stations, wastewater treatment plants and dry sanitation, designed for reliable collection and treatment." },
-      { title: "Water treatment and quality", text: "Design of water treatment works, supported by water quality assessments." },
-      { title: "Hydraulic analysis and feasibility studies", text: "Detailed studies that ascertain water and sanitation requirements, taking into account accessibility, conveyance, processing, operational and discharge challenges." },
+      {
+        title: "Water supply",
+        text: "Design and construction management of the infrastructure that brings water to communities and developments.",
+        items: ["Bulk water supply", "Water pipelines and water reticulation", "Reservoirs", "Raw water intake structures"],
+      },
+      {
+        title: "Sewerage and wastewater",
+        text: "Systems for reliable wastewater collection and treatment.",
+        items: ["Sewer and water pump stations", "Sewer reticulation", "Wastewater treatment plants", "Dry sanitation"],
+      },
+      {
+        title: "Water treatment and quality",
+        items: ["Water treatment works", "Water quality assessments"],
+      },
     ],
     delivery: [
-      "We carry out detailed feasibility studies to ascertain water and sanitation requirements, taking into account accessibility, conveyance, processing, operational and discharge challenges.",
-      "We interrogate the possible options and recommend cost-effective, practical and sustainable solutions which meet present and future needs.",
+      "Detailed feasibility studies covering accessibility, conveyance, processing, operation and discharge, then cost-effective, practical and sustainable solutions that meet present and future needs.",
     ],
     strengths: ["Long-term operational efficiency and resilience", "Environmental best-practice integration", "Planning, design and regulatory expertise"],
     benefits: ["Reliable water and wastewater management", "Reduced operational and lifecycle costs", "Compliance with environmental and public health standards"],
@@ -316,12 +347,14 @@ export const services: Service[] = [
     image: marketPublic,
     copy: "Structured planning, coordination and control to safeguard quality, cost and timelines across infrastructure delivery.",
     overview:
-      "UIP Africa’s Project Management service ensures the successful delivery of engineering and infrastructure projects through comprehensive planning, coordination and control.",
-    why: "We safeguard quality, cost and timelines by applying structured project management methodologies aligned with global standards, so clients get predictable costs and schedules and reduced operational and contractual risk.",
+      "We manage infrastructure projects on behalf of developers, government and private clients, keeping quality, cost and time under control from inception to handover.",
     offers: [
       { title: "Project planning and scheduling", text: "Development of detailed project programmes, milestones and resource allocation plans." },
       { title: "Cost control and risk management", text: "Budget management, cost reporting and proactive risk mitigation strategies to ensure project success." },
-      { title: "Construction oversight and compliance", text: "Monitoring contractor performance, quality assurance and adherence to regulatory and contractual requirements." },
+      { title: "Supervising design teams and contractors on the client's behalf", text: "We act for the client, supervising the design team and contractors through the project." },
+      { title: "Construction oversight and compliance", text: "Monitoring contractor performance and adherence to regulatory and contractual requirements." },
+      { title: "Quality assurance and quality control", text: "Checks during delivery so that the finished work meets the specified quality." },
+      { title: "Commissioning and handover", text: "We see the project through commissioning to handover to the client." },
     ],
     delivery: [
       "We add value throughout the project cycle: project initiation, definition, planning, detailed planning, execution, monitoring and control, closing and review.",
@@ -330,20 +363,20 @@ export const services: Service[] = [
     strengths: ["Structured project management frameworks", "Effective stakeholder coordination and communication", "Proactive risk identification and mitigation"],
     benefits: ["Predictable project costs and schedules", "Reduced operational and contractual risks", "High-quality project delivery with minimal variation"],
     serves: ["Multi-disciplinary engineering projects", "Infrastructure and industrial developments", "Public and private sector capital projects"],
+    audience: ["Developers", "Government", "Private clients"],
     projects: ["project-management", "undp-offices-refurbishment", "belvedere-service-station"],
   },
   {
     name: "Stormwater Management & Design",
     image: projectZiminya,
     copy: "Engineered drainage solutions that mitigate flooding, erosion and stormwater impacts on infrastructure and communities.",
-    overview:
-      "UIP Africa’s Stormwater Management service delivers engineered solutions to mitigate flooding, erosion and stormwater impacts on infrastructure and communities.",
-    why: "Effective planning, design and management of stormwater runoff is imperative for any development. Our designs prioritise regulatory compliance, environmental protection and resilience against extreme weather events.",
+    overview: "Effective planning, design and management of stormwater runoff is essential for any development.",
     offers: [
-      { title: "Stormwater drainage design", text: "Drainage planning, and the design and optimisation of culverts, channels and networks to manage stormwater efficiently." },
-      { title: "Flood risk assessment", text: "Hydrological and hydraulic modelling to identify, quantify and mitigate potential flood hazards." },
-      { title: "Sustainable drainage systems (SuDS)", text: "Integration of environmentally sensitive solutions including attenuation ponds and green infrastructure." },
+      { title: "Hydrological and hydraulic modelling", text: "Modelling to identify, quantify and mitigate potential flood hazards." },
+      { title: "Stormwater management", text: "Design and optimisation of culverts, channels and networks to manage stormwater efficiently." },
       { title: "Flood and erosion protection works", text: "Protection works that guard developments, roads and communities against flooding and erosion." },
+      { title: "Drainage planning", text: "Drainage planned together with roads and development layouts." },
+      { title: "GIS integration", text: "Drainage data and designs integrated with GIS mapping." },
     ],
     delivery: [
       "Our team of experienced and knowledgeable engineers uses data-driven hydrological and hydraulic modelling, with GIS integration, to plan and design drainage.",
@@ -359,14 +392,29 @@ export const services: Service[] = [
     image: marketResidential,
     copy: "High-accuracy spatial data for infrastructure design, construction and land development.",
     overview:
-      "Our Survey & Geomatics service provides precise spatial data to support infrastructure design, construction and land development. Our professionally qualified land surveyors offer a broad range of survey services, from topographical surveys to precision engineering surveying and 3D modelling of environments.",
-    why: "Accurate and reliable site data minimises errors in design and construction and streamlines project coordination and execution.",
+      "Our professionally qualified land surveyors offer a broad range of survey services, using up-to-date precision equipment including total stations, survey drones and GPS systems.",
     offers: [
-      { title: "Topographical surveys", text: "Detailed site surveys and area mapping capturing contours, elevations and features for design and planning purposes." },
-      { title: "Engineering surveys", text: "Construction layout, setting out of road works and earthworks, control surveys on existing construction projects, and as-built verification to ensure compliance with design specifications." },
-      { title: "Geospatial data processing and GIS", text: "Digital terrain model (DTM) surveys, GIS contour mapping, high-definition overlay and 3D imaging, with data integration to support informed decision-making." },
-      { title: "Surveys of existing infrastructure", text: "Detailed surveys of existing infrastructure to support assessment, rehabilitation and design." },
-      { title: "Mine surveys", text: "Scanning of stockpiles and quarries for quantity calculations, rehabilitation designs and ramp gradient designs." },
+      {
+        title: "Topographical surveys and mapping",
+        text: "Site surveys capturing contours, elevations and features for design and planning.",
+        items: ["Topographical surveys", "Area mapping", "Digital terrain model (DTM) surveys"],
+      },
+      {
+        title: "Construction surveys",
+        items: ["Setting out of road works and earthworks", "Control surveys on construction projects"],
+      },
+      {
+        title: "Existing infrastructure",
+        items: ["Detailed surveys of existing infrastructure"],
+      },
+      {
+        title: "GIS and 3D imaging",
+        items: ["GIS contour mapping, high-definition overlays and 3D imaging"],
+      },
+      {
+        title: "Mine surveys",
+        items: ["Stockpile and quarry scanning for quantities, rehabilitation designs and ramp gradient designs"],
+      },
     ],
     delivery: [
       "UIP Africa has a team of professionally qualified land surveyors, using advanced technology and best-practice methods to deliver high-accuracy measurements and actionable insight.",
@@ -380,45 +428,141 @@ export const services: Service[] = [
   {
     name: "Infrastructure Asset Management",
     image: marketEnergy,
+    flagship: true,
     copy: "Structured asset management that helps clients maximise the value, reliability and lifespan of infrastructure assets.",
     overview:
-      "UIP Africa provides structured Asset Management services that enable clients to maximise the value, reliability and lifespan of infrastructure assets. Our approach uses industry-standard frameworks and data-driven insight to inform strategic decisions.",
-    why: "Structured asset management extends asset longevity and reliability, reduces unplanned maintenance and operational costs, and gives clients the evidence they need for capital planning.",
+      "Infrastructure is one of the largest investments any country, city or organisation makes. Without regular assessment and planned maintenance, roads, buildings and networks deteriorate faster, cost more to repair and can put people at risk. Our infrastructure asset management helps owners know what they own, understand its condition, and spend their maintenance budgets where they matter most.",
+    why: "Boundless Engineering doesn't end at handover.",
+    offersHeading: "Nine asset classes",
     offers: [
-      { title: "Asset condition assessment", text: "Comprehensive evaluations of asset health and operational risks to inform maintenance and renewal strategies." },
-      { title: "Maintenance and renewal planning", text: "Lifecycle planning, budgeting and prioritisation to extend asset performance and reduce unexpected costs." },
-      { title: "Asset data and performance management", text: "Development of digital asset registers, reporting frameworks and performance monitoring systems." },
+      {
+        title: "Roads",
+        summary: "Pavement condition assessments, defect identification, road inventories and GIS mapping, drainage condition, rehabilitation and maintenance planning",
+        text: "Roads are the backbone of every economy, and they deteriorate quickly under traffic and rain if they are not maintained. We carry out pavement condition assessments, identify defects such as potholes, cracking and rutting, and build road inventories mapped in GIS. We assess drainage, which is often the cause of road failure, and prepare rehabilitation and maintenance plans that show road owners where to spend first.",
+      },
+      {
+        title: "Bridges",
+        summary: "Structural inspections, condition ratings, deterioration assessment, load capacity checks, repair and intervention planning",
+        text: "Bridges carry heavy loads and are costly to replace, so early warning matters. We carry out structural inspections and give each bridge a condition rating. We assess deterioration of concrete, steel, bearings and expansion joints, check load capacity, and recommend repair, strengthening or intervention before small problems become failures.",
+      },
+      {
+        title: "Buildings",
+        summary: "Structural condition surveys, defect assessment, building asset registers, compliance checks, renewal and maintenance planning",
+        text: "Offices, schools, housing and public buildings all need regular checks to stay safe and useful. We carry out structural condition surveys, assess deterioration and defects, and build building asset registers. We check compliance and prepare renewal and maintenance plans so owners can budget ahead rather than react to breakdowns.",
+      },
+      {
+        title: "Hospitals and health facilities",
+        summary: "Infrastructure condition, continuity of critical services, maintenance without disrupting care, lifecycle planning",
+        text: "Hospitals cannot afford to stop. We assess the condition of buildings and the critical services that keep them running, such as water supply, backup power and drainage. We plan maintenance and renewal so that work can be done without disrupting patient care, and prepare lifecycle plans for the whole facility.",
+      },
+      {
+        title: "Airports and airfields",
+        summary: "Runway, taxiway and apron pavement condition, terminal and support buildings, drainage, asset renewal",
+        text: "Airport pavements and buildings must meet strict safety standards. We assess runway, taxiway and apron pavements, the condition of terminal and support buildings, and drainage. We prepare asset renewal plans that keep operations safe and reliable.",
+      },
+      {
+        title: "Institutional and secure facilities",
+        summary: "Large institutional estates, training grounds and restricted-access sites: condition assessments, secure asset registers, maintenance and renewal planning",
+        text: "Some institutions manage large estates of buildings, training grounds and restricted-access sites. We carry out condition assessments, prepare secure asset registers, and plan maintenance and renewal with the discretion these facilities require.",
+      },
+      {
+        title: "Sports facilities",
+        summary: "Fields, courts, grandstands, school and community facilities: structural condition, durability, surface drainage, maintenance",
+        text: "Sports fields, courts, grandstands and school and community sports facilities carry crowds and face constant wear. We assess structural condition and durability, check the drainage of playing surfaces, and plan maintenance so facilities stay safe and playable.",
+      },
+      {
+        title: "Water infrastructure",
+        summary: "Dams, reservoirs, pipelines, pump stations, sewers and treatment works: condition, structural integrity, leakage, renewal",
+        text: "Dams, reservoirs, pipelines, pump stations, sewers and treatment works are often old and out of sight. We assess their condition and structural integrity, look for leakage and losses, and prepare renewal plans that protect water supply and public health.",
+      },
+      {
+        title: "Public infrastructure",
+        summary: "Municipal asset portfolios: asset registers, portfolio condition assessments, risk-based investment priorities, maintenance budgets",
+        text: "Councils and government departments manage large and varied portfolios of assets. We build asset registers, assess condition across the whole portfolio, rank needs by risk, and prepare maintenance budgets and investment priorities that decision-makers and funders can rely on.",
+      },
     ],
     delivery: [
+      "We help owners know what they own, understand its condition, and spend their maintenance budgets where they matter most.",
       "Our planning is lifecycle-based and aligned with ISO 55000 principles, with data-driven decision support for optimal asset allocation.",
-      "We bring proven experience in municipal, industrial and commercial infrastructure.",
     ],
-    strengths: ["Lifecycle planning aligned with ISO 55000 principles", "Data-driven decision support for optimal asset allocation", "Municipal, industrial and commercial experience"],
-    benefits: ["Extended asset longevity and reliability", "Reduced unplanned maintenance and operational costs", "Evidence-based decision-making for capital planning"],
-    serves: ["Municipal and utility infrastructure", "Industrial and commercial facilities", "Multi-asset portfolios requiring lifecycle management"],
+    strengths: ["Lifecycle planning aligned with ISO 55000 principles", "Asset registers and inventories mapped in GIS", "Risk-based priorities that show what needs attention first"],
+    benefits: ["Longer asset life", "Fewer emergency repairs", "Safer infrastructure", "Better use of limited budgets", "Clear evidence for funders and decision-makers"],
+    serves: [],
+    audience: [
+      "Local authorities and councils",
+      "Government ministries and departments",
+      "Hospitals and health facilities",
+      "Airport operators",
+      "Institutions with secure facilities",
+      "Schools and sports bodies",
+      "Property developers",
+      "Private and corporate asset owners",
+    ],
+    receives: [
+      "Asset registers and inventories, mapped in GIS",
+      "Condition reports with photographs, defect records and condition ratings",
+      "Risk-based priority lists showing what needs attention first",
+      "Maintenance, rehabilitation and renewal plans with cost estimates",
+      "Budget forecasts to support funding and investment decisions",
+    ],
     projects: ["totalenergies-kadoma-service-station-quick-service-restaurant-project", "greenhill-estate-bloemfontein"],
   },
   {
     name: "Engineering Consultancy & Advisory",
     image: marketMining,
-    copy: "Engineering advice and client-side support at every stage of a project’s life cycle, from inception to completion.",
-    overview:
-      "UIP Africa provides unique and sustainable solutions for clients at all stages of a project’s life cycle. We aim to understand the goals of our clients and to journey with them right from project inception through to completion.",
-    why: "Firmly founded on a project implementation background with top local and international contracting firms, we are intimate with the infrastructure development landscape. This allows us to add value to any project, regardless of size, at all project life cycle stages, and to anticipate and mitigate challenges.",
+    copy: "Independent advice that becomes buildable infrastructure.",
+    overview: "Our advisory team helps clients decide what to build, how to deliver it and how to protect their investment.",
+    why: "Because our engineers come from an implementation background, our advice is practical, costed and buildable.",
+    offersHeading: "Eight advisory services",
     offers: [
-      { title: "Feasibility studies", text: "Detailed studies that interrogate the possible options and recommend cost-effective, practical and sustainable solutions which meet present and future needs." },
-      { title: "Cost benefit analysis", text: "Cost benefit analysis and materials investigation carried out alongside planning and feasibility work." },
-      { title: "Condition and technical assessments", text: "Pavement and structural condition assessments, and technical assessments of existing infrastructure, to inform rehabilitation and restoration." },
-      { title: "Tender documentation and adjudication", text: "Specification and contract documents, tender documentation and adjudication." },
-      { title: "Contract administration and supervision", text: "Contract administration, construction supervision and quality control, including supervising design teams and contractors on behalf of the developer." },
+      {
+        title: "Feasibility and strategic advisory",
+        summary: "Needs assessments, feasibility studies, options analysis, cost estimates, cost-benefit analysis",
+        text: "Before money is committed, clients need to know what to build, where, and at what cost. We carry out needs assessments and feasibility studies, compare options, prepare cost estimates and cost-benefit analyses, and give a clear recommendation.",
+      },
+      {
+        title: "Client's representative",
+        summary: "Acting for developers, funders and institutions, overseeing design teams and contractors",
+        text: "Many clients do not have engineers in-house. We act on their behalf, managing the design team and contractors, checking work and costs, and protecting the client's interests from start to finish.",
+      },
+      {
+        title: "Project and programme management",
+        summary: "Planning, programme governance, risk, cost control and reporting",
+        text: "For single projects and large programmes, we provide planning and scheduling, programme governance, risk management, cost control and regular reporting, so the client always knows where the project stands.",
+      },
+      {
+        title: "Independent design review and value engineering",
+        summary: "Checking designs for safety, compliance and buildability; finding savings",
+        text: "A second pair of expert eyes saves money and prevents mistakes. We review designs for safety, compliance and buildability, and find practical savings without losing quality.",
+      },
+      {
+        title: "Procurement and contract administration",
+        text: "We prepare tender documents, evaluate and adjudicate bids, and administer contracts, including FIDIC contracts. This covers payment certificates, variations and claims, keeping the process fair and on record.",
+      },
+      {
+        title: "Construction supervision and quality control",
+        summary: "Resident engineering, inspections, testing, quality assurance, handover",
+        text: "Our resident engineers and inspectors supervise work on site, carry out inspections and testing, and make sure what is built matches what was designed, through to handover.",
+      },
+      {
+        title: "Construction and building advisory",
+        summary: "Building condition assessments, structural inspections, restoration advice, technical due diligence",
+        text: "For buyers, funders and owners, we assess building condition, carry out structural inspections, advise on restoration and repairs, check compliance, and provide technical due diligence before purchase or investment.",
+      },
+      {
+        title: "Environmental and social input",
+        summary: "Engineering input to environmental and social impact assessments",
+        text: "We provide engineering input to environmental and social impact assessments (ESIA) for infrastructure and irrigation projects, so that designs meet environmental requirements from the start.",
+      },
     ],
     delivery: [
+      "Because our engineers come from an implementation background, our advice is practical, costed and buildable.",
       "We believe in ethical, transparent and professional conduct, consistently. To create long-term relationships with our clients, we aim to be responsive and relevant by delivering value.",
-      "Our teams work with current software such as Bentley and Autodesk products, Prokon and ArcGIS/QGIS, and use secure cloud systems for information storage, management and sharing.",
     ],
     strengths: ["Project implementation background with leading contractors", "Client-side thinking from inception to completion", "Open to ideas that challenge conventional views and drive innovation"],
-    benefits: ["Value added at every project life cycle stage", "Challenges anticipated and mitigated early", "Sustainable solutions that respect the environment"],
-    serves: ["Projects at initiation and definition stage", "Developments needing client-side engineering oversight", "Existing infrastructure requiring assessment"],
+    benefits: ["Clear recommendations before money is committed", "The client's interests protected from start to finish", "Practical savings without losing quality"],
+    serves: ["Projects at feasibility and planning stage", "Projects in design, procurement and construction", "Buildings and infrastructure being bought, funded or restored"],
+    audience: ["Property developers", "Funders and banks", "Pension funds", "Government ministries and local authorities", "NGOs", "Contractors", "Private owners"],
     projects: ["plumtree-water-wastewater-infrastructure-technical-assessment-and-designs", "project-management", "lafarge-low-cost-housing"],
   },
 ];
