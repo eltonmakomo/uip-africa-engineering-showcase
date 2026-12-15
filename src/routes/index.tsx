@@ -16,9 +16,9 @@ import {
   Why,
 } from "@/components/site/Sections";
 
-const title = "UIP Africa | Engineering for today and tomorrow, Harare";
+const title = "Urban Infrastructure Projects Africa | Boundless Engineering";
 const description =
-  "Harare-based civil and structural engineering consultancy: transport, structures, water and project delivery across Zimbabwe. 10+ years and 120+ projects.";
+  "Urban Infrastructure Projects Africa is an Engineering Consultancy & Advisory practice, engineering for today's needs and tomorrow's realities across Zimbabwe and Africa.";
 
 export const Route = createFileRoute("/")({
   head: () => ({

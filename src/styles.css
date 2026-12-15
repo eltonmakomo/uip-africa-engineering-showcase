@@ -43,12 +43,13 @@
   --color-input: var(--input);
   --color-ring: var(--ring);
 
-  --color-teal: var(--teal);
-  --color-orange: var(--orange);
-  --color-ochre: var(--tile-ochre);
-  --color-clay: var(--tile-clay);
-  --color-slate-tile: var(--tile-slate);
-  --color-sand: var(--tile-sand);
+  --color-gold: var(--gold);
+  --color-gold-foreground: var(--gold-foreground);
+  --color-blush: var(--blush);
+  --color-ochre: var(--gold);
+  --color-clay: var(--blush);
+  --color-slate-tile: var(--primary);
+  --color-sand: var(--secondary);
   --color-ink: var(--ink);
   --color-ink-foreground: var(--ink-foreground);
   --color-ink-muted: var(--ink-muted);
@@ -63,38 +64,33 @@
 
   --radius: 0.125rem;
 
-  --background: oklch(0.977 0.002 247);
-  --foreground: oklch(0.26 0.008 250);
-  --card: oklch(1 0 0);
-  --card-foreground: oklch(0.26 0.008 250);
-  --popover: oklch(1 0 0);
-  --popover-foreground: oklch(0.26 0.008 250);
-  --primary: oklch(0.26 0.008 250);
-  --primary-foreground: oklch(0.977 0.002 247);
-  --secondary: oklch(0.935 0.005 240);
-  --secondary-foreground: oklch(0.26 0.008 250);
-  --muted: oklch(0.92 0.006 240);
-  --muted-foreground: oklch(0.5 0.012 245);
-  --accent: oklch(0.4 0.12 18);
-  --accent-foreground: oklch(0.985 0.002 247);
+  --background: oklch(0.975 0.012 85);
+  --foreground: oklch(0.26 0.035 20);
+  --card: oklch(0.995 0.006 85);
+  --card-foreground: oklch(0.26 0.035 20);
+  --popover: oklch(0.995 0.006 85);
+  --popover-foreground: oklch(0.26 0.035 20);
+  --primary: oklch(0.37 0.115 18);
+  --primary-foreground: oklch(0.975 0.012 85);
+  --secondary: oklch(0.925 0.035 82);
+  --secondary-foreground: oklch(0.26 0.035 20);
+  --muted: oklch(0.935 0.025 82);
+  --muted-foreground: oklch(0.47 0.035 45);
+  --accent: oklch(0.37 0.115 18);
+  --accent-foreground: oklch(0.975 0.012 85);
+  --gold: oklch(0.78 0.12 82);
+  --gold-foreground: oklch(0.25 0.04 20);
+  --blush: oklch(0.89 0.045 35);
   --destructive: oklch(0.545 0.196 27.5);
-  --border: oklch(0.885 0.006 240);
-  --input: oklch(0.885 0.006 240);
-  --ring: oklch(0.4 0.12 18);
+  --border: oklch(0.86 0.025 75);
+  --input: oklch(0.86 0.025 75);
+  --ring: oklch(0.78 0.12 82);
 
-  --teal: oklch(0.55 0.08 200);
-  --orange: oklch(0.64 0.17 45);
-  --tile-rust: oklch(0.4 0.12 18);
-  --tile-ochre: oklch(0.55 0.08 200);
-  --tile-clay: oklch(0.92 0.006 240);
-  --tile-slate: oklch(0.5 0.012 245);
-  --tile-sand: oklch(0.935 0.005 240);
-
-  --ink: oklch(0.24 0.008 250);
-  --ink-foreground: oklch(0.977 0.002 247);
-  --ink-muted: oklch(0.74 0.01 245);
-  --ink-border: oklch(0.34 0.008 250);
-  --ink-accent: oklch(0.78 0.07 200);
+  --ink: oklch(0.235 0.045 18);
+  --ink-foreground: oklch(0.975 0.012 85);
+  --ink-muted: oklch(0.79 0.025 65);
+  --ink-border: oklch(0.42 0.07 20);
+  --ink-accent: oklch(0.78 0.12 82);
 
   --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
   --shadow-editorial: 0 24px 60px -32px color-mix(in oklab, var(--ink) 42%, transparent);
@@ -263,7 +259,7 @@
 }
 
 @utility glass-header {
-  background-color: color-mix(in oklab, var(--background) 96%, transparent);
+  background-color: color-mix(in oklab, var(--primary) 97%, transparent);
   backdrop-filter: blur(16px) saturate(180%);
   -webkit-backdrop-filter: blur(16px) saturate(180%);
 }
@@ -273,7 +269,7 @@
   position: absolute;
   inset: auto 0 1.15rem;
   height: 2px;
-  background: var(--color-accent);
+  background: var(--color-gold);
   transform: scaleX(0);
   transform-origin: right;
   transition: transform 0.35s var(--ease-out-expo);
@@ -285,10 +281,11 @@
   transform-origin: left;
 }
 
-.nav-link.is-active { color: var(--color-foreground); }
-.mobile-nav-link.is-active { color: var(--color-accent); padding-left: 1rem; }
+.nav-link.is-active { color: var(--color-primary-foreground); }
+.mobile-nav-link.is-active { color: var(--color-gold); padding-left: 1rem; }
 .footer-link { color: var(--color-ink-muted); transition: color 0.25s ease; }
-.footer-link:hover { color: var(--color-ink-foreground); }
+.footer-link:hover { color: var(--color-gold); }
+.link-underline:hover { color: var(--color-accent); }
 
 @utility bg-showcase-overlay {
   background: var(--showcase-overlay);

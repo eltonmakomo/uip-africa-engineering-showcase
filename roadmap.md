@@ -9,3 +9,8 @@
 - [x] Add missing or inaccurate live-site content while preserving the redesign
 - [x] Verify all updated pages, links, interactions, and preview health
 - [x] Parallax on Our purpose photo
+- [x] Apply the approved company name, descriptor and static homepage banner wording
+- [x] Explain Boundless Engineering and its five meanings on the About page
+- [x] Remove the two superseded footer slogans
+- [x] Unify the site around a burgundy, gold and warm ivory palette
+- [x] Verify the updated homepage and About page on desktop and mobile

@@ -29,7 +29,7 @@ function Block({ index, title, lines }: { index: string; title: string; lines: s
   return (
     <Reveal as="section" className="border-t border-border py-10 first:border-t-0 first:pt-0">
       <div>
-        <p className="index-num text-xs text-teal">{index}</p>
+        <p className="index-num text-xs text-accent">{index}</p>
         <h2 className="mt-2 text-2xl md:text-3xl">{title}</h2>
       </div>
       <div className="mt-5">

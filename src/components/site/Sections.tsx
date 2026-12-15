@@ -4,7 +4,6 @@ import { useEffect, useRef, useState } from "react";
 import { Link } from "@tanstack/react-router";
 import { ArrowUpRight } from "lucide-react";
 import { Reveal } from "./Reveal";
-import { TypewriterHeading } from "./TypewriterHeading";
 import { ContactForm } from "./ContactForm";
 import {
   appointments,
@@ -102,34 +101,32 @@ export function Hero() {
       <div className="absolute inset-0 bg-hero-overlay" />
 
       <div className="shell relative flex min-h-[100svh] flex-col justify-end pb-10 pt-32 md:pb-14">
-        <Reveal>
-          <p className="font-mono text-[0.6875rem] uppercase tracking-[0.28em] text-ink-accent">
-            Civil &amp; structural engineering consultancy · Harare, Zimbabwe
+        <div>
+          <p className="font-mono text-[0.6875rem] uppercase tracking-[0.28em] text-gold">
+            Engineering Consultancy ·
           </p>
-          <TypewriterHeading
-            text={"Boundless Engineering"}
-            className="mt-6 max-w-[22ch] text-balance font-display text-[2.1rem] font-bold uppercase leading-[0.98] tracking-[-0.025em] sm:text-5xl lg:text-[4rem]"
-          />
-        </Reveal>
-
-        <div className="mt-10 grid gap-8 lg:grid-cols-12 lg:items-end">
-          <Reveal delay={120} className="lg:col-span-6">
-            <p className="max-w-xl text-base leading-relaxed text-ink-foreground/85 md:text-lg">
-              Sustainable, technically rigorous infrastructure for African communities — roads, structures,
-              water and serviced land, designed by engineers who stay with the project until it is built.
-            </p>
-          </Reveal>
-          <Reveal delay={180} className="flex flex-wrap gap-3 lg:col-span-6 lg:justify-end">
-            <Link to="/projects" className="bg-accent px-7 py-4 text-xs font-bold uppercase tracking-[0.16em] text-accent-foreground transition-colors hover:bg-ink-foreground hover:text-ink">
-              View our projects
-            </Link>
-            <Link to="/contact" className="border border-ink-foreground bg-ink-foreground px-7 py-4 text-xs font-bold uppercase tracking-[0.16em] text-ink transition-colors hover:border-ink-foreground/50 hover:bg-transparent hover:text-ink-foreground">
-              Talk to an engineer
-            </Link>
-          </Reveal>
+          <h1 className="mt-6 max-w-[22ch] text-balance font-display text-[2.1rem] font-bold uppercase leading-[0.98] tracking-[-0.025em] sm:text-5xl lg:text-[4rem]">
+            Boundless Engineering
+          </h1>
         </div>
 
-        <Reveal delay={220}>
+        <div className="mt-10 grid gap-8 lg:grid-cols-12 lg:items-end">
+          <div className="lg:col-span-6">
+            <p className="max-w-xl text-base leading-relaxed text-ink-foreground/85 md:text-lg">
+              Engineering built for the needs of today and the realities of tomorrow.
+            </p>
+          </div>
+          <div className="flex flex-wrap gap-3 lg:col-span-6 lg:justify-end">
+            <Link to="/projects" className="bg-gold px-7 py-4 text-xs font-bold uppercase tracking-[0.16em] text-gold-foreground transition-colors hover:bg-primary-foreground hover:text-primary">
+              View our projects
+            </Link>
+            <Link to="/contact" className="border border-gold bg-transparent px-7 py-4 text-xs font-bold uppercase tracking-[0.16em] text-ink-foreground transition-colors hover:bg-gold hover:text-gold-foreground">
+              Talk to an engineer
+            </Link>
+          </div>
+        </div>
+
+        <div>
           <dl className="mt-12 grid grid-cols-2 border-t border-ink-foreground/25 md:grid-cols-4">
             {[
               ["10+", "Years in practice"],
@@ -144,7 +141,7 @@ export function Hero() {
               </div>
             ))}
           </dl>
-        </Reveal>
+        </div>
       </div>
     </section>
   );
@@ -262,7 +259,7 @@ export function Statement() {
 const whyTiles = [
   "bg-muted text-foreground",
   "bg-ink text-ink-foreground",
-  "bg-teal text-accent-foreground",
+  "bg-gold text-gold-foreground",
   "bg-card text-foreground border border-border",
 ];
 
@@ -324,7 +321,7 @@ export function Disciplines({ showHead = true }: { showHead?: boolean } = {}) {
                     <img src={d.image} alt={`${d.name} engineering`} className="aspect-4/3 w-full object-cover" loading="lazy" />
                   </div>
                   <div className="flex flex-1 flex-col p-7">
-                    <p className="index-num text-xs text-accent-foreground transition-colors group-hover:text-teal">{String(i + 1).padStart(2, "0")}</p>
+                    <p className="index-num text-xs text-gold transition-colors group-hover:text-accent">{String(i + 1).padStart(2, "0")}</p>
                     <h3 className="mt-3 text-2xl">{d.name}</h3>
                     <p className="mt-3 flex-1 text-sm leading-relaxed text-accent-foreground transition-colors group-hover:text-muted-foreground">{d.lead}</p>
                     <p className="mt-6 border-t border-accent-foreground/30 pt-4 text-xs uppercase tracking-[0.14em] text-accent-foreground transition-colors group-hover:border-border group-hover:text-muted-foreground">
@@ -400,7 +397,7 @@ export function Markets() {
       />
       <ul className="mt-10 grid gap-3 md:mt-12 sm:grid-cols-2 lg:grid-cols-4 lg:auto-rows-[17rem]">
         {markets.map((m, i) => {
-          const hovers = ["bg-accent/85", "bg-teal/85", "bg-ink/85", "bg-slate-tile/90"];
+          const hovers = ["bg-accent/90", "bg-primary/80", "bg-ink/90", "bg-primary/70"];
           const span = i === 0 ? "sm:col-span-2 lg:row-span-2" : i >= 5 ? "lg:col-span-2" : "";
           return (
             <Reveal as="li" key={m.name} delay={(i % 4) * 70} className={`group media-zoom relative min-h-72 overflow-hidden bg-ink text-ink-foreground lg:min-h-0 ${span}`}>
@@ -474,12 +471,12 @@ const bentoSpans = [
 
 const serviceTiles = [
   "bg-muted text-foreground",
-  "bg-teal text-accent-foreground",
+  "bg-gold text-gold-foreground",
   "bg-ink text-ink-foreground",
   "bg-card text-foreground",
   "bg-accent text-accent-foreground",
-  "bg-orange text-accent-foreground",
-  "bg-slate-tile text-ink-foreground",
+  "bg-secondary text-secondary-foreground",
+  "bg-blush text-foreground",
 ];
 
 export function Services({ showHead = true }: { showHead?: boolean } = {}) {
@@ -591,7 +588,7 @@ export function Projects({ limit }: { limit?: number } = {}) {
         <div className="mt-10 grid gap-3 md:mt-12 lg:grid-cols-12">
           {lead ? <Reveal className="lg:col-span-7"><Feature p={lead} tall /></Reveal> : null}
           <div className="grid gap-3 lg:col-span-5">
-            {second ? <Reveal delay={80}><Feature p={second} tint="bg-teal" /></Reveal> : null}
+            {second ? <Reveal delay={80}><Feature p={second} tint="bg-primary" /></Reveal> : null}
             {third ? <Reveal delay={140}><Feature p={third} tint="bg-ink" /></Reveal> : null}
           </div>
         </div>
@@ -735,17 +732,17 @@ export function Appointments() {
 
 export function CallToAction() {
   return (
-    <section className="bg-accent py-14 text-accent-foreground md:py-20">
+    <section className="border-y-4 border-gold bg-primary py-14 text-primary-foreground md:py-20">
       <div className="shell grid gap-8 lg:grid-cols-12 lg:items-end">
         <Reveal className="lg:col-span-8">
-          <p className="font-mono text-[0.6875rem] uppercase tracking-[0.22em] opacity-80">Partner with us</p>
+          <p className="font-mono text-[0.6875rem] uppercase tracking-[0.22em] text-gold">Partner with us</p>
           <h2 className="display-lg mt-4 text-balance">Have a project in mind? Let’s engineer it properly.</h2>
         </Reveal>
         <Reveal delay={100} className="flex flex-wrap gap-3 lg:col-span-4 lg:justify-end">
-          <Link to="/contact" className="bg-accent-foreground px-7 py-4 text-xs font-bold uppercase tracking-[0.16em] text-accent transition-opacity hover:opacity-90">
+          <Link to="/contact" className="bg-gold px-7 py-4 text-xs font-bold uppercase tracking-[0.16em] text-gold-foreground transition-colors hover:bg-primary-foreground hover:text-primary">
             Start a conversation
           </Link>
-          <a href="tel:+263242709222" className="border border-accent-foreground/50 px-7 py-4 text-xs font-bold uppercase tracking-[0.16em] hover:border-accent-foreground">
+          <a href="tel:+263242709222" className="border border-gold px-7 py-4 text-xs font-bold uppercase tracking-[0.16em] transition-colors hover:bg-gold hover:text-gold-foreground">
             Call us
           </a>
         </Reveal>
@@ -791,7 +788,7 @@ export function SiteFooter() {
             <Link to="/" aria-label="UIP Africa Home" className="inline-block">
               <img src="/uip-logo-white.png?v=2" alt="UIP Africa" className="h-20 w-auto object-contain md:h-24" />
             </Link>
-            <p className="mt-7 max-w-xs text-sm leading-relaxed text-ink-muted">Integrated infrastructure engineering. Boundless possibilities.</p>
+            <p className="mt-7 max-w-xs text-sm leading-relaxed text-ink-muted">Engineering Consultancy &amp; Advisory.</p>
           </div>
           <nav aria-label="Footer navigation" className="grid grid-cols-2 gap-8 sm:grid-cols-4 lg:col-span-7">
             <div className="col-span-2 grid grid-cols-2 gap-8 sm:col-span-2">
@@ -814,9 +811,8 @@ export function SiteFooter() {
           </div>
         </div>
 
-        <div className="mt-12 grid gap-5 border-t border-ink-border pt-8 text-xs text-ink-muted md:mt-16 md:grid-cols-2">
+        <div className="mt-12 border-t border-ink-border pt-8 text-xs text-ink-muted md:mt-16">
           <p>© {new Date().getFullYear()} Urban Infrastructure Projects Africa</p>
-          <p className="md:text-right">Engineering a better tomorrow.</p>
         </div>
       </div>
     </footer>

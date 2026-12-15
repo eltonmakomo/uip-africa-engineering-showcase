@@ -6,6 +6,29 @@ const title = "About UIP Africa | Harare civil & structural engineering practice
 const description =
   "Urban Infrastructure Projects Africa provides high-quality, innovative, cost-effective and sustainable civil and structural engineering solutions from Harare.";
 
+const boundlessPrinciples = [
+  {
+    title: "Time",
+    copy: "We design for today's needs and tomorrow's realities, for current and future generations.",
+  },
+  {
+    title: "Discipline",
+    copy: "Our transport, structural, water, stormwater, survey, project management, asset-management and advisory teams work together as one.",
+  },
+  {
+    title: "The drawing",
+    copy: "With our implementation background, we stay with a project from inception to completion.",
+  },
+  {
+    title: "Place",
+    copy: "We bring the same standard to every community we serve, across Zimbabwe and Africa.",
+  },
+  {
+    title: "Convention",
+    copy: "We challenge conventional thinking to find better, more sustainable solutions.",
+  },
+];
+
 export const Route = createFileRoute("/about")({
   head: () => ({
     meta: [
@@ -26,8 +49,27 @@ function AboutPage() {
       <PageHero
         eyebrow="About Us"
         title="Innovative solutions for a growing continent."
-        copy="A Harare-based engineering consultancy delivering innovative, cost-effective and sustainable solutions for clients and communities across Africa."
+        copy="Urban Infrastructure Projects Africa is an Engineering Consultancy & Advisory practice based in Harare, serving communities across Zimbabwe and Africa."
       />
+      <section aria-labelledby="boundless-heading" className="bg-primary py-16 text-primary-foreground md:py-24">
+        <div className="shell grid gap-12 lg:grid-cols-12">
+          <div className="lg:col-span-5">
+            <p className="font-mono text-[0.6875rem] uppercase tracking-[0.22em] text-gold">Our motto</p>
+            <h2 id="boundless-heading" className="display-lg mt-5 text-balance">Boundless Engineering.</h2>
+            <p className="mt-7 max-w-xl border-l-2 border-gold pl-5 text-lg leading-relaxed text-primary-foreground/90">
+              At UIP Africa our motto is Boundless Engineering. It is our conviction that the power of robust engineering should and can be used to benefit current and future generations.
+            </p>
+          </div>
+          <dl className="grid gap-x-8 gap-y-8 sm:grid-cols-2 lg:col-span-7">
+            {boundlessPrinciples.map((principle) => (
+              <div key={principle.title} className="border-t border-gold/50 pt-5">
+                <dt className="font-display text-2xl font-bold text-gold">{principle.title}</dt>
+                <dd className="mt-3 text-sm leading-relaxed text-primary-foreground/80 md:text-base">{principle.copy}</dd>
+              </div>
+            ))}
+          </dl>
+        </div>
+      </section>
       <section className="bg-background py-12 md:py-16">
         <div className="shell grid gap-8 border-t border-border pt-10 lg:grid-cols-12">
           <p className="eyebrow lg:col-span-4">Overview</p>

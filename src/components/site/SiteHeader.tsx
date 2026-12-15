@@ -24,14 +24,14 @@ export function SiteHeader() {
 
   return (
     <header
-      className={`fixed inset-x-0 top-0 z-50 glass-header text-foreground transition-all duration-300 ${
-        scrolled ? "border-b border-border shadow-sm" : "border-b border-border/50"
+      className={`fixed inset-x-0 top-0 z-50 glass-header text-primary-foreground transition-all duration-300 ${
+        scrolled ? "border-b border-gold/50 shadow-sm" : "border-b border-gold/25"
       }`}
     >
       <div className="shell flex h-20 items-center justify-between gap-6">
         <Link to="/" className="flex items-center" aria-label="UIP Africa Home">
           <img
-            src="/uip-logo.png"
+            src="/uip-logo-white.png?v=2"
             alt="UIP Africa - Urban Infrastructure Projects Africa"
             className="h-10 sm:h-12 w-auto object-contain"
           />
@@ -43,7 +43,7 @@ export function SiteHeader() {
               key={n.to}
               to={n.to}
               activeProps={{ className: "is-active" }}
-              className="nav-link relative py-7 text-sm font-bold text-foreground/70 transition-colors hover:text-foreground"
+              className="nav-link relative py-7 text-sm font-bold text-primary-foreground/75 transition-colors hover:text-gold"
             >
               {n.label}
             </Link>
@@ -53,7 +53,7 @@ export function SiteHeader() {
         <div className="flex items-center gap-3">
           <Link
             to="/contact"
-            className="hidden items-center gap-2 bg-accent px-5 py-3 text-xs font-bold uppercase tracking-[0.16em] text-accent-foreground transition-colors hover:bg-primary sm:inline-flex"
+            className="hidden items-center gap-2 bg-gold px-5 py-3 text-xs font-bold uppercase tracking-[0.16em] text-gold-foreground transition-colors hover:bg-primary-foreground hover:text-primary sm:inline-flex"
           >
             Contact Us
           </Link>
@@ -62,7 +62,7 @@ export function SiteHeader() {
             aria-label="Toggle menu"
             aria-expanded={open}
             onClick={() => setOpen((v) => !v)}
-            className="inline-flex h-11 w-11 items-center justify-center border border-border bg-background/90 lg:hidden"
+            className="inline-flex h-11 w-11 items-center justify-center border border-gold/50 bg-primary text-primary-foreground lg:hidden"
           >
             <span className="relative block h-3 w-5">
               <span
@@ -77,7 +77,7 @@ export function SiteHeader() {
       </div>
 
       {open ? (
-        <div className="border-t border-border/70 glass-header shadow-lg lg:hidden">
+        <div className="border-t border-gold/30 glass-header shadow-lg lg:hidden">
           <nav className="shell flex flex-col py-4">
             {nav.map((n) => (
               <Link
@@ -85,7 +85,7 @@ export function SiteHeader() {
                 to={n.to}
                 onClick={() => setOpen(false)}
                 activeProps={{ className: "is-active" }}
-                className="mobile-nav-link border-b border-border/50 py-4 font-display text-2xl font-bold transition-all hover:text-accent"
+                className="mobile-nav-link border-b border-primary-foreground/15 py-4 font-display text-2xl font-bold transition-all hover:text-gold"
               >
                 {n.label}
               </Link>
@@ -93,7 +93,7 @@ export function SiteHeader() {
             <Link
               to="/contact"
               onClick={() => setOpen(false)}
-              className="mt-5 bg-accent px-5 py-4 text-center text-xs font-bold uppercase tracking-[0.16em] text-accent-foreground transition-colors hover:bg-primary"
+              className="mt-5 bg-gold px-5 py-4 text-center text-xs font-bold uppercase tracking-[0.16em] text-gold-foreground transition-colors hover:bg-primary-foreground hover:text-primary"
             >
               Contact Us
             </Link>
