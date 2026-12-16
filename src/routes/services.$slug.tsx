@@ -92,10 +92,10 @@ function ServiceDetail() {
         </div>
       </section>
 
-      <section aria-labelledby="deliver-heading" className="border-y-4 border-teal bg-green py-16 text-green-foreground md:py-24">
+      <section aria-labelledby="deliver-heading" className="border-y-4 border-gold bg-primary py-16 text-primary-foreground md:py-24">
         <div className="shell grid gap-10 lg:grid-cols-12">
           <Reveal className="lg:col-span-7">
-            <p className="text-sm font-bold uppercase tracking-[0.2em] text-green-foreground">How we deliver</p>
+            <p className="text-sm font-bold uppercase tracking-[0.2em] text-gold">How we deliver</p>
             <h2 id="deliver-heading" className="mt-4 text-3xl uppercase leading-tight md:text-4xl">Our approach, tools and experience</h2>
             <div className="mt-8 space-y-5 text-lg leading-relaxed">
               {service.delivery.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}

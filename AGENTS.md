@@ -11,7 +11,7 @@
 
 - Project case-study sections (challenge, contribution, solution, outcomes) are derived at render time from each project's published `details` via `src/lib/project-story.ts` — keeps content sourced from the live site without hand-splitting 26 records.
 - Disciplines (technical fields) and services (lifecycle phases) are kept separate; disciplines cross-link to services by slug and to projects by sector match.
-- Use shared primary, gold, teal, green and ink tokens; reserve burgundy for brand emphasis and use complementary surfaces to avoid excessive burgundy coverage.
+- Use shared colour tokens with burgundy and gold as the dominant brand pair; keep teal and green subordinate and use neutral surfaces for breathing room.
 - Keep the shared Services grid single-faced with equal-height cards and visible descriptions and links; homepage and services index must share this readable presentation.
 - Use Titillium Web for headings and Source Sans 3 for body and metadata, with shared readable size tokens and high-contrast text; no monospace font is loaded.
 - Render page headings as static text without typing timers or cursors so visitors receive the full heading immediately.

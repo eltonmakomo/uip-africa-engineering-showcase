@@ -130,9 +130,9 @@ export function Impact() {
         </Reveal>
         <dl className="mt-10 grid auto-rows-fr gap-4 sm:grid-cols-2 lg:grid-cols-4 md:mt-12">
           {impactNumbers.map(([value, label], i) => (
-            <Reveal key={label} delay={i * 70} className="flex flex-col-reverse justify-end border-t-4 border-green bg-teal p-7 text-teal-foreground md:p-8">
+            <Reveal key={label} delay={i * 70} className="flex flex-col-reverse justify-end border-t-4 border-gold bg-ink p-7 text-ink-foreground md:p-8">
               <dt className="mt-4 text-lg font-semibold leading-snug">{label}</dt>
-              <dd className="font-display text-4xl font-bold leading-none text-teal-foreground md:text-5xl">{value}</dd>
+              <dd className="font-display text-4xl font-bold leading-none text-gold md:text-5xl">{value}</dd>
             </Reveal>
           ))}
         </dl>
@@ -447,11 +447,11 @@ export function Services({ showHead = true }: { showHead?: boolean } = {}) {
                 to="/services/$slug"
                 params={{ slug: toSlug(s.name) }}
                 aria-label={`${s.name} — read more`}
-                className="group flex h-full min-h-[20rem] flex-col border-t-4 border-green bg-teal p-7 text-teal-foreground transition-colors duration-300 hover:bg-ink focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-gold md:p-8"
+                className="group flex h-full min-h-[20rem] flex-col border-t-4 border-gold bg-primary p-7 text-primary-foreground transition-colors duration-300 hover:bg-ink focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-gold md:p-8"
               >
                   <h3 className="text-2xl uppercase leading-[1.1] md:text-3xl xl:text-2xl">{s.name}</h3>
-                  <p className="mt-4 mb-7 text-sm leading-relaxed text-teal-foreground">{s.copy}</p>
-                  <span className="mt-auto flex items-center justify-between border-t border-teal-foreground/25 pt-4 text-xs font-bold uppercase tracking-[0.16em] text-teal-foreground">
+                  <p className="mt-4 mb-7 text-sm leading-relaxed text-primary-foreground">{s.copy}</p>
+                  <span className="mt-auto flex items-center justify-between border-t border-primary-foreground/25 pt-4 text-xs font-bold uppercase tracking-[0.16em] text-gold">
                     Read more
                     <ArrowUpRight aria-hidden="true" className="h-5 w-5 shrink-0" />
                   </span>
@@ -682,7 +682,7 @@ export function Appointments() {
 
 export function CallToAction() {
   return (
-    <section className="border-y-4 border-green bg-teal py-14 text-teal-foreground md:py-20">
+    <section className="border-y-4 border-gold bg-primary py-14 text-primary-foreground md:py-20">
       <div className="shell grid gap-8 lg:grid-cols-12 lg:items-end">
         <Reveal className="lg:col-span-8">
           <h2 className="display-lg text-balance">Partner with us to engineer without limits.</h2>

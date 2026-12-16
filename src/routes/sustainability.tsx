@@ -60,16 +60,16 @@ function SustainabilityPage() {
         </div>
       </section>
 
-      <section aria-labelledby="principles-heading" className="border-y-4 border-green bg-teal py-16 text-teal-foreground md:py-24">
+      <section aria-labelledby="principles-heading" className="border-y-4 border-gold bg-primary py-16 text-primary-foreground md:py-24">
         <div className="shell">
           <Reveal>
-            <p className="text-sm font-bold uppercase tracking-[0.2em] text-teal-foreground">Principles</p>
+            <p className="text-sm font-bold uppercase tracking-[0.2em] text-gold">Principles</p>
             <h2 id="principles-heading" className="mt-4 text-3xl uppercase leading-tight md:text-5xl">Our sustainability principles</h2>
           </Reveal>
           <dl className="mt-10 grid gap-x-10 gap-y-8 sm:grid-cols-2 lg:grid-cols-3">
             {principles.map(([principle, application], i) => (
               <Reveal key={principle} delay={(i % 3) * 70} className="border-t border-gold/60 pt-5">
-                <dt className="font-display text-2xl font-bold leading-tight text-teal-foreground">{principle}</dt>
+                <dt className="font-display text-2xl font-bold leading-tight text-gold">{principle}</dt>
                 <dd className="mt-3 text-lg leading-relaxed">{application}</dd>
               </Reveal>
             ))}
