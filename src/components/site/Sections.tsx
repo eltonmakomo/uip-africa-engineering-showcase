@@ -245,7 +245,7 @@ export function Why() {
         action={{ label: "Talk to an engineer", href: "/contact" }}
       />
       <ul className="mt-10 grid gap-3 sm:grid-cols-2 lg:grid-cols-4 lg:grid-rows-2 md:mt-12">
-        <Reveal as="li" className="relative min-h-80 overflow-hidden border-t-4 border-gold bg-ink sm:col-span-2 lg:row-span-2">
+        <Reveal as="li" className="why-card relative min-h-80 overflow-hidden border-t-4 border-gold bg-ink sm:col-span-2 lg:row-span-2">
           <img
             src={housingEstateAerialTall.url}
             alt="Aerial view of a housing estate surrounded by plantations and forested hills"
@@ -260,7 +260,7 @@ export function Why() {
             as="li"
             key={d.title}
             delay={i * 70}
-            className="flex flex-col border-t-4 border-green bg-teal p-7 text-teal-foreground"
+            className="why-card flex flex-col border-t-4 border-green bg-teal p-7 text-teal-foreground"
           >
             <h3 className="mt-auto pt-10 text-xl">{d.title}</h3>
             <p className="mt-3 text-sm leading-relaxed">{d.copy}</p>

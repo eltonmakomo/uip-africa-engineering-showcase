@@ -319,6 +319,46 @@
   );
 }
 
+.why-card {
+  transition:
+    opacity 0.9s var(--ease-out-expo),
+    transform 0.9s var(--ease-out-expo),
+    translate 0.3s ease,
+    box-shadow 0.3s ease,
+    border-color 0.3s ease;
+}
+
+.why-card img {
+  transition: transform 0.6s var(--ease-out-expo);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .why-card:hover {
+    translate: 0 -4px;
+    border-color: var(--gold);
+    box-shadow: 0 12px 24px color-mix(in oklab, var(--ink) 16%, transparent);
+  }
+
+  .why-card:hover img {
+    transform: scale(1.04);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .why-card,
+  .why-card img {
+    transition: none;
+  }
+
+  .why-card:hover {
+    translate: none;
+  }
+
+  .why-card:hover img {
+    transform: none;
+  }
+}
+
 /* Cards that turn burgundy on hover */
 .hover-burgundy { transition: background-color 0.35s ease, color 0.35s ease; }
 .hover-burgundy:hover { background-color: var(--color-accent); color: var(--color-accent-foreground); }
