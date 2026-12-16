@@ -20,3 +20,5 @@
 - `/disciplines` permanently redirects to `/services`; `PageShell` takes `showCta={false}` when a page ends with its own call to action.
 - Project service tags, sectors and provinces are derived in `src/lib/project-tags.ts` (sector label + each service's related-project list + a slug→place map) — keeps the 26 live-site records untouched; the Projects page filters live in URL search params.
 - Headline figures come only from `impactNumbers` in `Sections.tsx`; do not add other counters (client instruction).
+
+- Keep the burgundy header distinct from off-white dropdown panels; show desktop asset classes alongside services and bound the mobile nested list to avoid a tall menu.
