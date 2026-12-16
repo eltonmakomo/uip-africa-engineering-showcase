@@ -47,14 +47,19 @@ export function SiteHeader() {
     setClassesOpen(false);
   };
 
+  // Scrolled with the menu closed: no band, only the menu button stays on screen.
+  const bare = scrolled && !open;
+
   return (
     <header
-      className={`fixed inset-x-0 top-0 z-50 glass-header text-primary-foreground transition-all duration-300 ${
-        scrolled ? "border-b border-gold/50 shadow-sm" : "border-b border-gold/25"
+      className={`fixed inset-x-0 top-0 z-50 text-primary-foreground transition-colors duration-300 ${
+        bare
+          ? "pointer-events-none border-b border-transparent"
+          : `glass-header ${scrolled ? "border-b border-gold/50 shadow-sm" : "border-b border-gold/25"}`
       }`}
     >
       <div className="shell flex h-24 items-center justify-between gap-4">
-        <Link to="/" className="flex items-center" aria-label="UIP Africa Home">
+        <Link to="/" className={`flex items-center ${bare ? "invisible" : ""}`} aria-label="UIP Africa Home">
           <img
             src="/uip-logo-white.png?v=2"
             alt="UIP Africa - Urban Infrastructure Projects Africa"
@@ -123,7 +128,7 @@ export function SiteHeader() {
         <div className="flex items-center gap-3">
           <Link
             to="/contact"
-            className="hidden items-center gap-2 bg-gold px-5 py-3 text-xs font-bold uppercase tracking-[0.16em] text-gold-foreground transition-colors hover:bg-primary-foreground hover:text-primary sm:inline-flex"
+            className={`hidden items-center gap-2 bg-gold px-5 py-3 text-xs font-bold uppercase tracking-[0.16em] text-gold-foreground transition-colors hover:bg-primary-foreground hover:text-primary sm:inline-flex ${bare ? "invisible" : ""}`}
           >
             Contact Us
           </Link>
@@ -132,7 +137,7 @@ export function SiteHeader() {
             aria-label="Toggle menu"
             aria-expanded={open}
             onClick={() => (open ? closeMenu() : setOpen(true))}
-            className={`inline-flex h-11 w-11 items-center justify-center border border-gold/50 bg-primary text-primary-foreground ${scrolled ? "" : "lg:hidden"}`}
+            className={`inline-flex h-11 w-11 items-center justify-center border border-gold/50 bg-primary text-primary-foreground ${scrolled ? "" : "lg:hidden"} ${bare ? "pointer-events-auto shadow-lg" : ""}`}
           >
             <span className="relative block h-3 w-5">
               <span
