@@ -18,6 +18,7 @@ import {
 } from "@/lib/site-data";
 import heroInterchange from "@/assets/hero-interchange.jpg";
 import aboutEngineers from "@/assets/about-engineers.jpg";
+import housingEstateAerialTall from "@/assets/housing-estate-aerial-tall.jpg.asset.json";
 
 const toSlug = (value: string) =>
   value.toLowerCase().replace(/&/g, "and").replace(/[^a-z0-9]+/g, "-").replace(/(^-|-$)/g, "");
@@ -244,12 +245,15 @@ export function Why() {
         action={{ label: "Talk to an engineer", href: "/contact" }}
       />
       <ul className="mt-10 grid gap-3 sm:grid-cols-2 lg:grid-cols-4 lg:grid-rows-2 md:mt-12">
-        <Reveal as="li" className="min-h-80 border-t-4 border-gold bg-ink text-ink-foreground sm:col-span-2 lg:row-span-2">
-          <div className="flex h-full flex-col justify-end p-8 md:p-10">
-            <p className="mb-auto pb-12 text-sm font-bold uppercase tracking-[0.16em] text-gold">Northgate Estate · Harare</p>
-            <p className="index-num text-5xl font-semibold text-gold md:text-6xl">7,000+</p>
-            <p className="mt-2 max-w-xs text-sm text-ink-foreground">Residential stands serviced at Northgate Estate — civil design and project management by UIP.</p>
-          </div>
+        <Reveal as="li" className="relative min-h-80 overflow-hidden border-t-4 border-gold bg-ink sm:col-span-2 lg:row-span-2">
+          <img
+            src={housingEstateAerialTall.url}
+            alt="Aerial view of a housing estate surrounded by plantations and forested hills"
+            width={1375}
+            height={1920}
+            loading="lazy"
+            className="absolute inset-0 h-full w-full object-cover"
+          />
         </Reveal>
         {differentiators.map((d, i) => (
           <Reveal

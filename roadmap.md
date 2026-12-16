@@ -1,5 +1,7 @@
 # Roadmap
 
+- [x] Replace the text-only Why partner with us panel with the supplied estate photo and check desktop and mobile.
+
 - [x] Rebuild the footer to match the supplied black reference layout
 - [x] Audit every header and footer link and create any missing destination pages
 - [x] Match the reference active-menu treatment
