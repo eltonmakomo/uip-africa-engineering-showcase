@@ -447,13 +447,13 @@ export function Services({ showHead = true }: { showHead?: boolean } = {}) {
                 to="/services/$slug"
                 params={{ slug: toSlug(s.name) }}
                 aria-label={`${s.name} — read more`}
-                className="group flex h-full min-h-[20rem] flex-col border-t-4 border-gold bg-primary p-7 text-primary-foreground transition-colors duration-300 hover:bg-ink focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-gold md:p-8"
+                className="group flex h-full min-h-[20rem] flex-col border-t-4 border-gold bg-teal p-7 text-teal-foreground transition-colors duration-300 hover:bg-ink focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-gold md:p-8"
               >
                   <h3 className="text-2xl uppercase leading-[1.1] md:text-3xl xl:text-2xl">{s.name}</h3>
-                  <p className="mt-4 mb-7 text-sm leading-relaxed text-primary-foreground">{s.copy}</p>
-                  <span className="mt-auto flex items-center justify-between border-t border-primary-foreground/25 pt-4 text-xs font-bold uppercase tracking-[0.16em] text-gold">
+                  <p className="mt-4 mb-7 text-sm leading-relaxed text-teal-foreground">{s.copy}</p>
+                  <span className="mt-auto flex items-center justify-between border-t border-teal-foreground/25 pt-4 text-xs font-bold uppercase tracking-[0.16em] text-teal-foreground">
                     Read more
-                    <ArrowUpRight aria-hidden="true" className="h-5 w-5 shrink-0" />
+                    <ArrowUpRight aria-hidden="true" className="h-5 w-5 shrink-0 text-gold" />
                   </span>
               </Link>
             </li>
