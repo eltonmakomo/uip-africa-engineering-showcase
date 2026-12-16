@@ -67,7 +67,7 @@ export function SiteHeader() {
                   <ul aria-label="Services" className="max-h-[calc(100dvh-7rem)] w-80 overflow-y-auto py-2">
                     {services.map((s) => (
                       <li key={s.name}>
-                        <div className="grid grid-cols-[minmax(0,1fr)_auto] items-center">
+                        <div className={`grid grid-cols-[minmax(0,1fr)_auto] items-center ${s.flagship && classesOpen ? "bg-muted text-primary" : ""}`}>
                           <Link
                             to="/services/$slug"
                             params={{ slug: toSlug(s.name) }}
@@ -82,8 +82,8 @@ export function SiteHeader() {
                     ))}
                   </ul>
                   {classesOpen ? (
-                    <div className="max-h-[calc(100dvh-7rem)] w-72 overflow-y-auto border-l border-border py-2">
-                      <p className="px-5 py-2 text-sm font-bold uppercase tracking-wider text-primary">Asset classes</p>
+                    <div className="max-h-[calc(100dvh-7rem)] w-72 overflow-y-auto border-l-4 border-gold bg-teal py-2 text-teal-foreground">
+                      <p className="mx-5 border-b border-teal-foreground/30 py-2 text-sm font-bold uppercase tracking-wider">Asset classes</p>
                       <ul id="desktop-asset-classes" aria-label="Asset classes">
                         {services.filter((s) => s.flagship).flatMap((s) => s.offers.map((offer) => (
                           <li key={offer.title}>
@@ -92,7 +92,7 @@ export function SiteHeader() {
                               params={{ slug: toSlug(s.name) }}
                               hash={toSlug(offer.title)}
                               onClick={closeMenu}
-                              className="block px-5 py-2 text-base font-semibold transition-colors hover:bg-muted hover:text-primary focus-visible:bg-muted focus-visible:text-primary"
+                              className="block px-5 py-2 text-base font-semibold transition-colors hover:bg-teal-foreground/10 focus-visible:bg-teal-foreground/10"
                             >
                               {offer.title}
                             </Link>
@@ -174,7 +174,7 @@ export function SiteHeader() {
                             {s.flagship ? <ClassesToggle open={classesOpen} onToggle={() => setClassesOpen((v) => !v)} controls="mobile-asset-classes" className="mr-3" /> : null}
                           </div>
                           {s.flagship && classesOpen ? (
-                            <ul id="mobile-asset-classes" aria-label="Asset classes" className="mx-4 mb-2 max-h-60 overflow-y-auto overscroll-contain border-l-2 border-gold bg-muted">
+                            <ul id="mobile-asset-classes" aria-label="Asset classes" className="mx-4 mb-2 max-h-60 overflow-y-auto overscroll-contain border-l-4 border-gold bg-teal text-teal-foreground">
                               {s.offers.map((offer) => (
                                 <li key={offer.title}>
                                   <Link
@@ -182,7 +182,7 @@ export function SiteHeader() {
                                     params={{ slug: toSlug(s.name) }}
                                     hash={toSlug(offer.title)}
                                     onClick={closeMenu}
-                                    className="block px-4 py-2.5 text-base font-semibold transition-colors hover:text-primary focus-visible:text-primary"
+                                    className="block px-4 py-2.5 text-base font-semibold transition-colors hover:bg-teal-foreground/10 focus-visible:bg-teal-foreground/10"
                                   >
                                     {offer.title}
                                   </Link>
