@@ -14,7 +14,7 @@ import { Reveal } from "./Reveal";
 
 export function PeopleGrid({ showHead = true }: { showHead?: boolean }) {
   return (
-    <section className="border-t border-border bg-secondary/60 py-16 md:py-24">
+    <section className="border-t border-border bg-background py-16 md:py-24">
       <div className="shell">
         {showHead && (
           <div className="grid gap-8 lg:grid-cols-12 lg:items-end">
@@ -33,9 +33,9 @@ export function PeopleGrid({ showHead = true }: { showHead?: boolean }) {
           </div>
         )}
 
-        <ul className={`grid gap-px border border-border bg-border sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 ${showHead ? "mt-10 md:mt-12" : ""}`}>
+        <ul className={`grid border-l border-t border-border sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 ${showHead ? "mt-10 md:mt-12" : ""}`}>
           {people.map((person, index) => (
-            <Reveal as="li" key={person.name} delay={(index % 4) * 60} className="bg-card">
+            <Reveal as="li" key={person.name} delay={(index % 4) * 60} className="border-b border-r border-border bg-card">
               <Dialog>
                 <article className="group flex h-full flex-col">
                   <div className="media-zoom bg-muted">

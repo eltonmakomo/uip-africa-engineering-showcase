@@ -283,11 +283,11 @@ export function Disciplines({ showHead = true }: { showHead?: boolean } = {}) {
             action={{ label: "Explore disciplines", href: "/disciplines" }}
           />
         )}
-        <ul className={`grid gap-px border border-border bg-border sm:grid-cols-2 lg:grid-cols-4 ${showHead ? "mt-10 md:mt-12" : ""}`}>
+        <ul className={`grid border-l border-t border-border sm:grid-cols-2 lg:grid-cols-4 ${showHead ? "mt-10 md:mt-12" : ""}`}>
           {disciplines.map((d, i) => {
             const count = projects.filter((p) => d.match.some((m) => p.sector.includes(m))).length;
             return (
-              <Reveal as="li" key={d.id} delay={i * 70} className="group bg-accent text-accent-foreground transition-colors duration-350 hover:bg-card hover:text-card-foreground">
+              <Reveal as="li" key={d.id} delay={i * 70} className="group border-b border-r border-border bg-accent text-accent-foreground transition-colors duration-350 hover:bg-card hover:text-card-foreground">
                 <article className="flex h-full flex-col">
                   <div className="media-zoom">
                     <img src={d.image} alt={`${d.name} engineering`} className="aspect-4/3 w-full object-cover" loading="lazy" />
@@ -558,7 +558,7 @@ export function ProjectIndex({ filter, onChange }: { filter: ProjectFilter; onCh
                 id={`filter-${key}`}
                 value={filter[key] ?? ""}
                 onChange={(e) => set(key, e.target.value)}
-                className="h-12 w-full min-w-0 border border-foreground/40 bg-card px-3 text-base font-semibold"
+                className="select-arrow h-12 w-full min-w-0 border border-foreground/40 bg-card pl-3 text-base font-semibold"
               >
                 <option value="">{all}</option>
                 {projectFilters[key].map((name) => <option key={name} value={toSlug(name)}>{name}</option>)}
@@ -665,9 +665,9 @@ export function Appointments() {
           title="Consultancy engineering, civil structural engineering, advisory & drafting"
           copy="Searching for an engineering consultancy, civil and structural engineers, construction advisors or CAD drafters in Harare? These are the four ways clients most often appoint UIP Africa."
         />
-        <ul className="mt-14 grid gap-px border border-border bg-border md:grid-cols-2 xl:grid-cols-4">
+        <ul className="mt-14 grid border-l border-t border-border md:grid-cols-2 xl:grid-cols-4">
           {appointments.map((a, i) => (
-            <Reveal as="li" key={a.name} delay={i * 70} className="bg-card p-8">
+            <Reveal as="li" key={a.name} delay={i * 70} className="border-b border-r border-border bg-card p-8">
               <h3 className="text-xl leading-snug">{a.name}</h3>
               <p className="mt-4 text-sm leading-relaxed text-muted-foreground">{a.copy}</p>
               <Link

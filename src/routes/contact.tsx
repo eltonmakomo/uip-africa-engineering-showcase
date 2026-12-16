@@ -29,8 +29,9 @@ function ContactPage() {
         copy="We’d love to hear about your project. Reach out, share your ideas, and let’s start shaping them into something real and lasting."
       />
       <section className="border-t border-border bg-secondary/60 py-16 md:py-24">
-        <div className="shell grid gap-px border border-border bg-border sm:grid-cols-2 lg:grid-cols-4">
-          <div className="bg-card p-8">
+        <div className="shell">
+          <div className="grid border-l border-t border-border sm:grid-cols-2 lg:grid-cols-4">
+          <div className="bg-card p-8 border-b border-r border-border">
             <p className="eyebrow">Phone</p>
             <div className="mt-4 space-y-2 text-lg leading-snug">
               <a href="tel:+263242709222" className="link-underline block">
@@ -41,7 +42,7 @@ function ContactPage() {
               </a>
             </div>
           </div>
-          <div className="bg-card p-8">
+          <div className="bg-card p-8 border-b border-r border-border">
             <p className="eyebrow">Email</p>
             <a
               href="mailto:info@uipafrica.com"
@@ -50,11 +51,11 @@ function ContactPage() {
               info@uipafrica.com
             </a>
           </div>
-          <div className="bg-card p-8">
+          <div className="bg-card p-8 border-b border-r border-border">
             <p className="eyebrow">Office</p>
             <p className="mt-4 text-lg leading-snug">39 Hillside Road, Hillside, Harare, Zimbabwe</p>
           </div>
-          <div className="bg-card p-8">
+          <div className="bg-card p-8 border-b border-r border-border">
             <p className="eyebrow">Location</p>
             <p className="mt-4 text-lg leading-snug">Harare, Zimbabwe</p>
           </div>
@@ -66,6 +67,7 @@ function ContactPage() {
             <p className="mt-6 max-w-md text-base leading-relaxed text-muted-foreground">Need help or have a project? Get in touch — we’re always ready to support you.</p>
           </div>
           <div className="lg:col-span-7"><ContactForm /></div>
+          </div>
         </div>
       </section>
     </PageShell>

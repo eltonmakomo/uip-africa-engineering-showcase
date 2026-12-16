@@ -70,7 +70,7 @@ export function ContactForm(_props: { compact?: boolean } = {}) {
       {field(
         "service",
         "Service needed",
-        <select {...common("service")} defaultValue="" className="h-12 w-full min-w-0 border border-input bg-card px-3 text-base">
+        <select {...common("service")} defaultValue="" className="select-arrow h-12 w-full min-w-0 border border-input bg-card pl-3 text-base">
           <option value="">Select a service</option>
           {services.map((s) => <option key={s.name} value={s.name}>{s.name}</option>)}
         </select>,

@@ -45,17 +45,19 @@ function CareersPage() {
         </div>
       </section>
       <section aria-labelledby="graduates-heading" className="border-t border-border bg-secondary/60 py-16 md:py-24">
-        <div className="shell grid gap-px border border-border bg-border md:grid-cols-3">
+        <div className="shell">
+          <div className="grid border-l border-t border-border md:grid-cols-3">
           {[
             ["Graduates", "Graduate engineers, technologists and surveyors are welcome to send us their CV."],
             ["Attachments", "Students looking for an industrial attachment can apply by email with their CV."],
             ["Experienced professionals", "Send your CV and a short introduction, and tell us which service area you work in."],
           ].map(([heading, text], i) => (
-            <Reveal key={heading} delay={i * 70} className="bg-card p-8">
+            <Reveal key={heading} delay={i * 70} className="bg-card p-8 border-b border-r border-border">
               <h2 {...(i === 0 ? { id: "graduates-heading" } : {})} className="text-2xl uppercase leading-tight">{heading}</h2>
               <p className="mt-4 text-lg leading-relaxed">{text}</p>
             </Reveal>
           ))}
+          </div>
         </div>
       </section>
       <section className="border-y-4 border-gold bg-primary py-14 text-primary-foreground md:py-20">

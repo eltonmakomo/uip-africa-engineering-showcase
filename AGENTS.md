@@ -23,3 +23,6 @@
 - Headline figures come only from `impactNumbers` in `Sections.tsx`; do not add other counters (client instruction).
 
 - Keep the burgundy header and off-white Services dropdown distinct from the teal asset-class submenu with its gold divider; show desktop asset classes alongside services and bound the mobile nested list to avoid a tall menu.
+- The header shows the full menu only at the top of the page on wide screens; once scrolled it collapses to the hamburger panel at every width (client request), driven by the `scrolled` state in `SiteHeader.tsx`.
+- Native `<select>` fields use the `select-arrow` utility (own chevron, fixed inset) — the browser arrow cannot be padded away from the edge.
+- Card grids draw dividers with item borders (`border-l border-t` on the grid, `border-b border-r` on items), never a `gap-px` grid on a `bg-border` fill and never on the `shell` element — the fill shows as a bluish block in empty cells and side padding.

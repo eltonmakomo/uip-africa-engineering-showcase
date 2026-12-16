@@ -82,19 +82,21 @@ function AboutPage() {
       </section>
       <About />
       <section className="border-y border-border bg-background py-16 md:py-24">
-        <div className="shell grid gap-px border border-border bg-border lg:grid-cols-3">
-          <article className="bg-card p-8 md:p-10">
+        <div className="shell">
+          <div className="grid border-l border-t border-border lg:grid-cols-3">
+          <article className="bg-card p-8 md:p-10 border-b border-r border-border">
             <p className="eyebrow">Our vision</p>
             <h2 className="mt-6 text-3xl leading-tight">To be Africa’s leading Infrastructure development consultancy of choice.</h2>
           </article>
-          <article className="bg-card p-8 md:p-10">
+          <article className="bg-card p-8 md:p-10 border-b border-r border-border">
             <p className="eyebrow">Our mission</p>
             <p className="mt-6 text-lg leading-relaxed">To provide unique and sustainable solutions for our clients at all stages of a project life cycle, whilst opening opportunities through creative thinking and optimum delivery of services.</p>
           </article>
-          <article className="bg-card p-8 md:p-10">
+          <article className="bg-card p-8 md:p-10 border-b border-r border-border">
             <p className="eyebrow">Scope</p>
             <p className="mt-6 text-lg leading-relaxed">Located at 39 Hillside Road Harare, Urban Infrastructure Projects Africa (UIPA), is an engineering consultancy , providing civil/structural engineering design and CAD drafting services in Zimbabwe.</p>
           </article>
+          </div>
         </div>
       </section>
       <Why />

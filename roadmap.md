@@ -38,3 +38,7 @@
 - [x] Sustainability: homepage section and full Sustainability page
 - [x] Projects page: service tags and filters by service, sector and province
 - [x] Search visibility: page titles, structured data and sitemap
+
+- [x] Add padding around the dropdown arrows in the project filters and contact form
+- [x] Team page: remove the bluish background so it matches the page body
+- [x] Remove the leftover bluish background wherever a grid shows it in empty spaces; keep it where it is intentional

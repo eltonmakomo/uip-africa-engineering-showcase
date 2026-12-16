@@ -32,6 +32,15 @@ export function SiteHeader() {
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
+  // Back at the top on wide screens the full menu returns, so drop the collapsed panel.
+  useEffect(() => {
+    if (!scrolled && window.matchMedia("(min-width: 1024px)").matches) {
+      setOpen(false);
+      setServicesOpen(false);
+      setClassesOpen(false);
+    }
+  }, [scrolled]);
+
   const closeMenu = () => {
     setOpen(false);
     setServicesOpen(false);
@@ -53,7 +62,7 @@ export function SiteHeader() {
           />
         </Link>
 
-        <nav aria-label="Main" className="hidden items-center gap-5 xl:gap-7 lg:flex">
+        <nav aria-label="Main" className={`hidden items-center gap-5 xl:gap-7 ${scrolled ? "" : "lg:flex"}`}>
           {nav.map((n) =>
             n.to === "/services" ? (
               <div key={n.to} className="group relative">
@@ -123,7 +132,7 @@ export function SiteHeader() {
             aria-label="Toggle menu"
             aria-expanded={open}
             onClick={() => (open ? closeMenu() : setOpen(true))}
-            className="inline-flex h-11 w-11 items-center justify-center border border-gold/50 bg-primary text-primary-foreground lg:hidden"
+            className={`inline-flex h-11 w-11 items-center justify-center border border-gold/50 bg-primary text-primary-foreground ${scrolled ? "" : "lg:hidden"}`}
           >
             <span className="relative block h-3 w-5">
               <span
@@ -138,7 +147,7 @@ export function SiteHeader() {
       </div>
 
       {open ? (
-        <div className="max-h-[calc(100dvh-6rem)] overflow-y-auto border-t border-gold/30 glass-header shadow-lg lg:hidden">
+        <div className={`max-h-[calc(100dvh-6rem)] overflow-y-auto border-t border-gold/30 glass-header shadow-lg ${scrolled ? "" : "lg:hidden"}`}>
           <nav aria-label="Mobile" className="shell flex flex-col py-4">
             {nav.map((n) =>
               n.to === "/services" ? (
