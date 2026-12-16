@@ -130,9 +130,9 @@ export function Impact() {
         </Reveal>
         <dl className="mt-10 grid auto-rows-fr gap-4 sm:grid-cols-2 lg:grid-cols-4 md:mt-12">
           {impactNumbers.map(([value, label], i) => (
-            <Reveal key={label} delay={i * 70} className="flex flex-col-reverse justify-end border-t-4 border-gold bg-primary p-7 text-primary-foreground md:p-8">
+            <Reveal key={label} delay={i * 70} className="flex flex-col-reverse justify-end border-t-4 border-green bg-teal p-7 text-teal-foreground md:p-8">
               <dt className="mt-4 text-lg font-semibold leading-snug">{label}</dt>
-              <dd className="font-display text-4xl font-bold leading-none text-gold md:text-5xl">{value}</dd>
+              <dd className="font-display text-4xl font-bold leading-none text-teal-foreground md:text-5xl">{value}</dd>
             </Reveal>
           ))}
         </dl>
@@ -256,7 +256,7 @@ export function Why() {
             as="li"
             key={d.title}
             delay={i * 70}
-            className="flex flex-col border-t-4 border-gold bg-primary p-7 text-primary-foreground"
+            className="flex flex-col border-t-4 border-green bg-teal p-7 text-teal-foreground"
           >
             <h3 className="mt-auto pt-10 text-xl">{d.title}</h3>
             <p className="mt-3 text-sm leading-relaxed">{d.copy}</p>
@@ -447,11 +447,11 @@ export function Services({ showHead = true }: { showHead?: boolean } = {}) {
                 to="/services/$slug"
                 params={{ slug: toSlug(s.name) }}
                 aria-label={`${s.name} — read more`}
-                className="group flex h-full min-h-[20rem] flex-col border-t-4 border-gold bg-primary p-7 text-primary-foreground transition-colors duration-300 hover:bg-ink focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-gold md:p-8"
+                className="group flex h-full min-h-[20rem] flex-col border-t-4 border-green bg-teal p-7 text-teal-foreground transition-colors duration-300 hover:bg-ink focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-gold md:p-8"
               >
                   <h3 className="text-2xl uppercase leading-[1.1] md:text-3xl xl:text-2xl">{s.name}</h3>
-                  <p className="mt-4 mb-7 text-sm leading-relaxed text-primary-foreground">{s.copy}</p>
-                  <span className="mt-auto flex items-center justify-between border-t border-primary-foreground/25 pt-4 text-xs font-bold uppercase tracking-[0.16em] text-gold">
+                  <p className="mt-4 mb-7 text-sm leading-relaxed text-teal-foreground">{s.copy}</p>
+                  <span className="mt-auto flex items-center justify-between border-t border-teal-foreground/25 pt-4 text-xs font-bold uppercase tracking-[0.16em] text-teal-foreground">
                     Read more
                     <ArrowUpRight aria-hidden="true" className="h-5 w-5 shrink-0" />
                   </span>
@@ -481,18 +481,18 @@ function ProjectCard({ p, delay = 0 }: { p: TaggedProject; delay?: number }) {
         <div className="media-zoom">
           <img src={p.image} alt={p.name} className="aspect-4/3 w-full object-cover" loading="lazy" />
         </div>
-        <div className="flex flex-1 flex-col border-t-4 border-gold bg-primary p-6 text-primary-foreground md:p-7">
-          <p className="text-sm font-bold uppercase tracking-[0.14em] text-gold">{p.sector}</p>
-          <h3 className="mt-3 text-xl leading-snug md:text-2xl">{p.name}</h3>
+        <div className="flex flex-1 flex-col border-x border-b border-border border-t-4 border-t-green bg-card p-6 text-card-foreground md:p-7">
+          <p className="text-sm font-bold uppercase tracking-[0.14em] text-teal">{p.sector}</p>
+          <h3 className="mt-3 text-xl leading-snug text-primary md:text-2xl">{p.name}</h3>
           {where ? <p className="mt-3 text-base font-semibold">{where}</p> : null}
           {p.serviceTags.length ? (
             <ul aria-label="Services" className="mt-4 flex flex-wrap gap-2 pb-6">
               {p.serviceTags.map((tag) => (
-                <li key={tag} className="border border-gold/60 px-2.5 py-1 text-sm font-semibold leading-tight">{tag}</li>
+                <li key={tag} className="border border-green/60 bg-secondary px-2.5 py-1 text-sm font-semibold leading-tight">{tag}</li>
               ))}
             </ul>
           ) : <span className="pb-6" />}
-          <span className="mt-auto flex items-center justify-between border-t border-primary-foreground/30 pt-4 text-sm font-bold uppercase tracking-[0.14em] text-gold">
+          <span className="mt-auto flex items-center justify-between border-t border-border pt-4 text-sm font-bold uppercase tracking-[0.14em] text-teal">
             View project
             <ArrowUpRight aria-hidden="true" className="h-5 w-5 shrink-0 transition-transform group-hover:translate-x-1" />
           </span>
@@ -682,7 +682,7 @@ export function Appointments() {
 
 export function CallToAction() {
   return (
-    <section className="border-y-4 border-gold bg-primary py-14 text-primary-foreground md:py-20">
+    <section className="border-y-4 border-green bg-teal py-14 text-teal-foreground md:py-20">
       <div className="shell grid gap-8 lg:grid-cols-12 lg:items-end">
         <Reveal className="lg:col-span-8">
           <h2 className="display-lg text-balance">Partner with us to engineer without limits.</h2>

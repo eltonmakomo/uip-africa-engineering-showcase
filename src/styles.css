@@ -7,7 +7,7 @@
 /*
  * UIP Africa design system.
  * Headings: Titillium Web. Body/labels: Source Sans 3.
- * Burgundy and gold lead, with warm ivory and complementary black surfaces.
+ * Burgundy accents balanced by teal, green, charcoal, off-white and gold.
  */
 
 @theme inline {
@@ -51,6 +51,10 @@
 
   --color-gold: var(--gold);
   --color-gold-foreground: var(--gold-foreground);
+  --color-teal: var(--teal);
+  --color-teal-foreground: var(--teal-foreground);
+  --color-green: var(--green);
+  --color-green-foreground: var(--green-foreground);
   --color-blush: var(--blush);
   --color-ochre: var(--gold);
   --color-clay: var(--blush);
@@ -69,33 +73,37 @@
 
   --radius: 0.125rem;
 
-  --background: oklch(0.975 0.012 85);
-  --foreground: oklch(0.26 0.035 20);
-  --card: oklch(0.995 0.006 85);
-  --card-foreground: oklch(0.26 0.035 20);
-  --popover: oklch(0.995 0.006 85);
-  --popover-foreground: oklch(0.26 0.035 20);
+  --background: #F5F5F5;
+  --foreground: #1C1C1C;
+  --card: #F5F5F5;
+  --card-foreground: #1C1C1C;
+  --popover: #F5F5F5;
+  --popover-foreground: #1C1C1C;
   --primary: oklch(0.37 0.115 18);
-  --primary-foreground: oklch(0.975 0.012 85);
-  --secondary: oklch(0.925 0.035 82);
-  --secondary-foreground: oklch(0.26 0.035 20);
-  --muted: oklch(0.935 0.025 82);
-  --muted-foreground: oklch(0.35 0.025 30);
+  --primary-foreground: #F5F5F5;
+  --secondary: color-mix(in srgb, #519872 12%, #F5F5F5);
+  --secondary-foreground: #1C1C1C;
+  --muted: color-mix(in srgb, #3C6E71 8%, #F5F5F5);
+  --muted-foreground: #3C6E71;
   --accent: oklch(0.37 0.115 18);
-  --accent-foreground: oklch(0.975 0.012 85);
-  --gold: oklch(0.78 0.12 82);
-  --gold-foreground: oklch(0.25 0.04 20);
+  --accent-foreground: #F5F5F5;
+  --gold: #F2A900;
+  --gold-foreground: #1C1C1C;
+  --teal: #3C6E71;
+  --teal-foreground: #F5F5F5;
+  --green: #519872;
+  --green-foreground: #1C1C1C;
   --blush: oklch(0.89 0.045 35);
   --destructive: oklch(0.545 0.196 27.5);
-  --border: oklch(0.86 0.025 75);
-  --input: oklch(0.86 0.025 75);
-  --ring: oklch(0.78 0.12 82);
+  --border: color-mix(in srgb, #3C6E71 24%, #F5F5F5);
+  --input: color-mix(in srgb, #3C6E71 40%, #F5F5F5);
+  --ring: #F2A900;
 
-  --ink: oklch(0.17 0.005 20);
-  --ink-foreground: oklch(0.975 0.012 85);
-  --ink-muted: oklch(0.91 0.012 85);
+  --ink: #1C1C1C;
+  --ink-foreground: #F5F5F5;
+  --ink-muted: color-mix(in srgb, #F5F5F5 85%, #1C1C1C);
   --ink-border: oklch(0.34 0.008 20);
-  --ink-accent: oklch(0.78 0.12 82);
+  --ink-accent: #F2A900;
 
   --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
   --shadow-editorial: 0 24px 60px -32px color-mix(in oklab, var(--ink) 42%, transparent);
@@ -236,7 +244,7 @@
 }
 
 @utility glass-header {
-  background-color: color-mix(in oklab, var(--primary) 97%, transparent);
+  background-color: color-mix(in oklab, var(--ink) 97%, transparent);
   backdrop-filter: blur(16px) saturate(180%);
   -webkit-backdrop-filter: blur(16px) saturate(180%);
 }
