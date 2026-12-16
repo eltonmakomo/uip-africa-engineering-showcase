@@ -16,7 +16,7 @@
 - Use Titillium Web for headings and Source Sans 3 for body and metadata, with shared readable size tokens and high-contrast text; no monospace font is loaded.
 - Render page headings as static text without typing timers or cursors so visitors receive the full heading immediately.
 - Keep the Northgate aerial image in its project showcase; use the supplied tall estate photo in the Why panel without labelling it as Northgate, to avoid repeated or misidentified imagery.
-- Scope Why card hover effects to fine-pointer devices, preserve visible content and disable movement for reduced motion; use translate separately from Reveal transforms so the effects do not conflict.
+- Scope Why card hover effects to fine-pointer devices, use the charcoal token for hovered surfaces, preserve visible content and disable movement for reduced motion; use translate separately from Reveal transforms so the effects do not conflict.
 - Service pages render from the `services` array in `src/lib/site-data.ts` (offers with text, item lists or at-a-glance summaries, delivery, strengths, audience, related project slugs); header dropdown, footer and grids all read that array so order is set in one place. A `flagship` service lists its offers in the menu as hash links that open the matching accordion item.
 - `/disciplines` permanently redirects to `/services`; `PageShell` takes `showCta={false}` when a page ends with its own call to action.
 - Project service tags, sectors and provinces are derived in `src/lib/project-tags.ts` (sector label + each service's related-project list + a slug→place map) — keeps the 26 live-site records untouched; the Projects page filters live in URL search params.
