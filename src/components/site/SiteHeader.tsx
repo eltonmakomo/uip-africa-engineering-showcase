@@ -63,7 +63,7 @@ export function SiteHeader() {
                 </Link>
                 <ul
                   aria-label="Services"
-                  className="invisible absolute left-0 top-full max-h-[calc(100dvh-7rem)] w-96 overflow-y-auto border-t-4 border-gold bg-ink py-2 text-ink-foreground opacity-0 shadow-lg transition-opacity duration-200 group-hover:visible group-hover:opacity-100 group-focus-within:visible group-focus-within:opacity-100"
+                  className="invisible absolute left-0 top-full max-h-[calc(100dvh-7rem)] w-96 overflow-y-auto border-t-4 border-gold bg-primary py-2 text-primary-foreground opacity-0 shadow-lg transition-opacity duration-200 group-hover:visible group-hover:opacity-100 group-focus-within:visible group-focus-within:opacity-100"
                 >
                   {services.map((s) => (
                     <li key={s.name}>
