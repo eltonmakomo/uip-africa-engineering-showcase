@@ -260,7 +260,7 @@
 }
 
 @utility glass-menu {
-  background-color: color-mix(in oklab, var(--popover) 88%, transparent);
+  background-color: color-mix(in oklab, var(--popover) 80%, transparent);
   backdrop-filter: blur(18px);
 }
 
