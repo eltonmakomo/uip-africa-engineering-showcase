@@ -17,7 +17,7 @@ const nav = [
 const desktopLink =
   "nav-link relative py-7 text-base font-bold text-primary-foreground transition-colors hover:text-gold";
 const mobileLink =
-  "mobile-nav-link py-4 font-display text-2xl font-bold transition-all hover:text-gold";
+  "mobile-nav-link py-4 font-display text-2xl font-bold transition-all hover:text-primary focus-visible:text-primary";
 
 export function SiteHeader() {
   const [scrolled, setScrolled] = useState(false);
@@ -152,11 +152,11 @@ export function SiteHeader() {
       </div>
 
       {open ? (
-        <div className={`max-h-[calc(100dvh-6rem)] overflow-y-auto border-t border-gold/30 glass-header shadow-lg ${scrolled ? "" : "lg:hidden"}`}>
+        <div className={`max-h-[calc(100dvh-6rem)] overflow-y-auto border-t-2 border-gold bg-popover text-popover-foreground shadow-lg ${scrolled ? "" : "lg:hidden"}`}>
           <nav aria-label="Mobile" className="shell flex flex-col py-4">
             {nav.map((n) =>
               n.to === "/services" ? (
-                <div key={n.to} className="border-b border-primary-foreground/15">
+                <div key={n.to} className="border-b border-border">
                   <div className="grid grid-cols-[minmax(0,1fr)_auto] items-center gap-3">
                     <Link to={n.to} onClick={closeMenu} activeProps={{ className: "is-active" }} className={mobileLink}>
                       {n.label}
@@ -167,7 +167,7 @@ export function SiteHeader() {
                       aria-expanded={servicesOpen}
                       aria-controls="mobile-services"
                       onClick={() => setServicesOpen((v) => !v)}
-                      className="inline-flex h-11 w-11 shrink-0 items-center justify-center border border-gold/60 text-gold"
+                      className="inline-flex h-11 w-11 shrink-0 items-center justify-center border border-border text-primary transition-colors hover:bg-muted"
                     >
                       {servicesOpen ? <Minus aria-hidden="true" className="h-5 w-5" /> : <Plus aria-hidden="true" className="h-5 w-5" />}
                     </button>
@@ -215,7 +215,7 @@ export function SiteHeader() {
                   to={n.to}
                   onClick={closeMenu}
                   activeProps={{ className: "is-active" }}
-                  className={`${mobileLink} border-b border-primary-foreground/15`}
+                  className={`${mobileLink} border-b border-border`}
                 >
                   {n.label}
                 </Link>
@@ -224,7 +224,7 @@ export function SiteHeader() {
             <Link
               to="/contact"
               onClick={closeMenu}
-              className="mt-5 bg-gold px-5 py-4 text-center text-xs font-bold uppercase tracking-[0.16em] text-gold-foreground transition-colors hover:bg-primary-foreground hover:text-primary"
+              className="mt-5 bg-gold px-5 py-4 text-center text-xs font-bold uppercase tracking-[0.16em] text-gold-foreground transition-colors hover:bg-primary hover:text-primary-foreground"
             >
               Contact Us
             </Link>

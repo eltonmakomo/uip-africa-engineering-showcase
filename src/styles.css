@@ -278,7 +278,7 @@
 }
 
 .nav-link.is-active { color: var(--color-primary-foreground); }
-.mobile-nav-link.is-active { color: var(--color-gold); padding-left: 1rem; }
+.mobile-nav-link.is-active { color: var(--color-primary); padding-left: 1rem; }
 .footer-link { color: var(--color-ink-foreground); font-weight: 600; transition: color 0.25s ease; }
 .footer-link:hover { color: var(--color-gold); }
 .link-underline:hover { color: var(--color-accent); }
