@@ -243,7 +243,7 @@ export function Why() {
         action={{ label: "Talk to an engineer", href: "/contact" }}
       />
       <ul className="mt-10 grid gap-3 sm:grid-cols-2 lg:grid-cols-4 lg:grid-rows-2 md:mt-12">
-        <Reveal as="li" className="why-card relative min-h-80 overflow-hidden border-t-4 border-gold bg-ink sm:col-span-2 lg:row-span-2">
+        <Reveal as="li" className="why-card photo-rounded relative min-h-80 overflow-hidden border-t-4 border-gold bg-ink sm:col-span-2 lg:row-span-2">
           <img
             src={housingEstateAerialTall.url}
             alt="Aerial view of a housing estate surrounded by plantations and forested hills"
@@ -328,7 +328,7 @@ export function DisciplineDetails() {
                 </ul>
               </Reveal>
               <Reveal delay={100} className="lg:col-span-7">
-                <img src={d.image} alt={`${d.name} project`} className="aspect-16/9 w-full object-cover" loading="lazy" />
+                <img src={d.image} alt={`${d.name} project`} className="photo-rounded aspect-16/9 w-full object-cover" loading="lazy" />
                 <div className="mt-px grid gap-px border border-border bg-border sm:grid-cols-2">
                   <div className="bg-card p-6">
                     <p className="eyebrow">Related services</p>
@@ -684,7 +684,7 @@ export function Appointments() {
 
 export function CallToAction() {
   return (
-    <section className="border-y-4 border-gold bg-primary py-14 text-primary-foreground md:py-20">
+    <section className="bg-primary py-14 text-primary-foreground md:py-20">
       <div className="shell grid gap-8 lg:grid-cols-12 lg:items-end">
         <Reveal className="lg:col-span-8">
           <h2 className="display-lg text-balance">Partner with us to engineer without limits.</h2>

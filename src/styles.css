@@ -72,6 +72,7 @@
   --font-body: "Source Sans 3", sans-serif;
 
   --radius: 0.125rem;
+  --photo-radius: 0.75rem;
 
   --background: #F5F5F5;
   --foreground: #1C1C1C;
@@ -242,6 +243,7 @@
 
 @utility media-zoom {
   overflow: hidden;
+  border-radius: var(--photo-radius);
 
   & img,
   & video {
@@ -252,6 +254,10 @@
   &:hover video {
     transform: scale(1.05);
   }
+}
+
+@utility photo-rounded {
+  border-radius: var(--photo-radius);
 }
 
 @utility glass-header {

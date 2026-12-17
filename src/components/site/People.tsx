@@ -74,7 +74,7 @@ export function PeopleGrid({ showHead = true }: { showHead?: boolean }) {
                       <img
                         src={person.image}
                         alt={person.name}
-                        className="h-full max-h-[34rem] min-h-80 w-full object-cover object-top"
+                        className="photo-rounded h-full max-h-[34rem] min-h-80 w-full object-cover object-top"
                       />
                     </div>
                     <div className="relative bg-card p-8 md:col-span-3 md:p-10">

@@ -72,7 +72,7 @@ function ProjectDetail() {
     <PageShell>
       <PageHero eyebrow={`Project · ${project.sector}`} title={project.name} copy={project.copy.length > 220 ? `${project.copy.slice(0, 217)}…` : project.copy} />
       <section className="shell py-10 md:py-14">
-        <img src={project.image} alt={project.name} className="aspect-[16/9] w-full object-cover md:aspect-[21/9]" />
+        <img src={project.image} alt={project.name} className="photo-rounded aspect-[16/9] w-full object-cover md:aspect-[21/9]" />
         <div className="mt-10 grid gap-10 lg:grid-cols-12">
           <aside className="lg:col-span-4">
             <div className="lg:sticky lg:top-28">
@@ -110,7 +110,7 @@ function ProjectDetail() {
               {related.map((r) => (
                 <li key={r.slug} className="border border-border bg-card">
                   <Link to="/projects/$slug" params={{ slug: r.slug }} className="group block">
-                    <img src={r.image} alt={r.name} className="aspect-4/3 w-full object-cover" loading="lazy" />
+                    <img src={r.image} alt={r.name} className="photo-rounded aspect-4/3 w-full object-cover" loading="lazy" />
                     <div className="flex items-start justify-between gap-4 p-6"><h3 className="text-lg leading-snug group-hover:text-accent">{r.name}</h3><ArrowUpRight className="h-4 w-4 shrink-0" aria-hidden="true" /></div>
                   </Link>
                 </li>

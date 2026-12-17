@@ -47,7 +47,7 @@ function ServiceDetail() {
       <PageHero eyebrow={`${service.flagship ? "Flagship service" : "Service"} ${serviceNumber}/${serviceTotal}`} title={service.name} copy={service.copy} />
 
       <div className="shell">
-        <figure className="overflow-hidden bg-muted">
+        <figure className="photo-rounded overflow-hidden bg-muted">
           <img
             src={service.image}
             alt={`${service.name} delivered by UIP Africa engineers`}
