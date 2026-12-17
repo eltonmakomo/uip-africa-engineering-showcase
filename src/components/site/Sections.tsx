@@ -16,7 +16,6 @@ import {
   projects,
   services,
 } from "@/lib/site-data";
-import heroInterchange from "@/assets/hero-interchange.jpg";
 import aboutEngineers from "@/assets/about-engineers.jpg";
 import housingEstateAerialTall from "@/assets/housing-estate-aerial-tall.jpg.asset.json";
 
@@ -67,7 +66,6 @@ export function Hero() {
         loop
         muted
         playsInline
-        poster={heroInterchange}
         className="absolute inset-0 h-full w-full object-cover"
         aria-hidden="true"
       >
