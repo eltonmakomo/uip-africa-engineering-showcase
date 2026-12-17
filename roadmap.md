@@ -1,5 +1,7 @@
 # Roadmap
 
+- [x] Give the opened hamburger menu a subtle translucent off-white glass finish and verify desktop and phone controls.
+
 - [x] Replace the text-only Why partner with us panel with the supplied estate photo and check desktop and mobile.
 
 - [x] Rebuild the footer to match the supplied black reference layout

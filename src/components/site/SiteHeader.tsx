@@ -55,9 +55,10 @@ export function SiteHeader() {
       className={`fixed inset-x-0 top-0 z-50 text-primary-foreground transition-colors duration-300 ${
         bare
           ? "pointer-events-none border-b border-transparent"
-          : `glass-header ${scrolled ? "border-b border-gold/50 shadow-sm" : "border-b border-gold/25"}`
+          : `${open ? "" : "glass-header"} ${scrolled ? "border-b border-gold/50 shadow-sm" : "border-b border-gold/25"}`
       }`}
     >
+      <div className={open ? "glass-header" : ""}>
       <div className="shell flex h-24 items-center justify-between gap-4">
         <Link to="/" className={`flex items-center ${bare ? "invisible" : ""}`} aria-label="UIP Africa Home">
           <img
@@ -150,9 +151,10 @@ export function SiteHeader() {
           </button>
         </div>
       </div>
+      </div>
 
       {open ? (
-        <div className={`max-h-[calc(100dvh-6rem)] overflow-y-auto border-t-2 border-gold bg-popover text-popover-foreground shadow-lg ${scrolled ? "" : "lg:hidden"}`}>
+        <div className={`glass-menu max-h-[calc(100dvh-6rem)] overflow-y-auto border-t-2 border-gold text-popover-foreground shadow-lg ${scrolled ? "" : "lg:hidden"}`}>
           <nav aria-label="Mobile" className="shell flex flex-col py-4">
             {nav.map((n) =>
               n.to === "/services" ? (
