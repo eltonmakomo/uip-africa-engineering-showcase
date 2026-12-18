@@ -2,7 +2,17 @@ import heroVideo from "@/assets/uip-quality.mp4.asset.json";
 import purposeImg from "@/assets/purpose-planning.jpg";
 import { useEffect, useRef } from "react";
 import { Link } from "@tanstack/react-router";
-import { ArrowUpRight } from "lucide-react";
+import {
+  ArrowUpRight,
+  Building2,
+  ClipboardCheck,
+  CloudRain,
+  Compass,
+  Droplets,
+  Layers3,
+  MapPinned,
+  Route as RouteIcon,
+} from "lucide-react";
 import { Reveal } from "./Reveal";
 import { ContactForm } from "./ContactForm";
 import { filterProjects, projectFilters, taggedProjects, type ProjectFilter, type TaggedProject } from "@/lib/project-tags";
@@ -113,7 +123,7 @@ export function Hero() {
 }
 
 export const impactNumbers = [
-  ["26", "Featured projects, in Zimbabwe and South Africa"],
+  ["120+", "Projects delivered"],
   ["USD 28M+", "Featured project value"],
   ["60+", "Years combined experience"],
   ["8", "Specialist services"],
@@ -428,9 +438,20 @@ export function Clients() {
 }
 
 
-export function Services({ showHead = true }: { showHead?: boolean } = {}) {
+const serviceIcons = {
+  "transportation-engineering": RouteIcon,
+  "structural-engineering": Building2,
+  "water-and-sanitation-engineering": Droplets,
+  "project-management": ClipboardCheck,
+  "stormwater-management-and-design": CloudRain,
+  "survey-and-geomatics": MapPinned,
+  "infrastructure-asset-management": Layers3,
+  "engineering-consultancy-and-advisory": Compass,
+};
+
+export function Services({ showHead = true, spacious = false }: { showHead?: boolean; spacious?: boolean } = {}) {
   return (
-    <section id="services" className="py-16 md:py-24">
+    <section id="services" className={showHead ? "py-16 md:py-24" : "pb-16 pt-8 md:pb-24 md:pt-10"}>
       {showHead && (
         <div className="shell">
           <SectionHead
@@ -441,24 +462,35 @@ export function Services({ showHead = true }: { showHead?: boolean } = {}) {
           />
         </div>
       )}
-      <ul aria-label="Engineering services" className={`shell grid auto-rows-fr gap-4 sm:grid-cols-2 xl:grid-cols-4 ${showHead ? "mt-10 md:mt-12" : ""}`}>
+      <ul
+        aria-label="Engineering services"
+        className={`shell grid auto-rows-fr gap-4 sm:grid-cols-2 ${spacious ? "md:gap-6" : "xl:grid-cols-4"} ${showHead ? "mt-10 md:mt-12" : ""}`}
+      >
         {services.map((s, i) => {
+          const Icon = serviceIcons[toSlug(s.name) as keyof typeof serviceIcons] ?? Compass;
           return (
-            <li key={s.name}>
+            <Reveal as="li" key={s.name} delay={(i % 4) * 60}>
               <Link
                 to="/services/$slug"
                 params={{ slug: toSlug(s.name) }}
                 aria-label={`${s.name} — read more`}
-                className="group flex h-full min-h-[20rem] flex-col border-t-4 border-gold bg-teal p-7 text-teal-foreground transition-colors duration-300 hover:bg-ink focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-gold md:p-8"
+                className={`group flex h-full flex-col rounded-2xl border border-border border-t-4 border-t-gold bg-card p-7 text-card-foreground transition-[border-color,box-shadow,background-color] duration-300 hover:border-primary/40 hover:border-t-gold hover:bg-secondary/35 hover:shadow-[var(--shadow-editorial)] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-gold ${spacious ? "min-h-[19rem] md:p-9" : "min-h-[20rem] md:p-8"}`}
               >
-                  <h3 className="text-2xl uppercase leading-[1.1] md:text-3xl xl:text-2xl">{s.name}</h3>
-                  <p className="mt-4 mb-7 text-sm leading-relaxed text-teal-foreground">{s.copy}</p>
-                  <span className="mt-auto flex items-center justify-between border-t border-teal-foreground/25 pt-4 text-xs font-bold uppercase tracking-[0.16em] text-teal-foreground">
-                    Read more
-                    <ArrowUpRight aria-hidden="true" className="h-5 w-5 shrink-0 text-gold" />
+                <span className="flex h-12 w-12 items-center justify-center rounded-xl bg-teal text-teal-foreground">
+                  <Icon aria-hidden="true" className="h-6 w-6" strokeWidth={1.8} />
+                </span>
+                <h3 className={`mt-7 max-w-[22ch] text-primary uppercase leading-[1.08] ${spacious ? "text-2xl md:text-3xl" : "text-2xl md:text-3xl xl:text-2xl"}`}>
+                  {s.name}
+                </h3>
+                <p className={`mb-7 mt-4 max-w-xl leading-relaxed text-foreground ${spacious ? "text-base" : "text-sm"}`}>{s.copy}</p>
+                <span className="mt-auto flex items-center justify-between gap-4 border-t border-border pt-5 text-sm font-bold uppercase tracking-[0.14em] text-primary">
+                  Read more
+                  <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-gold text-gold-foreground">
+                    <ArrowUpRight aria-hidden="true" className="h-5 w-5 transition-transform duration-300 motion-safe:group-hover:-translate-y-0.5 motion-safe:group-hover:translate-x-0.5" />
                   </span>
+                </span>
               </Link>
-            </li>
+            </Reveal>
           );
         })}
       </ul>

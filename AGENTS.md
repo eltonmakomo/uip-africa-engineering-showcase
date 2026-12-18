@@ -12,7 +12,7 @@
 - Project case-study sections (challenge, contribution, solution, outcomes) are derived at render time from each project's published `details` via `src/lib/project-story.ts` — keeps content sourced from the live site without hand-splitting 26 records.
 - Disciplines (technical fields) and services (lifecycle phases) are kept separate; disciplines cross-link to services by slug and to projects by sector match.
 - Use shared colour tokens with burgundy and gold as the dominant brand pair; keep teal and green subordinate and use neutral surfaces for breathing room.
-- Keep the shared Services grid single-faced with equal-height teal cards, gold rules and visible high-contrast descriptions and links; homepage and services index share this presentation to balance burgundy bands.
+- Keep the shared Services grid single-faced with equal-height light cards, burgundy headings, small teal icons, gold accents and visible high-contrast descriptions and links; the homepage uses a compact grid and the services index a spacious two-column grid.
 - Use Titillium Web for headings and Source Sans 3 for body and metadata, with shared readable size tokens and high-contrast text; no monospace font is loaded.
 - Render page headings as static text without typing timers or cursors so visitors receive the full heading immediately.
 - Keep the Northgate aerial image in its project showcase; use the supplied tall estate photo in the Why panel without labelling it as Northgate, to avoid repeated or misidentified imagery.

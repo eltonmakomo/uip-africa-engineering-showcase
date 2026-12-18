@@ -28,7 +28,7 @@ function ServicesPage() {
         title="Engineering that stays connected."
         copy="What clients appoint us to do, organised by project phase — from survey and assessment, through design, to construction oversight."
       />
-      <Services showHead={false} />
+      <Services showHead={false} spacious />
       <Appointments />
     </PageShell>
   );
