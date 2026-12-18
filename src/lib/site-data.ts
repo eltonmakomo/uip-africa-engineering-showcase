@@ -6,6 +6,7 @@ import marketCommercial from "@/assets/market-commercial.jpg";
 import marketEnergy from "@/assets/market-energy.jpg";
 import marketMining from "@/assets/market-mining.jpg";
 import marketPublic from "@/assets/market-public.jpg";
+import engineeringConsultancyPhoto from "@/assets/engineering-consultancy.jpg.asset.json";
 import projectMbare from "@/assets/project-mbare-musika.jpg";
 import projectPomona from "@/assets/project-pomona-flats.jpg";
 import projectDacomb from "@/assets/project-dacomb-cluster.jpg";
@@ -511,7 +512,7 @@ export const services: Service[] = [
   },
   {
     name: "Engineering Consultancy & Advisory",
-    image: marketMining,
+    image: engineeringConsultancyPhoto.url,
     copy: "Independent advice that becomes buildable infrastructure.",
     overview: "Our advisory team helps clients decide what to build, how to deliver it and how to protect their investment.",
     why: "Because our engineers come from an implementation background, our advice is practical, costed and buildable.",
