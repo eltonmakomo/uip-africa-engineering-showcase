@@ -48,3 +48,4 @@
 - [x] Remove the leftover bluish background wherever a grid shows it in empty spaces; keep it where it is intentional
 - [x] Restyle the Services page with a lighter, spacious card layout and verify desktop and phone layouts
 - [x] Change the impact figure to 120+ projects delivered wherever the shared numbers appear
+- [x] Match service page photos to their subjects and verify all eight service banners

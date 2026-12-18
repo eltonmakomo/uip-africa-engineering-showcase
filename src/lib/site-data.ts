@@ -7,6 +7,8 @@ import marketEnergy from "@/assets/market-energy.jpg";
 import marketMining from "@/assets/market-mining.jpg";
 import marketPublic from "@/assets/market-public.jpg";
 import engineeringConsultancyPhoto from "@/assets/engineering-consultancy.jpg.asset.json";
+import surveyGeomaticsPhoto from "@/assets/survey-geomatics.jpg.asset.json";
+import infrastructureAssetManagementPhoto from "@/assets/infrastructure-asset-management.jpg.asset.json";
 import projectMbare from "@/assets/project-mbare-musika.jpg";
 import projectPomona from "@/assets/project-pomona-flats.jpg";
 import projectDacomb from "@/assets/project-dacomb-cluster.jpg";
@@ -371,7 +373,7 @@ export const services: Service[] = [
   },
   {
     name: "Stormwater Management & Design",
-    image: projectZiminya,
+    image: waterChannel.url,
     copy: "Engineered drainage solutions that mitigate flooding, erosion and stormwater impacts on infrastructure and communities.",
     overview: "Effective planning, design and management of stormwater runoff is essential for any development.",
     offers: [
@@ -392,7 +394,7 @@ export const services: Service[] = [
   },
   {
     name: "Survey & Geomatics",
-    image: marketResidential,
+    image: surveyGeomaticsPhoto.url,
     copy: "High-accuracy spatial data for infrastructure design, construction and land development.",
     overview:
       "Our professionally qualified land surveyors offer a broad range of survey services, using up-to-date precision equipment including total stations, survey drones and GPS systems.",
@@ -430,7 +432,7 @@ export const services: Service[] = [
   },
   {
     name: "Infrastructure Asset Management",
-    image: marketEnergy,
+    image: infrastructureAssetManagementPhoto.url,
     flagship: true,
     copy: "Structured asset management that helps clients maximise the value, reliability and lifespan of infrastructure assets.",
     overview:
