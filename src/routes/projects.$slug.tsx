@@ -110,7 +110,7 @@ function ProjectDetail() {
               {related.map((r) => (
                 <li key={r.slug} className="border border-border bg-card">
                   <Link to="/projects/$slug" params={{ slug: r.slug }} className="group block">
-                    <img src={r.image} alt={r.name} className="photo-rounded aspect-4/3 w-full object-cover" loading="lazy" />
+                    <img src={r.image} alt={r.name} className="card-photo aspect-4/3 w-full object-cover" loading="lazy" />
                     <div className="flex items-start justify-between gap-4 p-6"><h3 className="text-lg leading-snug group-hover:text-accent">{r.name}</h3><ArrowUpRight className="h-4 w-4 shrink-0" aria-hidden="true" /></div>
                   </Link>
                 </li>

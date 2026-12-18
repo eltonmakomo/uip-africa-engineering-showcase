@@ -243,7 +243,7 @@
 
 @utility media-zoom {
   overflow: hidden;
-  border-radius: var(--photo-radius);
+  border-radius: var(--photo-corners, var(--photo-radius));
 
   & img,
   & video {
@@ -254,6 +254,11 @@
   &:hover video {
     transform: scale(1.05);
   }
+}
+
+@utility card-photo {
+  --photo-corners: var(--photo-radius) var(--photo-radius) 0 0;
+  border-radius: var(--photo-corners);
 }
 
 @utility photo-rounded {

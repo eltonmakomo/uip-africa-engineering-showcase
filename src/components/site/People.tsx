@@ -38,7 +38,7 @@ export function PeopleGrid({ showHead = true }: { showHead?: boolean }) {
             <Reveal as="li" key={person.name} delay={(index % 4) * 60} className="border-b border-r border-border bg-card">
               <Dialog>
                 <article className="group flex h-full flex-col">
-                  <div className="media-zoom bg-muted">
+                  <div className="media-zoom card-photo bg-muted">
                     <img
                       src={person.image}
                       alt={person.name}

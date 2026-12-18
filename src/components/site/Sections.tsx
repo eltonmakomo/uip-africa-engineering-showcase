@@ -297,7 +297,7 @@ export function Disciplines({ showHead = true }: { showHead?: boolean } = {}) {
             return (
               <Reveal as="li" key={d.id} delay={i * 70} className="group border-b border-r border-border bg-accent text-accent-foreground transition-colors duration-350 hover:bg-card hover:text-card-foreground">
                 <article className="flex h-full flex-col">
-                  <div className="media-zoom">
+                  <div className="media-zoom card-photo">
                     <img src={d.image} alt={`${d.name} engineering`} className="aspect-4/3 w-full object-cover" loading="lazy" />
                   </div>
                   <div className="flex flex-1 flex-col p-7">
@@ -512,7 +512,7 @@ function ProjectCard({ p, delay = 0 }: { p: TaggedProject; delay?: number }) {
   return (
     <Reveal as="li" delay={delay} className="bg-card">
       <Link to="/projects/$slug" params={{ slug: p.slug }} className="group flex h-full flex-col">
-        <div className="media-zoom">
+        <div className="media-zoom card-photo">
           <img src={p.image} alt={p.name} className="aspect-4/3 w-full object-cover" loading="lazy" />
         </div>
         <div className="flex flex-1 flex-col border-x border-b border-border border-t-4 border-t-green bg-card p-6 text-card-foreground md:p-7">
@@ -637,7 +637,7 @@ export function Insights({ showHead = true }: { showHead?: boolean } = {}) {
           {insights.map((n, i) => (
             <Reveal as="li" key={n.title} delay={i * 80}>
               <article className="group flex h-full flex-col">
-                <Link to="/insights/$slug" params={{ slug: toSlug(n.title) }} className="media-zoom block bg-muted">
+                <Link to="/insights/$slug" params={{ slug: toSlug(n.title) }} className="media-zoom card-photo block bg-muted">
                   <img
                     src={n.image}
                     alt={n.title}

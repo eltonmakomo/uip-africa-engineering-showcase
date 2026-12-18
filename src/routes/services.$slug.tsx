@@ -147,7 +147,7 @@ function ServiceDetail() {
               {relatedProjects.map((project) => (
                 <li key={project.slug} className="bg-card">
                   <Link to="/projects/$slug" params={{ slug: project.slug }} className="group flex h-full flex-col">
-                    <div className="media-zoom">
+                    <div className="media-zoom card-photo">
                       <img src={project.image} alt={project.name} loading="lazy" className="aspect-[4/3] w-full object-cover" />
                     </div>
                     <div className="flex flex-1 flex-col p-6">
