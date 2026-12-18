@@ -51,20 +51,20 @@ function AboutPage() {
         title="Innovative solutions for a growing continent."
         copy="Urban Infrastructure Projects Africa is an Engineering Consultancy & Advisory practice based in Harare, serving communities across Zimbabwe and Africa."
       />
-      <section aria-labelledby="boundless-heading" className="bg-primary py-16 text-primary-foreground md:py-24">
+      <section aria-labelledby="boundless-heading" className="border-y border-border bg-background py-16 text-foreground md:py-24">
         <div className="shell grid gap-12 lg:grid-cols-12">
           <div className="lg:col-span-5">
-            <p className="text-sm font-bold uppercase tracking-[0.2em] text-gold">Our motto</p>
-            <h2 id="boundless-heading" className="display-lg mt-5 text-balance">Boundless Engineering.</h2>
-            <p className="mt-7 max-w-xl border-l-2 border-gold pl-5 text-lg leading-relaxed text-primary-foreground/90">
+            <p className="eyebrow">Our motto</p>
+            <h2 id="boundless-heading" className="display-lg mt-5 text-balance text-primary">Boundless Engineering.</h2>
+            <p className="mt-7 max-w-xl border-l-2 border-gold pl-5 text-lg leading-relaxed text-foreground">
               At UIP Africa our motto is Boundless Engineering. It is our conviction that the power of robust engineering should and can be used to benefit current and future generations.
             </p>
           </div>
           <dl className="grid gap-x-8 gap-y-8 sm:grid-cols-2 lg:col-span-7">
             {boundlessPrinciples.map((principle) => (
-              <div key={principle.title} className="border-t border-gold/50 pt-5">
-                <dt className="font-display text-2xl font-bold text-gold">{principle.title}</dt>
-                <dd className="mt-3 text-sm leading-relaxed text-primary-foreground/80 md:text-base">{principle.copy}</dd>
+              <div key={principle.title} className="border-t border-border pt-5">
+                <dt className="font-display text-2xl font-bold text-primary">{principle.title}</dt>
+                <dd className="mt-3 text-sm leading-relaxed text-foreground md:text-base">{principle.copy}</dd>
               </div>
             ))}
           </dl>
