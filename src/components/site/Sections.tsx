@@ -720,8 +720,6 @@ export function ContactBlock() {
   );
 }
 
-const workedIn = ["Harare", "Ruwa", "Hwange", "Plumtree", "Chegutu", "Kadoma", "Kwekwe", "Chivi", "Bulawayo", "Sandawana", "Bloemfontein (South Africa)"];
-
 export function SiteFooter() {
   const pageLinks = [
     ["About", "/about"], ["Services", "/services"], ["Projects", "/projects"], ["Insights", "/insights"],
@@ -757,8 +755,6 @@ export function SiteFooter() {
               <a href="tel:+2638677009615" className="footer-link block">+263 867 700 9615</a>
               <a href="mailto:info@uipafrica.com" className="footer-link block">info@uipafrica.com</a>
             </address>
-            <p className={`${heading} mt-9`}>Where we have worked</p>
-            <p className="mt-4 text-base leading-relaxed text-ink-muted">{workedIn.join(", ")}.</p>
           </div>
         </div>
 
